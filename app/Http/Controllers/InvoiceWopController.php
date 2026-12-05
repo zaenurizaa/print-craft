@@ -48,16 +48,24 @@ class InvoiceWopController extends Controller
         return view('invoice.index', compact('pesananList', 'cabangs', 'isOwner'));
     }
 
-    public function previewInvoice(Request $request, int $idPesanan): View
+    public function previewInvoice(Request $request, int $idPesanan)
     {
-        [$pesanan, $invoice] = $this->resolvePesananAndInvoice($request, $idPesanan);
+        $resolved = $this->resolvePesananAndInvoice($request, $idPesanan);
+        if ($resolved instanceof RedirectResponse) {
+            return $resolved;
+        }
+        [$pesanan, $invoice] = $resolved;
 
         return view('invoice.preview', compact('pesanan', 'invoice'));
     }
 
     public function downloadInvoicePdf(Request $request, int $idPesanan): Response
     {
-        [$pesanan, $invoice] = $this->resolvePesananAndInvoice($request, $idPesanan);
+        $resolved = $this->resolvePesananAndInvoice($request, $idPesanan);
+        if ($resolved instanceof RedirectResponse) {
+            return $resolved;
+        }
+        [$pesanan, $invoice] = $resolved;
 
         $pdf = Pdf::loadView('invoice.pdf', compact('pesanan', 'invoice'))
             ->setPaper('a4', 'portrait');
@@ -171,7 +179,7 @@ class InvoiceWopController extends Controller
         return $pdf->download($nomorWop . '.pdf');
     }
 
-    private function resolvePesananAndInvoice(Request $request, int $idPesanan): array
+    private function resolvePesananAndInvoice(Request $request, int $idPesanan): array|RedirectResponse
     {
         $user = $request->user();
         $pesanan = Pesanan::with([
@@ -186,6 +194,13 @@ class InvoiceWopController extends Controller
 
         if (! $user->isOwner() && (int) $pesanan->id_cabang !== (int) $user->id_cabang) {
             abort(403, 'Anda tidak memiliki akses ke pesanan cabang lain.');
+        }
+
+        // SRS PC-005: invoice hanya dibuat bila data customer lengkap (nomor WhatsApp & email wajib terisi)
+        if (blank($pesanan->customer->no_whatsapp) || blank($pesanan->customer->email)) {
+            return redirect()
+                ->route('customer.index', ['q' => $pesanan->customer->nama])
+                ->with('error', 'Data customer belum lengkap (nomor WhatsApp / email kosong). Lengkapi dulu sebelum membuat invoice.');
         }
 
         $invoice = DB::transaction(function () use ($pesanan) {

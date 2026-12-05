@@ -3,6 +3,7 @@
 namespace App\Http\Controllers;
 
 use App\Models\Cabang;
+use App\Models\PengadaanKaos;
 use App\Models\Pesanan;
 use Barryvdh\DomPDF\Facade\Pdf;
 use Illuminate\Http\Request;
@@ -51,6 +52,17 @@ class LaporanController extends Controller
             ->selectRaw('COUNT(*) as total_pesanan, COALESCE(SUM(jumlah), 0) as total_kaos, COALESCE(SUM(total_harga), 0) as total_omzet, COALESCE(SUM(sisa_piutang), 0) as total_piutang, COALESCE(SUM(harga_dasar), 0) as estimasi_hpp')
             ->first();
 
+        // D14 TPDB: pengeluaran = biaya pembelian kaos polos (pengadaan x harga beli) pada periode & cabang terpilih
+        $pengeluaranQuery = PengadaanKaos::join('pesanan', 'pengadaan_kaos.id_pesanan', '=', 'pesanan.id_pesanan')
+            ->join('harga_beli_kaos', 'pengadaan_kaos.id_harga_beli', '=', 'harga_beli_kaos.id_harga_beli')
+            ->whereMonth('pesanan.tanggal_pesan', $bulan)
+            ->whereYear('pesanan.tanggal_pesan', $tahun);
+        if ($cabangId) {
+            $pengeluaranQuery->where('pesanan.id_cabang', $cabangId);
+        }
+        $totalPengeluaran = (clone $pengeluaranQuery)
+            ->selectRaw('COALESCE(SUM(pengadaan_kaos.jumlah * harga_beli_kaos.nilai_harga), 0) as total')
+            ->value('total');
         $ringkasan = [
             'total_pesanan' => (int) $agg->total_pesanan,
             'total_kaos' => (int) $agg->total_kaos,
@@ -58,7 +70,8 @@ class LaporanController extends Controller
             'total_piutang' => (int) $agg->total_piutang,
             'total_terbayar' => (int) $agg->total_omzet - (int) $agg->total_piutang,
             'estimasi_hpp' => (int) $agg->estimasi_hpp,
-            'estimasi_laba' => (int) $agg->total_omzet - (int) $agg->estimasi_hpp,
+            'total_pengeluaran' => (int) $totalPengeluaran,
+            'estimasi_laba' => (int) $agg->total_omzet - (int) $totalPengeluaran,
         ];
 
         $pesananList = $paginate

@@ -64,6 +64,7 @@ class AkunController extends Controller
     public function update(Request $request, int $id): RedirectResponse
     {
         $akun = Akun::findOrFail($id);
+        $selfEdit = $akun->id_akun === Auth::id();
 
         $validated = $request->validate([
             'nama' => ['required', 'string', 'max:100', 'regex:/^[\pL\s\.\-\']+$/u'],
@@ -73,6 +74,13 @@ class AkunController extends Controller
             'id_cabang' => ['nullable', 'required_if:peran,Admin', 'exists:cabang,id_cabang'],
             'status' => ['required', Rule::in(['Aktif', 'Nonaktif'])],
         ]);
+        if ($selfEdit && ($validated['peran'] !== 'Owner' || $validated['status'] !== 'Aktif')) {
+            return redirect()->route('akun.index')->with('error', 'Anda tidak dapat mengubah peran atau menonaktifkan akun yang sedang Anda gunakan.');
+        }
+        if ($akun->isOwner() && $validated['peran'] !== 'Owner'
+            && Akun::where('peran', 'Owner')->where('status', 'Aktif')->where('id_akun', '!=', $akun->id_akun)->doesntExist()) {
+            return redirect()->route('akun.index')->with('error', 'Minimal harus tersisa satu akun Owner aktif.');
+        }
 
         $akun->update([
             'nama' => $validated['nama'],
@@ -109,6 +117,9 @@ class AkunController extends Controller
 
         if ($akun->id_akun === Auth::id()) {
             return redirect()->route('akun.index')->with('error', 'Data tidak dapat dihapus karena akun sedang dipakai login.');
+        }
+        if ($akun->isOwner() && Akun::where('peran', 'Owner')->where('id_akun', '!=', $akun->id_akun)->doesntExist()) {
+            return redirect()->route('akun.index')->with('error', 'Akun Owner terakhir tidak dapat dihapus.');
         }
 
         $akun->delete();

@@ -3,23 +3,21 @@
 
 @section('content')
 
-{{-- ══ PAGE HEADER — clone Tend "Good morning, Nadia" style ══ --}}
-<div class="flex flex-col sm:flex-row sm:items-end justify-between gap-4 mb-6 animate-fade-in">
+{{-- Page header --}}
+<div class="flex flex-col sm:flex-row sm:items-center justify-between gap-4 mb-6">
     <div>
-        <p class="text-[12px] font-semibold text-gray-400 uppercase tracking-wide mb-1">
+        <p class="text-[12px] text-gray-400 mb-1">
             {{ now()->translatedFormat('l, d F Y') }}
             @if($user->isOwner()) · Semua cabang @else · {{ $user->cabang->nama_cabang ?? '' }} @endif
         </p>
-        <h1 class="font-bold text-[30px] text-gray-900 leading-none tracking-tight">
-            Halo, {{ explode(' ', $user->nama)[0] }}
-        </h1>
+        <h1 class="font-display font-bold text-[26px] text-gray-900 leading-tight">Ringkasan operasional</h1>
     </div>
     @if($user->isOwner())
         <form method="GET" action="{{ route('dashboard') }}">
             <select name="cabang_id" onchange="this.form.submit()"
-                    class="h-9 pl-3 pr-8 rounded-full bg-white border border-gray-200 shadow-sm
+                    class="h-9 pl-3 pr-8 rounded-xl bg-white border border-black/[0.07]
                            text-[13px] font-medium text-gray-700
-                           focus:outline-none focus:border-[#7c3aed] focus:ring-2 focus:ring-violet-500/15 transition-all">
+                           focus:outline-none focus:border-[#7c3aed] focus:ring-2 focus:ring-violet-500/15 transition-colors">
                 <option value="">Semua cabang</option>
                 @foreach($cabangs as $c)
                     <option value="{{ $c->id_cabang }}" {{ (string)$cabangId===(string)$c->id_cabang?'selected':'' }}>
@@ -31,81 +29,57 @@
     @endif
 </div>
 
-{{-- ══ 4 STAT CARDS — clone Tend persis: ikon teal kecil kiri atas, angka jumbo, sub kecil ══ --}}
+{{-- 4 stat cards — chrome quiet, warna hanya di momen angka --}}
 <div class="grid grid-cols-2 lg:grid-cols-4 gap-3 mb-6">
     @php
         $cards = [
             [
-                'label'      => 'Total omzet',
-                'value'      => 'Rp '.number_format($totalOmset,0,',','.'),
-                'sub'        => number_format($totalPesanan).' order',
-                'sub2'       => number_format($totalPcs).' pcs',
-                'mono'       => true,
-                'icon_path'  => 'M2.25 18.75a60.07 60.07 0 0115.797 2.101c.727.198 1.453-.342 1.453-1.096V18.75M3.75 4.5v.75A.75.75 0 013 6h-.75m0 0v-.375c0-.621.504-1.125 1.125-1.125H20.25M2.25 6v9m18-10.5v.75c0 .414.336.75.75.75h.75m-1.5-1.5h.375c.621 0 1.125.504 1.125 1.125v9.75c0 .621-.504 1.125-1.125 1.125h-.375m1.5-1.5H21a.75.75 0 00-.75.75v.75m0 0H3.75m0 0h-.375a1.125 1.125 0 01-1.125-1.125V15m1.5 1.5v-.75A.75.75 0 003 15h-.75M15 10.5a3 3 0 11-6 0 3 3 0 016 0zm3 0h.008v.008H18V10.5zm-12 0h.008v.008H6V10.5z',
-                'icon_color' => '#7c3aed',
-                'icon_bg'    => '#ede9fe',
+                'label' => 'Total omzet',
+                'value' => 'Rp '.number_format($totalOmset,0,',','.'),
+                'sub'   => number_format($totalPesanan).' order · '.number_format($totalPcs).' pcs',
+                'mono'  => true,
+                'icon'  => 'M2.25 18.75a60.07 60.07 0 0115.797 2.101c.727.198 1.453-.342 1.453-1.096V18.75M3.75 4.5v.75A.75.75 0 013 6h-.75m0 0v-.375c0-.621.504-1.125 1.125-1.125H20.25M2.25 6v9m18-10.5v.75c0 .414.336.75.75.75h.75m-1.5-1.5h.375c.621 0 1.125.504 1.125 1.125v9.75c0 .621-.504 1.125-1.125 1.125h-.375m1.5-1.5H21a.75.75 0 00-.75.75v.75m0 0H3.75m0 0h-.375a1.125 1.125 0 01-1.125-1.125V15m1.5 1.5v-.75A.75.75 0 003 15h-.75M15 10.5a3 3 0 11-6 0 3 3 0 016 0zm3 0h.008v.008H18V10.5zm-12 0h.008v.008H6V10.5z',
             ],
             [
-                'label'      => 'Piutang',
-                'value'      => 'Rp '.number_format($sisaPiutang,0,',','.'),
-                'sub'        => $jumlahPiutangInvoice.' belum lunas',
-                'sub2'       => '',
-                'mono'       => true,
-                'icon_path'  => 'M12 6v12m-3-2.818l.879.659c1.171.879 3.07.879 4.242 0 1.172-.879 1.172-2.303 0-3.182C13.536 12.219 12.768 12 12 12c-.725 0-1.45-.22-2.003-.659-1.106-.879-1.106-2.303 0-3.182s2.9-.879 4.006 0l.415.33M21 12a9 9 0 11-18 0 9 9 0 0118 0z',
-                'icon_color' => $sisaPiutang > 0 ? '#d97706' : '#059669',
-                'icon_bg'    => $sisaPiutang > 0 ? '#fef3c7' : '#d1fae5',
+                'label' => 'Piutang',
+                'value' => 'Rp '.number_format($sisaPiutang,0,',','.'),
+                'sub'   => $jumlahPiutangInvoice.' belum lunas',
+                'mono'  => true,
+                'icon'  => 'M12 6v12m-3-2.818l.879.659c1.171.879 3.07.879 4.242 0 1.172-.879 1.172-2.303 0-3.182C13.536 12.219 12.768 12 12 12c-.725 0-1.45-.22-2.003-.659-1.106-.879-1.106-2.303 0-3.182s2.9-.879 4.006 0l.415.33M21 12a9 9 0 11-18 0 9 9 0 0118 0z',
             ],
             [
-                'label'      => 'Deadline kritis',
-                'value'      => (string)$tenggatKritis,
-                'sub'        => 'pesanan',
-                'sub2'       => '≤ 3 hari',
-                'mono'       => false,
-                'icon_path'  => 'M12 6v6h4.5m4.5 0a9 9 0 11-18 0 9 9 0 0118 0z',
-                'icon_color' => $tenggatKritis > 0 ? '#dc2626' : '#6b7280',
-                'icon_bg'    => $tenggatKritis > 0 ? '#fee2e2' : '#f3f4f6',
+                'label' => 'Deadline kritis',
+                'value' => (string)$tenggatKritis,
+                'sub'   => 'pesanan dalam 3 hari',
+                'mono'  => false,
+                'icon'  => 'M12 6v6h4.5m4.5 0a9 9 0 11-18 0 9 9 0 0118 0z',
             ],
             [
-                'label'      => 'Aktif produksi',
-                'value'      => (string)$tahapanProduksi->except('Selesai')->sum(),
-                'sub'        => 'order di meja sablon',
-                'sub2'       => '',
-                'mono'       => false,
-                'icon_path'  => 'M11.42 15.17L17.25 21A2.652 2.652 0 0021 17.25l-5.877-5.877M11.42 15.17l2.496-3.03c.317-.384.74-.626 1.208-.766M11.42 15.17l-4.655 5.653a2.548 2.548 0 11-3.586-3.586l6.837-5.63m5.108-.233c.55-.164 1.163-.188 1.743-.14a4.5 4.5 0 004.486-6.336l-3.276 3.277a3.004 3.004 0 01-2.25-2.25l3.276-3.276a4.5 4.5 0 00-6.336 4.486c.091 1.076-.071 2.264-.904 2.95l-.102.085m-1.745 1.437L5.909 7.5H4.5L2.25 3.75l1.5-1.5L7.5 4.5v1.409l4.26 4.26m-1.745 1.437l1.745-1.437m6.615 8.206L15.75 15.75M4.867 19.125h.008v.008h-.008v-.008z',
-                'icon_color' => '#2563eb',
-                'icon_bg'    => '#dbeafe',
+                'label' => 'Aktif produksi',
+                'value' => (string)$tahapanProduksi->except('Selesai')->sum(),
+                'sub'   => 'order di meja sablon',
+                'mono'  => false,
+                'icon'  => 'M11.42 15.17L17.25 21A2.652 2.652 0 0021 17.25l-5.877-5.877M11.42 15.17l2.496-3.03c.317-.384.74-.626 1.208-.766M11.42 15.17l-4.655 5.653a2.548 2.548 0 11-3.586-3.586l6.837-5.63m5.108-.233c.55-.164 1.163-.188 1.743-.14a4.5 4.5 0 004.486-6.336l-3.276 3.277a3.004 3.004 0 01-2.25-2.25l3.276-3.276a4.5 4.5 0 00-6.336 4.486c.091 1.076-.071 2.264-.904 2.95l-.102.085m-1.745 1.437L5.909 7.5H4.5L2.25 3.75l1.5-1.5L7.5 4.5v1.409l4.26 4.26m-1.745 1.437l1.745-1.437m6.615 8.206L15.75 15.75M4.867 19.125h.008v.008h-.008v-.008z',
             ],
         ];
     @endphp
-
     @foreach($cards as $i => $c)
-        <div class="bg-white rounded-2xl border border-black/[0.06] px-5 py-5 shadow-sm
+        <div class="bg-white rounded-2xl border border-black/[0.07] px-5 py-5
                     animate-slide-up stagger-{{ $i+1 }}">
-            {{-- Header: label + ikon --}}
             <div class="flex items-start justify-between gap-2 mb-4">
-                <span class="text-[12px] font-medium text-gray-500 leading-tight">{{ $c['label'] }}</span>
-                <div class="w-8 h-8 rounded-xl flex items-center justify-center shrink-0"
-                     style="background:{{ $c['icon_bg'] }}">
-                    <svg width="15" height="15" viewBox="0 0 24 24" fill="none"
-                         stroke="{{ $c['icon_color'] }}" stroke-width="1.5"
-                         stroke-linecap="round" stroke-linejoin="round">
-                        <path d="{{ $c['icon_path'] }}"/>
-                    </svg>
-                </div>
+                <span class="text-[12px] font-medium text-gray-500">{{ $c['label'] }}</span>
+                <svg class="text-gray-300 shrink-0" width="15" height="15" viewBox="0 0 24 24"
+                     fill="none" stroke="currentColor" stroke-width="1.5"
+                     stroke-linecap="round" stroke-linejoin="round">
+                    <path d="{{ $c['icon'] }}"/>
+                </svg>
             </div>
-            {{-- Angka utama jumbo --}}
-            <div class="font-bold text-[22px] text-gray-900 leading-none
+            <div class="font-display font-bold text-[22px] text-gray-900 leading-none
                         {{ $c['mono'] ? 'font-mono tabular-nums' : '' }}">
                 {{ $c['value'] }}
             </div>
-            {{-- Sub label --}}
-            <div class="mt-1.5 flex items-center gap-1.5 text-[12px] text-gray-400
-                        {{ $c['mono'] ? 'font-mono tabular-nums' : '' }}">
-                <span>{{ $c['sub'] }}</span>
-                @if($c['sub2'])
-                    <span class="text-gray-300">·</span>
-                    <span>{{ $c['sub2'] }}</span>
-                @endif
+            <div class="mt-1.5 text-[12px] text-gray-400 {{ $c['mono'] ? 'font-mono tabular-nums' : '' }}">
+                {{ $c['sub'] }}
             </div>
         </div>
     @endforeach
@@ -135,13 +109,13 @@
             <div class="overflow-x-auto">
                 <table class="w-full text-left">
                     <thead>
-                        <tr class="bg-gray-50 border-b border-gray-100">
-                            <th class="px-5 py-3 text-[11px] font-semibold text-gray-400 uppercase tracking-wide">Nomor</th>
-                            <th class="px-5 py-3 text-[11px] font-semibold text-gray-400 uppercase tracking-wide">Pelanggan</th>
-                            <th class="px-5 py-3 text-[11px] font-semibold text-gray-400 uppercase tracking-wide">Spesifikasi</th>
-                            <th class="px-5 py-3 text-[11px] font-semibold text-gray-400 uppercase tracking-wide">Deadline</th>
-                            <th class="px-5 py-3 text-[11px] font-semibold text-gray-400 uppercase tracking-wide text-right">Tagihan</th>
-                            <th class="px-5 py-3 text-[11px] font-semibold text-gray-400 uppercase tracking-wide">Status</th>
+                        <tr class="border-b border-gray-100 bg-gray-50/60">
+                            <th class="px-5 py-3 text-left text-[12px] font-medium text-gray-500">Nomor</th>
+                            <th class="px-5 py-3 text-left text-[12px] font-medium text-gray-500">Pelanggan</th>
+                            <th class="px-5 py-3 text-left text-[12px] font-medium text-gray-500">Spesifikasi</th>
+                            <th class="px-5 py-3 text-left text-[12px] font-medium text-gray-500">Deadline</th>
+                            <th class="px-5 py-3 text-right text-[12px] font-medium text-gray-500">Tagihan</th>
+                            <th class="px-5 py-3 text-left text-[12px] font-medium text-gray-500">Bayar</th>
                         </tr>
                     </thead>
                     <tbody class="divide-y divide-gray-50">

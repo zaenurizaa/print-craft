@@ -6,6 +6,7 @@ use App\Models\Bahan;
 use App\Models\HargaBeliKaos;
 use App\Models\JenisSablon;
 use App\Models\Pesanan;
+use Illuminate\Validation\Rule;
 use App\Models\PotonganMember;
 use App\Models\Ukuran;
 use Illuminate\Http\RedirectResponse;
@@ -114,6 +115,17 @@ class MasterDataController extends Controller
         Ukuran::create($validated);
         return redirect()->route('master.index', ['tab' => 'ukuran'])->with('success', 'Data ukuran berhasil ditambahkan.');
     }
+    public function updateUkuran(Request $request, int $id): RedirectResponse
+    {
+        $ukuran = Ukuran::findOrFail($id);
+        $validated = $request->validate([
+            'nama_ukuran' => ['required', 'string', 'max:20', Rule::unique('ukuran', 'nama_ukuran')->ignore($ukuran->id_ukuran, 'id_ukuran')],
+            'biaya_tambahan' => ['required', 'integer', 'min:0'],
+        ]);
+        $ukuran->update($validated);
+        return redirect()->route('master.index', ['tab' => 'ukuran'])->with('success', 'Data ukuran berhasil diperbarui.');
+    }
+
 
     public function destroyUkuran(int $id): RedirectResponse
     {
@@ -169,6 +181,18 @@ class MasterDataController extends Controller
 
         PotonganMember::create($validated);
         return redirect()->route('master.index', ['tab' => 'potongan'])->with('success', 'Aturan potongan member berhasil ditambahkan.');
+    }
+    public function updatePotongan(Request $request, int $id): RedirectResponse
+    {
+        $potongan = PotonganMember::findOrFail($id);
+        $validated = $request->validate([
+            'batas_min_nilai_pesanan' => ['required', 'integer', 'min:0'],
+            'persentase_potongan' => ['required', 'integer', 'min:1', 'max:50'],
+            'tanggal_mulai' => ['required', 'date'],
+            'tanggal_akhir' => ['nullable', 'date', 'after_or_equal:tanggal_mulai'],
+        ]);
+        $potongan->update($validated);
+        return redirect()->route('master.index', ['tab' => 'potongan'])->with('success', 'Aturan potongan member berhasil diperbarui.');
     }
 
     public function destroyPotongan(int $id): RedirectResponse

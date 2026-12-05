@@ -35,4 +35,15 @@ return [
         ],
     ],
 
+
+    // Gateway pengiriman invoice ke customer (RPL.pdf PC-005)
+    'whatsapp' => [
+        'url' => env('WHATSAPP_GATEWAY_URL'),
+        'key' => env('WHATSAPP_GATEWAY_KEY'),
+    ],
+
+    'email_api' => [
+        'url' => env('EMAIL_API_URL'),
+        'key' => env('EMAIL_API_KEY'),
+    ],
 ];

@@ -4,19 +4,23 @@ use App\Http\Controllers\AkunController;
 use App\Http\Controllers\AuthController;
 use App\Http\Controllers\CabangController;
 use App\Http\Controllers\CustomerController;
+use App\Http\Controllers\DaftarMemberController;
 use App\Http\Controllers\DashboardController;
 use App\Http\Controllers\InvoiceWopController;
 use App\Http\Controllers\KalkulatorHargaController;
+use App\Http\Controllers\LandingPageController;
 use App\Http\Controllers\LaporanController;
 use App\Http\Controllers\MasterDataController;
 use App\Http\Controllers\PengadaanKaosController;
 use App\Http\Controllers\PesananController;
 use Illuminate\Support\Facades\Route;
 
-// Portal Publik Customer (tanpa login — Landing Page ditunda sesuai arahan)
-Route::get('/', function () {
-    return redirect()->route('login');
-})->name('landing');
+// Portal Publik Customer (tanpa login) — PC-003: Landing Page & Daftar Member
+Route::get('/', [LandingPageController::class, 'index'])->name('landing');
+Route::post('/estimasi', [LandingPageController::class, 'estimasi'])->name('landing.estimasi');
+Route::get('/daftar-member', [DaftarMemberController::class, 'create'])->name('daftar-member.create');
+Route::post('/daftar-member', [DaftarMemberController::class, 'store'])->name('daftar-member.store');
+Route::get('/daftar-member/berhasil/{id}', [DaftarMemberController::class, 'berhasil'])->name('daftar-member.berhasil');
 
 // Autentikasi Pengguna Internal (PC-001)
 Route::middleware('guest')->group(function () {
@@ -53,11 +57,13 @@ Route::middleware(['auth', 'role:Owner'])->group(function () {
     Route::put('/master-data/bahan/{id}', [MasterDataController::class, 'updateBahan'])->name('master.bahan.update');
     Route::delete('/master-data/bahan/{id}', [MasterDataController::class, 'destroyBahan'])->name('master.bahan.destroy');
     Route::post('/master-data/ukuran', [MasterDataController::class, 'storeUkuran'])->name('master.ukuran.store');
+    Route::put('/master-data/ukuran/{id}', [MasterDataController::class, 'updateUkuran'])->name('master.ukuran.update');
     Route::delete('/master-data/ukuran/{id}', [MasterDataController::class, 'destroyUkuran'])->name('master.ukuran.destroy');
     Route::post('/master-data/sablon', [MasterDataController::class, 'storeSablon'])->name('master.sablon.store');
     Route::put('/master-data/sablon/{id}', [MasterDataController::class, 'updateSablon'])->name('master.sablon.update');
     Route::delete('/master-data/sablon/{id}', [MasterDataController::class, 'destroySablon'])->name('master.sablon.destroy');
     Route::post('/master-data/potongan', [MasterDataController::class, 'storePotongan'])->name('master.potongan.store');
+    Route::put('/master-data/potongan/{id}', [MasterDataController::class, 'updatePotongan'])->name('master.potongan.update');
     Route::delete('/master-data/potongan/{id}', [MasterDataController::class, 'destroyPotongan'])->name('master.potongan.destroy');
 });
 

@@ -27,7 +27,7 @@ class DashboardController extends Controller
              COALESCE(SUM(jumlah), 0) as total_pcs,
              COALESCE(SUM(CASE WHEN sisa_piutang > 0 THEN sisa_piutang ELSE 0 END), 0) as sisa_piutang,
              SUM(CASE WHEN sisa_piutang > 0 THEN 1 ELSE 0 END) as jumlah_piutang_invoice,
-             SUM(CASE WHEN status_pesanan != "Selesai" AND DATE(deadline) <= ? THEN 1 ELSE 0 END) as tenggat_kritis',
+             SUM(CASE WHEN status_pesanan != \'Selesai\' AND DATE(deadline) <= ? THEN 1 ELSE 0 END) as tenggat_kritis',
             [$cutoff]
         )->first();
 

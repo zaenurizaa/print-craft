@@ -8,6 +8,7 @@ use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Auth;
 use Illuminate\Support\Facades\DB;
 use Illuminate\Support\Facades\Hash;
+use Illuminate\Support\Facades\Mail;
 use Illuminate\Support\Facades\RateLimiter;
 use Illuminate\Support\Str;
 use Illuminate\View\View;
@@ -104,7 +105,18 @@ class AuthController extends Controller
                 ]
             );
             $resetUrl = route('password.reset', ['token' => $token, 'email' => $akun->email]);
-            logger()->info("Reset Password PrintCraft ({$akun->email}): {$resetUrl}");
+            // Pengiriman tautan reset via email SMTP (RPL.pdf 4.3.1); fallback ke log lokal
+            try {
+                Mail::raw(
+                    "Halo {$akun->nama},\n\nTautan reset kata sandi PrintCraft Anda:\n{$resetUrl}\n\nBerlaku 60 menit dan hanya bisa dipakai satu kali. Jika Anda tidak meminta reset ini, abaikan email ini.\n\n— PrintCraft Duta Media",
+                    function ($message) use ($akun) {
+                        $message->to($akun->email)->subject('Reset Kata Sandi PrintCraft');
+                    }
+                );
+            } catch (\Throwable $e) {
+                logger()->warning("Gagal mengirim email reset ke {$akun->email}: {$e->getMessage()}");
+                logger()->info("Reset Password PrintCraft ({$akun->email}): {$resetUrl}");
+            }
         }
 
         // Sesuai RPL.pdf 4.3.1: pesan netral meskipun username tidak ditemukan
