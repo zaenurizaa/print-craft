@@ -1,0 +1,3139 @@
+TEMPLATE SRS RPL SI GANJIL 2026/2027 
+ 
+Software Requirement 
+Specification 
+for 
+PrintCraft: Sistem Manajemen 
+Internal dan Kalkulator Harga 
+Custom untuk Vendor 
+Konveksi & Sablon 
+ 
+Dipersiapkan Oleh 
+24.12.3197 Ahmad Zaenuri Zafa Muzaky 
+24.12.3373 Nailah Putri Alidya 
+ 
+Program Studi Sistem Informasi 
+Fakultas Ilmu Komputer 
+Universitas Amikom Yogyakarta 
+2026  
+1 
+
+TEMPLATE SRS RPL SI GANJIL 2026/2027 
+DAFTAR ISI 
+1. Pendahuluan 5 
+1.2 Deskripsi Umum Dokumen 6 
+1.3 Definisi dan Istilah 6 
+1.4 Referensi 8 
+2. Deskripsi Produk atau Website 9 
+2.1 Deskripsi Umum Produk atau Website 9 
+2.2 Kategori Pengguna Produk atau Website 9 
+2.3 Fitur Website 10 
+2.4 Karakteristik Pengguna Website 10 
+2.5 Batasan Produk atau Website 11 
+2.6 Dokumentasi Pengguna 12 
+3. Kebutuhan Eksternal Website 13 
+3.1 Karakteristik Tampilan Pengguna 13 
+3.2 Karakteristik Hardware 15 
+3.3 Karakteristik Software 15 
+3.4 Karakteristik Komunikasi 16 
+4. Kebutuhan Fungsional Website 17 
+4.1 Kebutuhan Fungsional 17 
+4.2 Use case Diagram 21 
+4.3 Use case Deskripsi 23 
+4.4 Activity Diagram 40 
+4.4.1 Activity diagram fitur Login 41 
+4.4.2 Activity diagram fitur Akun 44 
+4.4.3 Activity diagram fitur Cabang 55 
+4.4.4 Activity diagram fitur Master Data dan Kalkulator Harga 64 
+4.4.5 Activity diagram fitur Pesanan dan Data Customer 75 
+4.4.6 Activity diagram fitur Pengadaan Kaos 92 
+4.4.7 Activity diagram fitur Invoice dan WOP 102 
+4.4.8 Activity diagram fitur Dashboard dan Rekap Laporan 107 
+4.4.9 Activity diagram fitur Landing Page dan Daftar Member 111 
+4.5 Kebutuhan Database 114 
+4.5.1 Entity Relationship Diagram 114 
+4.5.2 Class Diagrams 115 
+4.6 Sequence Diagram 130 
+4.6.1 Sequence Diagram Fitur Landing Page (PC-003) 130 
+4.6.2 Sequence Diagram Fitur Daftar Member (PC-003) 132 
+4.6.3 Sequence Diagram Fitur Master Data dan Kalkulator Harga (PC-002) 136 
+5. Kebutuhan Non-Fungsional Produk atau Aplikasi 140 
+5.1 Kebutuhan Produk 140 
+2 
+
+TEMPLATE SRS RPL SI GANJIL 2026/2027 
+5.1.1 Usability 140 
+5.1.2 Efficiency 141 
+5.2 Kebutuhan Teknis Implementasi Coding 144 
+5.2.1 Ketentuan Data 144 
+5.2.2 Validasi 147 
+ 
+3 
+
+TEMPLATE SRS RPL SI GANJIL 2026/2027 
+RIWAYAT REVISI 
+Keterangan 
+Revisi 
+Tanggal Alasan Perubahan Penanggungjawab  
+Revisi 
+Revisi 1 12-10-2026 Penyusunan awal SRS: pendahuluan, deskripsi produk, 
+kebutuhan eksternal, dan kebutuhan fungsional berdasarkan 
+konsep proyek 
+Ahmad Zaenuri Zafa Muzaky, Nailah 
+Putri Alidya 
+Revisi 2 14-10-2026 Perbaikan kebutuhan fungsional agar sesuai contoh, serta 
+penambahan use case diagram dan use case deskripsi 
+Ahmad Zaenuri Zafa Muzaky, Nailah 
+Putri Alidya 
+Revisi 3 15-10-2026 Perbaikan bagian pendahuluan sampai kebutuhan eksternal, 
+penyesuaian kalimat. 
+Ahmad Zaenuri Zafa Muzaky, Nailah 
+Putri Alidya 
+Revisi 4 19-10-2026 Penyempurnaan use case diagram (Owner dan Admin) dan 
+use case deskripsi, serta pengecekan konsistensi antar 
+bagian. 
+Ahmad Zaenuri Zafa Muzaky, Nailah 
+Putri Alidya 
+Revisi 5 20-10-2026  Revisi Keseluruhan Dokumen Ahmad Zaenuri Zafa Muzaky, Nailah 
+Putri Alidya 
+Revisi 6 25-10-2026 Pemisahan fitur Akun dan Cabang, penambahan alur lupa 
+password, penyesuaian istilah menjadi website, serta 
+pengurutan fitur berdasarkan fitur pertama yang diakses 
+pengguna 
+Ahmad Zaenuri Zafa Muzaky, Nailah 
+Putri Alidya 
+Revisi 7 01-11-2026  Penambahan peran Customer (landing page dan daftar 
+member) pada use case diagram, use case deskripsi, activity 
+diagram, dan class diagram  
+Ahmad Zaenuri Zafa Muzaky, Nailah 
+Putri Alidya  
+Revisi 8 06-11-2026 Revisi Class Diagram : hanya LandingPage yang berasosiasi 
+dengan Database, function yang membaca atau menulis data 
+dipindah dari DaftarMember ke LandingPage, Database 
+ditambah variabel nama_database (printcraft_db) dan function 
+koneksi(), serta parameter function disesuaikan dengan kolom 
+variabel. 
+Ahmad Zaenuri Zafa Muzaky, Nailah 
+Putri Alidya  
+Revisi 9 12-11-2026 Revisi Final Sebelum UTS Ahmad Zaenuri Zafa Muzaky, Nailah 
+Putri Alidya  
+Revisi 10 21-11-2026 Revisi Untuk Pengumpulan UTS Ahmad Zaenuri Zafa Muzaky, Nailah 
+Putri Alidya  
+Revisi 11 05-12-2026 Penyelarasan ERD/PDM (Bab 4.5.1), Class Diagram (Bab 
+4.5.2), Sequence Diagram (Bab 4.6.3), dan spesifikasi 
+lingkungan pengembangan dengan skema basis data terpadu 
+PrintCraft.  
+Ahmad Zaenuri Zafa Muzaky, Nailah 
+Putri Alidya 
+ 
+4 
+
+TEMPLATE SRS RPL SI GANJIL 2026/2027 
+1. Pendahuluan 
+Dokumen Software Requirement Specification (SRS) ini disusun sebagai landasan 
+formal dalam pengembangan PrintCraft, yaitu sistem manajemen internal dan kalkulator harga 
+custom berbasis web untuk vendor konveksi dan sablon. Dokumen ini merinci kebutuhan 
+sistem dari sisi pengguna, batasan operasional, hingga kebutuhan eksternal dan fungsional 
+produk. Sistematikanya mencakup pendahuluan, deskripsi produk, kebutuhan eksternal, 
+fungsional, non-fungsional, serta teknis implementasi coding. Susunan ini dibuat agar seluruh 
+pemangku kepentingan memperoleh pemahaman yang seragam. Tujuannya adalah 
+menyelaraskan ruang lingkup dan target pengembangan PrintCraft mulai dari tahap 
+perencanaan hingga pemeliharaan sistem. 
+1.1 Tujuan 
+a. Tujuan bagi Klien (Owner Duta Media)  
+a. Menjadi media komunikasi kebutuhan operasional vendor konveksi 
+dan sablon, sehingga sistem PrintCraft yang dibangun benar-benar 
+sesuai dengan alur kerja nyata di lapangan.  
+b. Menjadi dasar kesepakatan mengenai fitur dan batasan sistem yang 
+akan dikembangkan, sehingga klien memiliki gambaran yang jelas 
+tentang sistem yang akan diterima. 
+b. Tujuan bagi Product Owner  
+a. Menjadi dasar dalam menyusun product backlog dan 
+memprioritaskan fitur PrintCraft yang akan dikerjakan pada setiap 
+sprint.  
+b. Memastikan setiap kebutuhan pengguna terpetakan dengan jelas ke 
+dalam fitur sistem PrintCraft. 
+c. Tujuan bagi Scrum Master yaitu menjadi pedoman dalam memfasilitasi 
+proses Scrum, memantau Sprint Backlog, serta memastikan setiap item backlog 
+terpenuhi sesuai kesepakatan tim. 
+d. Tujuan bagi Development Team yaitu menjadi pedoman teknis dalam 
+merancang arsitektur sistem PrintCraft, basis data, antarmuka, serta 
+mengimplementasikan fitur-fitur PrintCraft sesuai kebutuhan fungsional dan 
+non-fungsional yang telah disepakati menggunakan framework Laravel. 
+5 
+
+TEMPLATE SRS RPL SI GANJIL 2026/2027 
+1.2 Deskripsi Umum Dokumen 
+Dokumen SRS PrintCraft ini disusun dengan sistematika sebagai berikut.  
+a. Pendahuluan berisi tujuan penyusunan, definisi dan istilah, serta 
+referensi. 
+b. Deskripsi Produk berisi proses bisnis, kategori pengguna, fitur, 
+karakteristik pengguna, batasan, dan dokumentasi pengguna. 
+c. Kebutuhan Eksternal berisi karakteristik tampilan, hardware, software, 
+dan komunikasi. 
+d. Kebutuhan Fungsional berisi rincian kebutuhan fungsional, use case 
+diagram dan deskripsinya, activity diagram, kebutuhan database (ERD 
+dan class diagram), serta sequence diagram. 
+e. Kebutuhan Non-Fungsional berisi usability dan efficiency 
+(performance, space, dan security). 
+f. Kebutuhan Teknis Implementasi Coding berisi ketentuan data dan 
+validasi. 
+1.3 Definisi dan Istilah 
+Berikut definisi dan istilah yang digunakan dalam dokumen SRS PrintCraft, 
+disajikan pada Tabel 1. 
+Tabel 1. Definisi dan Istilah  
+6 
+Istilah/Singkatan Definisi Sumber 
+SRS Software Requirement Specification, yaitu dokumen 
+spesifikasi kebutuhan perangkat lunak yang memuat apa 
+yang harus dilakukan sistem beserta batasannya 
+[1] 
+Scrum Kerangka kerja agile untuk mengembangkan perangkat 
+lunak secara iteratif dan bertahap 
+[2] 
+Sprint Periode kerja dengan durasi tetap dalam Scrum untuk 
+menyelesaikan item backlog yang dipilih 
+[2] 
+Product Backlog Daftar seluruh fitur dalam bentuk user story yang diberi 
+prioritas 
+[2] 
+Sprint Backlog Rincian tugas teknis dari item backlog yang dipilih untuk 
+sprint berjalan 
+[2] 
+API Application Programming Interface, yaitu antarmuka 
+pemrograman yang memungkinkan dua sistem saling 
+bertukar data 
+[3] 
+PHP Bahasa pemrograman sisi server yang digunakan untuk 
+membangun website 
+[6] 
+
+TEMPLATE SRS RPL SI GANJIL 2026/2027 
+ 
+ 
+7 
+MVC Model-View-Controller, yaitu arsitektur perangkat lunak yang 
+memisahkan model (data), tampilan, dan pengendali 
+[4] 
+Laravel Framework PHP open-source dengan arsitektur MVC [4] 
+UML Unified Modeling Language, yaitu bahasa pemodelan 
+standar untuk merancang sistem perangkat lunak 
+[1] 
+Use Case Diagram Diagram UML yang menggambarkan interaksi antara aktor 
+dengan sistem 
+[1] 
+Activity Diagram Diagram UML yang menggambarkan alur aktivitas dalam 
+sistem 
+[1] 
+Sequence Diagram Diagram UML yang menggambarkan interaksi antar objek 
+dalam urutan waktu 
+[1] 
+Class Diagram Diagram UML yang menggambarkan struktur kelas dan 
+hubungannya dalam sistem 
+[1] 
+ERD Entity Relationship Diagram, yaitu diagram yang 
+menggambarkan hubungan antar entitas dalam basis data 
+[1] 
+Whitebox Testing Pengujian perangkat lunak yang memeriksa struktur internal 
+kode program 
+[1] 
+Blackbox Testing Pengujian perangkat lunak yang memeriksa fungsionalitas 
+tanpa melihat struktur internal 
+[1] 
+Usability Testing Pengujian yang mengukur kemudahan penggunaan sistem 
+oleh pengguna 
+[5] 
+
+TEMPLATE SRS RPL SI GANJIL 2026/2027 
+1.4 Referensi  
+[1]  A. S. Rosa and M. Shalahuddin, Rekayasa Perangkat Lunak Terstruktur dan 
+Berorientasi Objek. Bandung, Indonesia: Informatika, 2018. 
+[2]  J. Partogi, Manajemen Modern dengan Scrum: Sebuah Petualangan Baru di 
+Abad 21 Menjadi Manajer Software Development Modern, 1st ed. Yogyakarta, 
+Indonesia: Andi, 2015. 
+[3]  A. Lauret, The Design of Web APIs. Shelter Island, NY, USA: Manning 
+Publications, 2019. 
+[4]  M. Stauffer, Laravel: Up & Running: A Framework for Building Modern PHP 
+Apps, 2nd ed. Sebastopol, CA, USA: O’Reilly Media, 2019. 
+[5]  J. Nielsen, Usability Engineering. Boston, MA, USA: Academic Press, 1993. 
+[6]  W3Schools, “PHP tutorial.” W3Schools.com. 
+https://www.w3schools.com/php/default.asp (accessed Oct. 19, 2026). 
+ 
+ 
+ 
+8 
+
+TEMPLATE SRS RPL SI GANJIL 2026/2027 
+2. Deskripsi Produk atau Website 
+2.1 Deskripsi Umum Produk atau Website 
+Customer menghubungi Admin untuk memesan produk konveksi dengan 
+menyampaikan spesifikasi bahan, ukuran, sablon, jumlah, dan tenggat waktu. Selain 
+itu, Customer juga dapat mendaftar sebagai member melalui landing page website 
+untuk mendapatkan potongan harga. Admin kemudian menghitung estimasi harga 
+berdasarkan spesifikasi pesanan dan status member (kategori customer). Setelah 
+kesepakatan harga, Customer melakukan pembayaran (DP atau lunas), lalu Admin 
+mencatat detail pesanan, status pembayaran, piutang, serta pembelian kaos dari pihak 
+ketiga. Setelah pesanan tercatat, Admin mencetak WOP sebagai acuan PIC produksi, 
+lalu membuat invoice dan mengirimkannya melalui WhatsApp dan/atau email. Owner 
+bertugas memantau seluruh pesanan, piutang, dan transaksi dari semua cabang untuk 
+keperluan audit. 
+Pengguna terdiri dari Owner, Admin, dan Customer. Customer bertindak 
+sebagai aktor eksternal yang aksesnya sebatas pada landing page, pendaftaran 
+member, dan penerimaan invoice. Laporan yang didapatkan oleh masing-masing 
+pengguna yaitu: Owner memperoleh ringkasan dashboard serta rekap penjualan, 
+piutang, dan keuangan dari semua cabang yang dapat difilter per cabang dan per 
+bulan. Admin memperoleh estimasi harga, daftar pesanan, invoice PDF, WOP cetak, 
+serta ringkasan dashboard dan rekap laporan pada cabang yang ditugaskan; 
+sedangkan Customer memperoleh konfirmasi pendaftaran member beserta informasi 
+potongan harga, dan invoice berformat PDF melalui WhatsApp dan email. 
+2.2 Kategori Pengguna Produk atau Website 
+Pengguna PrintCraft dikelompokkan menjadi pengguna internal yang 
+mengakses Website dan aktor eksternal yang tidak memiliki akun login. 
+1. Pengguna internal (mengakses Website setelah login)  
+a. Owner  
+Pemilik bisnis vendor konveksi dan sablon dengan akses penuh 
+terhadap seluruh data dan laporan dari semua cabang. 
+b. Admin  
+Pengelola operasional harian yang mencatat pesanan, transaksi, dan 
+pengadaan kaos pada cabang yang ditugaskan. 
+2. Aktor eksternal ((tidak login ke Website)  
+9 
+
+TEMPLATE SRS RPL SI GANJIL 2026/2027 
+a. Customer (Pelanggan) 
+Pihak yang memesan produk, dapat mendaftar sebagai member 
+melalui landing page, dan menerima invoice PDF melalui WhatsApp 
+dan email setelah diproses oleh Admin; tidak memiliki akun login. 
+2.3 Fitur Website 
+Fitur PrintCraft dituliskan secara umum pada tabel berikut. ID fitur 
+memakai kode PC (singkatan PrintCraft) dan diurutkan dari fitur yang pertama 
+diakses pengguna (Login) sampai fitur yang terakhir diakses (Dashboard dan 
+Rekap Laporan). Jumlah fitur utama adalah enam sesuai konsep proyek. Fitur 
+pertama (PC-001) terdiri dari Login, Akun, dan Cabang. Fitur Landing Page dan 
+Daftar Member dikelompokkan pada PC-003 karena data member tersimpan 
+sebagai data customer dengan kategori Member.  
+Tabel 2. Rincian Fitur (Berdasarkan ID Fitur) 
+2.4 Karakteristik Pengguna Website 
+Karakteristik pengguna PrintCraft, yang mencakup tugas, hak akses, dan 
+kemampuan yang harus dimiliki, dijabarkan pada tabel berikut. Customer 
+dimasukkan sebagai aktor eksternal karena tidak memiliki akun login, hanya 
+mengakses landing page dan menerima invoice. 
+ 
+ 
+10 
+Kategori Pengguna ID Fitur Fitur 
+Owner, Admin PC-001 Login 
+Owner PC-001 Akun 
+Owner PC-001 Cabang 
+Owner, Admin PC-002 Master Data dan Kalkulator Harga 
+Owner, Admin PC-003 Pesanan dan Data Customer 
+Customer PC-003 Landing Page dan Daftar Member 
+Owner, Admin PC-004 Pengadaan Kaos 
+Owner, Admin PC-005 Invoice dan WOP 
+Owner, Admin PC-006 Dashboard dan Rekap Laporan 
+
+TEMPLATE SRS RPL SI GANJIL 2026/2027 
+Tabel 3. Karakteristik Pengguna 
+Kategori 
+Pengguna 
+Tugas Hak Akses ke Website Kemampuan yang harus 
+dimiliki 
+Owner Memantau operasional dan 
+keuangan seluruh cabang secara 
+jarak jauh melalui laporan per 
+cabang dan per bulan; mengelola 
+akun, cabang, dan master data 
+Seluruh fitur (PC-001 
+sampai PC-006) pada 
+semua cabang 
+Membaca laporan 
+penjualan, piutang, dan 
+keuangan; menganalisis 
+data antar cabang; 
+mengoperasikan browser 
+web 
+Admin Menghitung estimasi harga; 
+mencatat pesanan, deadline, status 
+pembayaran, dan piutang; 
+mengelola data customer; mencatat 
+pengadaan kaos; membuat dan 
+mengirim invoice; mencetak WOP; 
+memantau dashboard dan rekap 
+laporan cabangnya 
+ 
+PC-001 (hanya Login), 
+PC-002 (hanya kalkulator 
+harga), dan PC-003 sampai 
+PC-006 pada cabang yang 
+ditugaskan 
+ 
+Entry data dengan teliti; 
+memahami alur pesanan 
+konveksi (bahan, ukuran, 
+jenis sablon, DP atau 
+Lunas); mengoperasikan 
+browser web 
+Customer 
+(aktor 
+eksternal) 
+Memesan produk, mendaftar 
+member, dan menerima invoice 
+Hanya landing page 
+(PC-003, Daftar Member); 
+tidak dapat login ke sistem 
+internal; menerima invoice 
+PDF 
+Mengoperasikan browser 
+web, menggunakan 
+WhatsApp atau email, dan 
+membuka file PDF 
+ 
+2.5 Batasan Produk atau Website 
+Seluruh fitur PrintCraft dikerjakan, sehingga batasan berikut hanya mencakup 
+teknologi, format data, dan hak akses. 
+a. Framework 
+PrintCraft dibangun dengan PHP dan framework Laravel menggunakan 
+arsitektur MVC. 
+b. Basis data 
+MySQL atau MariaDB sebagai basis data tunggal yang terpusat untuk seluruh 
+cabang. 
+c. Platform 
+Website yang diakses lewat browser di komputer atau smartphone. Website 
+tidak tersedia dalam bentuk aplikasi yang diinstal dan tidak ada mode offline, 
+sehingga koneksi internet wajib tersedia. 
+d. Format data 
+Nilai uang diinput sebagai angka dibulatkan ke rupiah terdekat, nomor 
+WhatsApp customer diinput dalam format nomor Indonesia, serta invoice dan 
+WOP hanya dihasilkan dalam format PDF. 
+e. Hak akses pengguna 
+11 
+
+TEMPLATE SRS RPL SI GANJIL 2026/2027 
+Customer tidak memiliki akun login, hanya dapat mengakses landing page 
+untuk mendaftar member, dan menerima invoice PDF. 
+f. Hak akses fitur Akun, Cabang, dan Master Data 
+Hanya Owner yang dapat mengelolanya. Admin hanya memakai kalkulator 
+harga. 
+g. Hak akses Dashboard dan Rekap Laporan 
+Owner melihat semua cabang, sedangkan Admin hanya melihat cabangnya 
+sendiri. 
+h. Pembayaran  
+Sistem hanya mencatat status pembayaran (DP atau Lunas) beserta sisa 
+piutang. Sistem tidak menyediakan pembayaran online dan tidak memverifikasi 
+pembayaran secara otomatis. 
+i. Pengadaan kaos  
+Sistem hanya mencatat pembelian kaos dari pihak ketiga per pesanan. Sistem 
+tidak mengelola stok gudang dan tidak memproses pemesanan langsung ke 
+pemasok. 
+j. WOP (Work Order Print)   
+Dicetak tanpa nominal harga karena hanya menjadi acuan PIC produksi. 
+k. Invoice  
+Pengiriman hanya melalui WhatsApp dan email, dan keberhasilannya 
+bergantung pada layanan API WhatsApp dan email pihak ketiga serta 
+kebenaran nomor atau alamat tujuan. 
+l. Estimasi harga 
+Hasil kalkulator harga bergantung pada keakuratan master data yang diatur 
+Owner. 
+m. Bahasa yang digunakan  
+Antarmuka dan pesan sistem hanya tersedia dalam Bahasa Indonesia. 
+2.6 Dokumentasi Pengguna 
+Dokumentasi pengguna yang akan diserahkan kepada klien (Owner Duta 
+Media) saat serah terima adalah User Manual (Buku Panduan Pengguna) berformat 
+PDF. Dokumen ini berisi: 
+a. Panduan login dan penggunaan website untuk Owner dan Admin. 
+12 
+
+TEMPLATE SRS RPL SI GANJIL 2026/2027 
+b. Langkah penggunaan setiap fitur, mulai dari kalkulator harga, pencatatan 
+pesanan, pengadaan kaos, pembuatan dan pengiriman invoice, pencetakan WOP, 
+hingga pembacaan dashboard dan rekap laporan. 
+c. Daftar pesan kesalahan beserta cara penanganannya. 
+3. Kebutuhan Eksternal Website 
+3.1 Karakteristik Tampilan Pengguna 
+a. Ukuran layar responsif.  
+Ukuran layar responsif: Tampilan utama dirancang optimal untuk 
+desktop dan laptop (lebar standar 1440 px, minimal 1024 px). 
+Antarmuka dapat diakses secara responsif dari smartphone (lebar 
+minimal 360 px), dengan tata letak otomatis mereflow menjadi kartu 
+vertikal tunggal, menu navigasi berbentuk drawer ringkas, dan ukuran 
+target sentuh tombol minimal 44×44 px.  
+b. Tata letak 
+Menu navigasi utama berada pada sidebar sisi kiri (lebar 256 px / fixed) 
+pada desktop dan berubah menjadi menu ringkas pada layar kecil. 
+Header atas (tinggi 64 px / sticky) memuat kolom pencarian global 
+real-time dan profil pengguna aktif. Menu yang tampil disesuaikan 
+dengan peran pengguna: a. Owner melihat seluruh menu multi-cabang: 
+Dashboard Konsolidasi, Rekap Keuangan, Manajemen Akun, Cabang 
+Workshop, Master Komponen, Kalkulator Harga, Data Pesanan, 
+Pelanggan & Member, Pengadaan Kaos, Faktur Invoice, serta Work 
+Order (WOP). b. Admin Cabang tidak melihat menu Akun, Cabang, dan 
+Master Data, hanya melihat menu Kalkulator Harga (margin terkunci 
+30%), serta dibatasi hanya dapat melihat dan mengelola data transaksi 
+pada cabangnya sendiri. 
+c. Customer 
+Customer mengakses landing page publik mandiri dan formulir 
+pendaftaran member tanpa perlu login ke sistem.  
+ 
+ 
+ 
+ 
+13 
+
+TEMPLATE SRS RPL SI GANJIL 2026/2027 
+d. Standar tombol 
+1. Tombol aksi utama (Login, Simpan, Buat Pesanan, Buat Invoice) 
+berwarna Vibrant Violet #7C3AED (hover: #6D28D9) dengan sudut 
+membulat modern (rounded-xl) dan konsisten di sudut kanan bawah 
+form atau header tabel. 
+2. Tombol Batal dan aksi sekunder menggunakan border Slate #E2E8F0 
+dengan latar putih dan teks Slate 700 (#334155)  
+3. Tombol Hapus berwarna Rose Red #DC2626 dan didahului dialog 
+konfirmasi eksplisit sebelum data dihapus permanen. 
+4. Tombol Kirim Invoice dan Konfirmasi Pelunasan berwarna Emerald 
+Green #16A34A. 
+e. Highlight status 
+1. Status pembayaran: DP 50% beraksen amber lembut (bg-amber-50, 
+text-amber-700), Lunas beraksen hijau lembut (bg-emerald-50, 
+text-emerald-700), dan piutang melewati deadline beraksen merah 
+lembut (bg-rose-50, text-rose-700). 
+2. Deadline pesanan mendekati batas (≤ 3 hari) diberi penanda warna 
+oranye (bg-orange-50, text-orange-700). 
+3. Status keanggotaan Member Customer diberi lencana warna violet 
+lembut (bg-violet-50, text-violet-700).  
+f. Format pesan error dan notifikasi 
+Format notifikasi dan pesan error: Umpan balik sistem disajikan melalui 
+Floating Toast Notification di sudut kanan atas layar berlatar gelap Dark 
+Slate (#0F172A). Pesan error validasi formulir tampil tepat di bawah kolom 
+input dengan teks merah (#DC2626). 
+g. Format data 
+Format data: Mata uang ditampilkan dalam format standar Rupiah bulat 
+tanpa sen (contoh: Rp 1.250.000) menggunakan font JetBrains Mono. 
+Tanggal berformat DD-MM-YYYY, dan kode transaksi menggunakan 
+penomoran alfanumerik otomatis (ORD-YYYY-XXX, PO-YYYY-XXX, 
+INV-YYYY-XXX, WOP-YYYY-XXX).  
+ 
+ 
+ 
+14 
+
+TEMPLATE SRS RPL SI GANJIL 2026/2027 
+h. Cetak invoice dan WOP 
+Invoice dan Work Order Production (WOP) dihasilkan dalam format PDF 
+siap cetak ukuran A4. Dokumen WOP produksi tidak menampilkan nominal 
+harga, total biaya, maupun rincian pembayaran.  
+i. Landing Page 
+Landing Page Halaman publik tanpa login yang memuat profil konveksi, 
+katalog bahan kain dan sablon, kalkulator estimasi mandiri, tombol Daftar 
+Member Online. 
+3.2 Karakteristik Hardware 
+ Customer tidak membutuhkan hardware khusus, cukup smartphone atau 
+komputer untuk membuka landing page, WhatsApp, email, dan file PDF. 
+a. Hardware untuk pengguna (Owner dan Admin)  
+Komputer atau laptop dengan prosesor dual-core minimal 1,6 GHz, 
+RAM minimal 4 GB, dan resolusi layar minimal 1366×768. Smartphone 
+menggunakan Android 8.0 atau iOS 13 ke atas dengan RAM minimal 2 GB 
+untuk pemantauan jarak jauh. Printer standar pendukung kertas A4 untuk 
+mencetak invoice dan WOP, serta koneksi internet minimal 2 Mbps. 
+b. Hardware untuk pengembangan (sesuai Project Charter)   
+Laptop atau PC pengembang dengan spesifikasi: prosesor Intel Core i3 
+atau AMD Ryzen 3, RAM minimal 8 GB, dan media penyimpanan SSD minimal 
+512 GB/1 TB. 
+c. Server (hosting)  
+Layanan web hosting komersial dengan alokasi penyimpanan SSD 
+minimal 5 GB dan konektivitas stabil. 
+3.3 Karakteristik Software 
+a. Software untuk pengguna (Owner dan Admin) 
+Software pendukung yang dibutuhkan untuk mengoperasikan website 
+PrintCraft meliputi browser dan pembaca PDF. Browser yang didukung 
+adalah Google Chrome versi minimal 100 sebagai browser utama, Mozilla 
+Firefox versi minimal 100 dan Microsoft Edge versi minimal 100 sebagai 
+browser alternatif, serta Safari versi minimal 15 untuk perangkat Apple. 
+15 
+
+TEMPLATE SRS RPL SI GANJIL 2026/2027 
+Pembaca PDF seperti Adobe Acrobat Reader DC 2022 atau penampil PDF 
+bawaan browser digunakan untuk membuka dan mencetak invoice dan 
+WOP. Tidak diperlukan software office atau library tambahan yang harus 
+diinstal pengguna. 
+b. Software untuk customer   
+WhatsApp (versi terbaru) dan atau aplikasi email, serta pembaca PDF, 
+untuk menerima dan membuka invoice. 
+c. Software untuk pengembangan dan server 
+Perangkat lunak untuk pengembangan dan server meliputi PHP versi 
+8.3 sebagai bahasa pemrograman, Laravel versi 12 sebagai framework 
+MVC berbasis PHP yang menangani logika backend sekaligus antarmuka 
+melalui Blade templating engine, MySQL versi 8.4 sebagai basis data, serta 
+Composer versi terbaru sebagai pengelola dependensi PHP. Antarmuka 
+dikembangkan menggunakan Tailwind CSS versi terbaru yang dimuat 
+melalui CDN. Server lokal pengembangan menggunakan Laragon atau 
+Docker versi terbaru, dengan Visual Studio Code sebagai penyunting kode, 
+Draw.io untuk pemodelan UML dan ERD, serta Figma versi web untuk 
+perancangan antarmuka. 
+3.4 Karakteristik Komunikasi 
+a. Protokol  
+Seluruh komunikasi antara browser dan server, termasuk landing page 
+dan form daftar member, menggunakan HTTPS (SSL/TLS) di domain resmi.  
+b. Enkripsi password  
+Password pengguna disimpan dalam bentuk hash (bcrypt) dan tidak 
+pernah ditampilkan ulang. 
+c. Autentikasi dan sesi  
+Pengguna internal (Owner dan Admin) harus melakukan login dengan 
+username dan password yang valid sebelum dapat mengakses fitur website. 
+Sesi login berakhir ketika pengguna melakukan logout, sehingga pengguna 
+harus login kembali. Pada fitur lupa password, website mengirim tautan reset 
+ke email akun yang bersangkutan. Tautan tersebut hanya berlaku selama 60 
+menit dan hanya dapat digunakan satu kali. Jika tautan sudah kedaluwarsa, 
+pengguna harus meminta tautan reset yang baru. 
+16 
+
+TEMPLATE SRS RPL SI GANJIL 2026/2027 
+d. Hak akses  
+Akses dibedakan per peran (Owner dan Admin). Admin hanya dapat 
+membaca dan mengubah data cabangnya. 
+e. Integrasi pengiriman invoice 
+Invoice PDF dikirim ke WhatsApp customer melalui API WhatsApp 
+pihak ketiga. Invoice juga dapat dikirim ke email customer melalui layanan 
+email (SMTP). Tautan reset password pada fitur lupa password juga dikirim ke 
+email pengguna melalui layanan SMTP yang sama. Status pengiriman (terkirim 
+atau gagal) dicatat oleh sistem. 
+f. Format pertukaran data  
+Komunikasi dengan API pihak ketiga menggunakan format JSON 
+melalui HTTPS. File invoice dan WOP dibuat berformat PDF. 
+g. Bahasa  
+Seluruh antarmuka dan pesan sistem menggunakan Bahasa Indonesia. 
+h. Sinkronisasi  
+Data bersifat terpusat di satu basis data. Perubahan yang dilakukan 
+Admin langsung tersedia bagi Owner pada dashboard dan rekap laporan. 
+4. Kebutuhan Fungsional Website 
+4.1 Kebutuhan Fungsional 
+a. Kebutuhan fungsional pengguna Owner terdiri dari: 
+1. Login 
+a. Login pengguna 
+b. Logout 
+c. Lupa password (reset password) 
+2. Akun 
+a. Tampil data akun 
+b. Tambah data akun 
+c. Ubah data akun 
+d. Hapus data akun 
+e. Reset password akun 
+f. Cari data akun berdasarkan nama atau username 
+3. Cabang 
+a. Tampil data cabang 
+b. Tambah data cabang 
+17 
+
+TEMPLATE SRS RPL SI GANJIL 2026/2027 
+c. Ubah data cabang 
+d. Hapus data cabang 
+e. Cari data cabang berdasarkan nama 
+4. Master Data dan Kalkulator Harga 
+a. Tampil data master 
+b. Tambah data master  
+c. Ubah data master 
+d. Hapus data master 
+e. Cari data master berdasarkan nama 
+f. Hitung estimasi harga 
+g. Simpan estimasi menjadi pesanan 
+5. Pesanan dan Data Customer 
+a. Tampil data pesanan 
+b. Tambah data pesanan 
+c. Ubah data pesanan 
+d. Hapus data pesanan 
+e. Catat pembayaran (DP atau Lunas) dan hitung sisa piutang 
+f. Cari dan filter data pesanan 
+g. Tampil data customer 
+h. Tambah data customer 
+i. Ubah data customer 
+j. Hapus data customer 
+k. Cari data customer berdasarkan nama atau nomor WhatsApp 
+6. Pengadaan Kaos 
+a. Tampil data pengadaan kaos 
+b. Tambah data pengadaan kaos 
+c. Ubah data pengadaan kaos 
+d. Hapus data pengadaan kaos 
+e. Ubah status pengadaan 
+f. Cari data pengadaan berdasarkan nomor pesanan 
+7. Invoice dan WOP 
+a. Tampil data invoice 
+b. Buat invoice PDF 
+c. Kirim invoice melalui WhatsApp dan email 
+18 
+
+TEMPLATE SRS RPL SI GANJIL 2026/2027 
+d. Cetak WOP 
+e. Cari data invoice berdasarkan nomor pesanan 
+8. Dashboard dan Rekap Laporan 
+a. Tampil ringkasan dashboard 
+b. Tampil rekap penjualan, piutang, dan keuangan 
+c. Filter laporan berdasarkan cabang dan bulan 
+b. Kebutuhan fungsional pengguna Admin terdiri dari :  
+1. Login 
+a. Login pengguna 
+b. Logout 
+c. Lupa password (reset password) 
+2. Master Data dan Kalkulator Harga 
+a. Hitung estimasi harga 
+b. Simpan estimasi menjadi pesanan 
+3. Pesanan dan Data Customer 
+a. Tampil data pesanan 
+b. Tambah data pesanan 
+c. Ubah data pesanan 
+d. Hapus data pesanan 
+e. Catat pembayaran (DP atau Lunas) dan hitung sisa piutang 
+f.  Cari dan filter data pesanan 
+g. Tampil data customer 
+h. Tambah data customer 
+i. Ubah data customer 
+j. Hapus data customer 
+k. Cari data customer berdasarkan nama atau nomor WhatsApp 
+4. Pengadaan Kaos 
+a. Tampil data pengadaan kaos 
+b. Tambah data pengadaan kaos 
+c. Ubah data pengadaan kaos 
+d. Hapus data pengadaan kaos 
+e. Ubah status pengadaan 
+f. Cari data pengadaan berdasarkan nomor pesanan 
+5. Invoice dan WOP 
+19 
+
+TEMPLATE SRS RPL SI GANJIL 2026/2027 
+a. Tampil data invoice 
+b. Buat invoice PDF 
+c. Kirim invoice melalui WhatsApp dan email 
+d. Cetak WOP 
+e. Cari data invoice berdasarkan nomor pesanan 
+6. Dashboard dan Rekap Laporan 
+a. Tampil ringkasan dashboard cabang 
+b. Tampil rekap penjualan, piutang, dan keuangan cabang 
+c. Filter laporan berdasarkan bulan 
+ 
+c. Kebutuhan fungsional pengguna Customer terdiri dari: 
+1. Landing Page dan Daftar Member 
+a. Tampil landing page 
+b. Form Daftar member 
+ 
+ 
+20 
+
+TEMPLATE SRS RPL SI GANJIL 2026/2027 
+4.2 Use case Diagram 
+ 
+Gambar 1. Use Case Diagram Pengguna Owner 
+Link Draw.io (View Only): [Use Case Diagram Owner] 
+Gambar 1 merupakan use case diagram untuk pengguna Owner. Owner 
+memiliki hak akses penuh terhadap seluruh fitur internal sistem yang meliputi 
+pengelolaan Akun, Cabang, Master Data dan Kalkulator Harga, Pesanan dan Data 
+Customer, Pengadaan Kaos, Invoice dan WOP, serta Dashboard dan Rekap Laporan. 
+Seluruh fitur utama operasional memiliki relasi <<include>> ke use case Login karena 
+memerlukan proses otentikasi akun Owner sebelum dapat diakses.  Selain itu, 
+Customer bertindak sebagai aktor eksternal yang menerima bukti transaksi secara 
+langsung dari use case Invoice dan WOP.  
+ 
+21 
+
+
+TEMPLATE SRS RPL SI GANJIL 2026/2027 
+ 
+ 
+Gambar 2. Use Case Diagram Pengguna Admin 
+Link Draw.io (View Only): [Use Case Diagram Admin] 
+Gambar 2 merupakan use case diagram untuk pengguna Admin. Admin harus 
+login untuk mengakses fitur master data dan kalkulator harga, pesanan dan data 
+customer, pengadaan kaos, invoice dan WOP, serta dashboard dan rekap laporan 
+pada cabang yang ditugaskan. Customer adalah aktor eksternal yang tidak login, 
+menerima invoice, dan dapat mendaftar member (Gambar 3). 
+ 
+ 
+22 
+
+
+TEMPLATE SRS RPL SI GANJIL 2026/2027 
+ 
+Gambar 3. Use Case Diagram Customer 
+Link Draw.io (View Only): [Use Case Diagram Customer]  
+Gambar 3 merupakan use case diagram untuk pengguna Customer. Customer 
+mengakses landing page website Duta Media tanpa login, lalu mendaftar sebagai 
+member melalui tombol Daftar Member untuk memperoleh potongan harga saat 
+bertransaksi. Karena Customer tidak memiliki akun login, use case Landing Page dan 
+Daftar Member tidak memiliki hubungan include ke Login. Customer juga menerima 
+invoice dari use case Invoice dan WOP yang dikelola Owner dan Admin. 
+ 
+23 
+
+
+TEMPLATE SRS RPL SI GANJIL 2026/2027 
+4.3 Use case Deskripsi 
+4.3.1 Use case deskripsi fitur Login 
+Tabel 7. Use Case Deskripsi Login 
+Nama Use Case Login 
+Aktor Owner, Admin 
+Deskripsi Login terdiri dari login pengguna, logout, dan lupa password (reset 
+password) 
+Pre-condition Pengguna memiliki username dan password yang aktif 
+Post-condition Website menampilkan halaman dashboard sesuai peran pengguna 
+Login pengguna 
+Aktor Website 
+1. Buka website 1. Menampilkan halaman login 
+2. Isikan username dan password   
+3. Klik tombol login 2. Mengecek username dan password valid atau 
+tidak 
+  3. Menampilkan halaman dashboard sesuai peran 
+Alur alternatif : jika username atau password yang dimasukkan salah maka website menampilkan 
+pesan. 
+Logout 
+Aktor Website 
+1. Klik tombol logout 1. Menampilkan konfirmasi logout 
+2. Klik tombol ya 2. Mengakhiri sesi pengguna 
+  3. Menampilkan halaman login 
+Alur alternatif : jika klik tombol batal maka website kembali ke halaman terakhir. 
+Lupa password (reset password) 
+Aktor Website 
+1. Buka website 1. Menampilkan halaman login 
+2. Klik lupa password 2. Menampilkan halaman cek username 
+3. Isikan username pada textbox yang tersedia   
+4. Klik tombol kirim 3. Mengecek username 
+ 4. Mengirim tautan reset ke email 
+ 5. Menampilkan pesan tautan reset telah dikirim 
+ 5. Buka tautan reset pada email 6. Memeriksa keabsahan tautan 
+ 7. Menampilkan halaman input password baru 
+6. Isikan password baru  
+7. Klik tombol ubah 8. Memvalidasi password baru 
+  9. Menyimpan password baru 
+  10. Menampilkan konfirmasi ubah password 
+24 
+
+TEMPLATE SRS RPL SI GANJIL 2026/2027 
+Alur alternatif : jika username tidak ditemukan maka website tetap menampilkan pesan netral bahwa 
+tautan reset telah dikirim, tanpa mengirim email; jika tautan tidak valid atau sudah kedaluwarsa maka 
+website menampilkan pesan lalu kembali ke halaman login; jika password baru tidak sesuai ketentuan 
+maka website menampilkan pesan lalu kembali ke halaman input password baru. 
+4.3.2 Use case deskripsi Akun 
+Tabel 8. Use Case Deskripsi Akun 
+Nama Use Case Akun 
+Aktor Owner 
+Deskripsi Akun terdiri dari tampil, tambah, ubah, hapus, reset password, dan cari 
+data akun 
+Pre-condition Owner sudah login 
+Post-condition Website menampilkan halaman daftar akun yang sudah diperbarui 
+Tampil data akun 
+Aktor Website 
+1. Klik menu Akun 1. Menampilkan halaman daftar 
+akun 
+Alur alternatif : jika belum ada data maka website menampilkan pesan data belum tersedia. 
+Tambah data akun 
+Aktor Website 
+1. Klik menu Akun 1. Menampilkan halaman daftar 
+akun 
+2. Klik tombol tambah 2. Menampilkan halaman form 
+tambah akun 
+3. Isikan email, nama, username, password, peran, dan 
+cabang 
+  
+4. Klik tombol simpan 3. Memvalidasi data 
+  4. Menyimpan data akun 
+  5. Menampilkan halaman daftar 
+akun beserta pesan data 
+berhasil ditambahkan 
+Alur alternatif : jika data tidak valid atau username sudah dipakai maka website menampilkan 
+pesan. 
+Ubah data akun 
+Aktor Website 
+1. Klik menu Akun 1. Menampilkan halaman daftar 
+akun 
+2. Klik tombol ubah pada akun 2. Menampilkan halaman form 
+ubah akun berisi data lama 
+3. Ubah email, nama, username, peran, dan cabang   
+4. Klik tombol simpan 3. Memvalidasi data 
+  4. Menyimpan perubahan data 
+akun 
+25 
+
+TEMPLATE SRS RPL SI GANJIL 2026/2027 
+  5. Menampilkan halaman daftar 
+akun beserta pesan data 
+berhasil diubah 
+Alur alternatif : jika data tidak valid atau username sudah dipakai maka website menampilkan 
+pesan. 
+Hapus data akun 
+Aktor Website 
+1. Klik menu Akun 1. Menampilkan halaman daftar 
+akun 
+2. Klik tombol hapus pada akun 2. Menampilkan konfirmasi 
+hapus 
+3. Klik tombol ya 3. Mengecek apakah akun 
+sedang dipakai login 
+  4. Menghapus data akun 
+  5. Menampilkan halaman daftar 
+akun beserta pesan data 
+berhasil dihapus 
+Alur alternatif : jika klik tombol batal maka website kembali ke halaman daftar akun; jika akun 
+yang dihapus sedang dipakai login maka website menampilkan pesan data tidak dapat dihapus. 
+Reset password akun 
+Aktor Website 
+1. Klik menu Akun 1. Menampilkan halaman daftar 
+akun 
+2. Klik tombol reset password pada akun 2. Menampilkan halaman form 
+password baru 
+3. Isikan password baru   
+4. Klik tombol simpan 3. Memvalidasi password baru 
+  4. Menyimpan password baru 
+  5. Menampilkan konfirmasi 
+password berhasil diubah 
+Alur alternatif : jika password tidak sesuai ketentuan maka website menampilkan pesan. 
+Cari data akun 
+Aktor Website 
+1. Klik menu Akun 1. Menampilkan halaman daftar 
+akun 
+2. Isikan nama atau username pada kolom cari   
+3. Klik tombol cari 2. Mencari data akun 
+  3. Menampilkan daftar akun 
+yang sesuai 
+Alur alternatif : jika data tidak ditemukan maka website menampilkan pesan data tidak 
+ditemukan. 
+ 
+ 
+26 
+
+TEMPLATE SRS RPL SI GANJIL 2026/2027 
+4.3.3 Use case deskripsi Cabang 
+Tabel 9. Use Case Deskripsi Cabang 
+Nama Use 
+Case 
+Cabang 
+Aktor Owner 
+Deskripsi Cabang terdiri dari tampil, tambah, ubah, hapus, dan cari data cabang 
+Pre-condition Owner sudah login 
+Post-condition Website menampilkan halaman daftar cabang yang sudah diperbarui 
+Tampil data cabang 
+Aktor Website 
+1. Klik menu Cabang 1. Menampilkan halaman daftar 
+cabang 
+Alur alternatif : jika belum ada data maka website menampilkan pesan data belum tersedia. 
+Tambah data cabang 
+Aktor Website 
+1. Klik menu Cabang 1. Menampilkan halaman daftar 
+cabang 
+2. Klik tombol tambah 2. Menampilkan halaman form 
+tambah cabang 
+3. Isikan nama, alamat, dan nomor telepon   
+4. Klik tombol simpan 3. Memvalidasi data 
+  4. Menyimpan data cabang 
+  5. Menampilkan halaman daftar 
+cabang beserta pesan data 
+berhasil ditambahkan 
+Alur alternatif : jika data tidak valid maka website menampilkan pesan. 
+Ubah data cabang 
+Aktor Website 
+1. Klik menu Cabang 1. Menampilkan halaman daftar 
+cabang 
+2. Klik tombol ubah pada cabang 2. Menampilkan halaman form 
+ubah cabang berisi data lama 
+3. Ubah data cabang   
+4. Klik tombol simpan 3. Memvalidasi data 
+  4. Menyimpan perubahan data 
+cabang 
+  5. Menampilkan halaman daftar 
+cabang beserta pesan data 
+berhasil diubah 
+Alur alternatif : jika data tidak valid maka website menampilkan pesan. 
+Hapus data cabang 
+Aktor Website 
+27 
+
+TEMPLATE SRS RPL SI GANJIL 2026/2027 
+1. Klik menu Cabang 1. Menampilkan halaman daftar 
+cabang 
+2. Klik tombol hapus pada cabang 2. Menampilkan konfirmasi 
+hapus 
+3. Klik tombol ya 3. Mengecek apakah cabang 
+masih memiliki akun atau 
+pesanan 
+  4. Menghapus data cabang 
+  5. Menampilkan halaman daftar 
+cabang beserta pesan data 
+berhasil dihapus 
+Alur alternatif : jika klik tombol batal maka website kembali ke halaman daftar cabang; jika 
+cabang masih memiliki akun atau pesanan maka website menampilkan pesan data tidak dapat 
+dihapus. 
+Cari data cabang 
+Aktor Website 
+1. Klik menu Cabang 1. Menampilkan halaman daftar 
+cabang 
+2. Isikan nama cabang pada kolom cari   
+3. Klik tombol cari 2. Mencari data cabang 
+  3. Menampilkan daftar cabang 
+yang sesuai 
+Alur alternatif : jika data tidak ditemukan maka website menampilkan pesan data tidak 
+ditemukan. 
+ 
+28 
+
+TEMPLATE SRS RPL SI GANJIL 2026/2027 
+4.3.4 Use case deskripsi Master Data dan Kalkulator Harga 
+Tabel 10. Use Case Deskripsi Master Data dan Kalkulator Harga 
+Nama Use 
+Case 
+Master Data dan Kalkulator Harga 
+Aktor Owner, Admin 
+Deskripsi Master Data dan Kalkulator Harga terdiri dari tampil, tambah, ubah, hapus, dan 
+cari data master (bahan, ukuran, jenis sablon, kategori customer, tarif), serta 
+hitung estimasi harga dan simpan estimasi menjadi pesanan. Data master 
+hanya dapat dikelola Owner, sedangkan Admin hanya menggunakan kalkulator 
+harga 
+Pre-condition Pengguna sudah login 
+Post-conditio
+n 
+Website menampilkan data master yang sudah diperbarui, hasil estimasi harga, 
+atau data pesanan baru 
+Tampil data master (Owner) 
+Aktor Website 
+1. Klik menu Master Data 1. Menampilkan pilihan 
+kelompok data 
+2. Pilih kelompok data 2. Menampilkan halaman daftar 
+data pada kelompok terpilih 
+Alur alternatif : jika belum ada data maka website menampilkan pesan data belum tersedia. 
+Tambah data master (Owner) 
+Aktor Website 
+1. Klik menu Master Data 1. Menampilkan pilihan 
+kelompok data 
+2. Pilih kelompok data 2. Menampilkan halaman daftar 
+data pada kelompok terpilih 
+3. Klik tombol tambah 3. Menampilkan halaman form 
+tambah data 
+4. Isikan nama dan nilai (harga atau tarif)   
+5. Klik tombol simpan 4. Memvalidasi data 
+  5. Menyimpan data master 
+  6. Menampilkan halaman daftar 
+data beserta pesan data 
+berhasil ditambahkan 
+Alur alternatif : jika data tidak valid atau nama sudah ada maka website menampilkan pesan. 
+Ubah data master (Owner) 
+Aktor Website 
+1. Klik menu Master Data 1. Menampilkan pilihan 
+kelompok data 
+2. Pilih kelompok data 2. Menampilkan halaman daftar 
+data pada kelompok terpilih 
+3. Klik tombol ubah pada data 3. Menampilkan halaman form 
+ubah data berisi data lama 
+29 
+
+TEMPLATE SRS RPL SI GANJIL 2026/2027 
+4. Ubah data master   
+5. Klik tombol simpan 4. Memvalidasi data 
+  5. Menyimpan perubahan data 
+master 
+  6. Menampilkan halaman daftar 
+data beserta pesan data 
+berhasil diubah 
+Alur alternatif : jika data tidak valid maka website menampilkan pesan. 
+Hapus data master (Owner) 
+Aktor Website 
+1. Klik menu Master Data 1. Menampilkan pilihan 
+kelompok data 
+2. Pilih kelompok data 2. Menampilkan halaman daftar 
+data pada kelompok terpilih 
+3. Klik tombol hapus pada data 3. Menampilkan konfirmasi 
+hapus 
+4. Klik tombol ya 4. Mengecek apakah data 
+master masih dipakai pada 
+pesanan 
+  5. Menghapus data master 
+  6. Menampilkan halaman daftar 
+data beserta pesan data 
+berhasil dihapus 
+Alur alternatif : jika klik tombol batal maka website kembali ke halaman daftar data; jika data 
+masih dipakai pada pesanan maka website menampilkan pesan data tidak dapat dihapus. 
+Cari data master (Owner) 
+Aktor Website 
+1. Klik menu Master Data 1. Menampilkan pilihan 
+kelompok data 
+2. Pilih kelompok data 2. Menampilkan halaman daftar 
+data pada kelompok terpilih 
+3. Isikan nama pada kolom cari   
+4. Klik tombol cari 3. Mencari data master 
+  4. Menampilkan daftar data 
+yang sesuai 
+Alur alternatif : jika data tidak ditemukan maka website menampilkan pesan data tidak 
+ditemukan. 
+Hitung estimasi harga 
+Aktor Website 
+1. Klik menu Kalkulator Harga 1. Menampilkan halaman form 
+kalkulator harga 
+2. Pilih bahan, ukuran, jenis sablon, dan kategori customer   
+3. Isikan jumlah pesanan dan harga beli kaos   
+30 
+
+TEMPLATE SRS RPL SI GANJIL 2026/2027 
+4. Klik tombol hitung 2. Memvalidasi data 
+  3. Menghitung harga satuan 
+dan total berdasarkan data 
+master 
+  4. Menampilkan hasil estimasi 
+beserta rincian perhitungan 
+Alur alternatif : jika ada kolom belum diisi atau jumlah tidak valid maka website menampilkan 
+pesan. 
+Simpan estimasi menjadi pesanan 
+Aktor Website 
+1. Klik tombol buat pesanan pada hasil estimasi 1. Menampilkan halaman form 
+pesanan berisi data hasil 
+estimasi 
+2. Pilih customer dan isikan deadline   
+3. Klik tombol simpan 2. Memvalidasi data 
+  3. Menyimpan data pesanan 
+  4. Menampilkan halaman daftar 
+pesanan beserta pesan data 
+berhasil ditambahkan 
+Alur alternatif : jika data tidak valid maka website menampilkan pesan. 
+ 
+4.3.5 Use case deskripsi Pesanan dan Data Customer 
+Tabel 11. Use Case Deskripsi Pesanan dan Data Customer 
+Nama Use Case Pesanan dan Data Customer 
+Aktor Owner, Admin 
+Deskripsi Pesanan dan Data Customer terdiri dari tampil, tambah, ubah, 
+hapus, catat pembayaran, serta cari dan filter data pesanan, dan 
+tampil, tambah, ubah, hapus, serta cari data customer. Admin 
+hanya dapat mengelola data pada cabang yang ditugaskan 
+Pre-condition Pengguna sudah login 
+Post-condition Website menampilkan daftar pesanan atau daftar customer yang 
+sudah diperbarui 
+Tampil data pesanan 
+Aktor Website 
+1. Klik menu Pesanan 1. Menampilkan halaman daftar pesanan 
+Alur alternatif : jika belum ada data maka website menampilkan pesan data belum tersedia. 
+Tambah data pesanan 
+Aktor Website 
+1. Klik menu Pesanan 1. Menampilkan halaman daftar pesanan 
+31 
+
+TEMPLATE SRS RPL SI GANJIL 2026/2027 
+2. Klik tombol tambah 2. Menampilkan halaman form tambah 
+pesanan 
+3. Pilih customer, isikan spesifikasi pesanan, 
+total harga, dan deadline 
+  
+4. Klik tombol simpan 3. Memvalidasi data 
+  4. Menyimpan data pesanan 
+  5. Menampilkan halaman daftar pesanan 
+beserta pesan data berhasil ditambahkan 
+Alur alternatif : jika data tidak valid maka website menampilkan pesan. 
+Ubah data pesanan 
+Aktor Website 
+1. Klik menu Pesanan 1. Menampilkan halaman daftar pesanan 
+2. Klik tombol ubah pada pesanan 2. Menampilkan halaman form ubah 
+pesanan berisi data lama 
+3. Ubah data pesanan   
+4. Klik tombol simpan 3. Memvalidasi data 
+  4. Menyimpan perubahan data pesanan 
+  5. Menampilkan halaman daftar pesanan 
+beserta pesan data berhasil diubah 
+Alur alternatif : jika data tidak valid maka website menampilkan pesan. 
+Hapus data pesanan 
+Aktor Website 
+1. Klik menu Pesanan 1. Menampilkan halaman daftar pesanan 
+2. Klik tombol hapus pada pesanan 2. Menampilkan konfirmasi hapus 
+3. Klik tombol ya 3. Mengecek apakah pesanan memiliki data 
+terkait 
+  4. Menghapus data pesanan 
+ 5. Menampilkan halaman daftar pesanan 
+beserta pesan data berhasil dihapus 
+Alur alternatif : jika klik tombol batal maka website kembali ke halaman daftar pesanan; jika 
+pesanan memiliki data terkait maka website menampilkan pesan data tidak dapat dihapus. 
+Catat pembayaran 
+Aktor Website 
+32 
+
+TEMPLATE SRS RPL SI GANJIL 2026/2027 
+1. Klik menu Pesanan 1. Menampilkan halaman daftar pesanan 
+2. Klik tombol pembayaran pada pesanan 2. Menampilkan halaman form pembayaran 
+3. Pilih status DP atau Lunas dan isikan 
+nominal dibayar 
+  
+4. Klik tombol simpan 3. Memvalidasi nominal 
+  4. Menyimpan pembayaran dan menghitung 
+sisa piutang 
+  5. Menampilkan halaman detail pesanan 
+Alur alternatif : jika nominal melebihi total harga atau tidak valid maka website menampilkan 
+pesan. 
+Cari dan filter data pesanan 
+Aktor Website 
+1. Klik menu Pesanan 1. Menampilkan halaman daftar pesanan 
+2. Isikan nama customer atau pilih status 
+pembayaran dan deadline 
+  
+3. Klik tombol cari 2. Mencari data pesanan 
+  3. Menampilkan daftar pesanan yang sesuai 
+Alur alternatif : jika data tidak ditemukan maka website menampilkan pesan data tidak 
+ditemukan. 
+Tampil data customer 
+Aktor Website 
+1. Klik menu Data Customer 1. Menampilkan halaman daftar customer 
+Alur alternatif : jika belum ada data maka website menampilkan pesan data belum tersedia. 
+Tambah data customer 
+Aktor Website 
+1. Klik menu Data Customer 1. Menampilkan halaman daftar customer 
+2. Klik tombol tambah 2. Menampilkan halaman form tambah 
+customer 
+3. Isikan nama, nomor WhatsApp, email, 
+alamat, dan kategori customer (Member atau 
+Non-Member) 
+  
+4. Klik tombol simpan 3. Memvalidasi data 
+  4. Menyimpan data customer 
+  5. Menampilkan halaman daftar customer 
+beserta pesan data berhasil ditambahkan 
+33 
+
+TEMPLATE SRS RPL SI GANJIL 2026/2027 
+Alur alternatif : jika data tidak valid maka website menampilkan pesan. 
+Ubah data customer 
+Aktor Website 
+1. Klik menu Data Customer 1. Menampilkan halaman daftar customer 
+2. Klik tombol ubah pada customer 2. Menampilkan halaman form ubah 
+customer berisi data lama 
+3. Ubah data customer   
+4. Klik tombol simpan 3. Memvalidasi data 
+  4. Menyimpan perubahan data customer 
+  5. Menampilkan halaman daftar customer 
+beserta pesan data berhasil diubah 
+Alur alternatif : jika data tidak valid maka website menampilkan pesan. 
+Hapus data customer 
+Aktor Website 
+1. Klik menu Data Customer 1. Menampilkan halaman daftar customer 
+2. Klik tombol hapus pada customer 2. Menampilkan konfirmasi hapus 
+3. Klik tombol ya 3. Mengecek apakah customer masih 
+memiliki pesanan 
+  4. Menghapus data customer 
+  5. Menampilkan halaman daftar customer 
+beserta pesan data berhasil dihapus 
+Alur alternatif : jika klik tombol batal maka website kembali ke halaman daftar customer; jika 
+customer masih memiliki pesanan maka website menampilkan pesan data tidak dapat 
+dihapus. 
+Cari data customer 
+Aktor Website 
+1. Klik menu Data Customer 1. Menampilkan halaman daftar customer 
+2. Isikan nama atau nomor WhatsApp pada 
+kolom cari 
+  
+3. Klik tombol cari 2. Mencari data customer 
+  3. Menampilkan daftar customer yang sesuai 
+Alur alternatif : jika data tidak ditemukan maka website menampilkan pesan data tidak 
+ditemukan. 
+   
+34 
+
+TEMPLATE SRS RPL SI GANJIL 2026/2027 
+4.3.6 Use case Deskripsi Pengadaan Kaos  
+Tabel 12. Use Case Deskripsi Pengadaan Kaos 
+Nama Use 
+Case 
+Pengadaan Kaos 
+Aktor Owner, Admin 
+Deskripsi Pengadaan Kaos terdiri dari tampil, tambah, ubah, hapus, ubah status, dan cari 
+data pengadaan kaos. Admin hanya dapat mengelola data pada cabang yang 
+ditugaskan 
+Pre-conditio
+n 
+Pengguna sudah login dan data pesanan sudah tercatat 
+Post-conditi
+on 
+Website menampilkan daftar pengadaan kaos yang sudah diperbarui 
+Tampil data pengadaan kaos 
+Aktor Website 
+1. Klik menu Pengadaan Kaos 1. Menampilkan halaman daftar 
+pengadaan 
+Alur alternatif : jika belum ada data maka website menampilkan pesan data belum tersedia. 
+Tambah data pengadaan kaos 
+Aktor Website 
+1. Klik menu Pengadaan Kaos 1. Menampilkan halaman daftar 
+pengadaan 
+2. Klik tombol tambah 2. Menampilkan halaman form 
+tambah pengadaan 
+3. Pilih pesanan, isikan pemasok, jumlah, harga beli, dan 
+tanggal beli 
+  
+4. Klik tombol simpan 3. Memvalidasi data 
+  4. Menyimpan data pengadaan 
+  5. Menampilkan halaman daftar 
+pengadaan beserta pesan data 
+berhasil ditambahkan 
+Alur alternatif : jika data tidak valid maka website menampilkan pesan. 
+Ubah data pengadaan kaos 
+Aktor Website 
+1. Klik menu Pengadaan Kaos 1. Menampilkan halaman daftar 
+pengadaan 
+2. Klik tombol ubah pada pengadaan 2. Menampilkan halaman form 
+ubah pengadaan berisi data 
+lama 
+35 
+
+TEMPLATE SRS RPL SI GANJIL 2026/2027 
+3. Ubah data pengadaan   
+4. Klik tombol simpan 3. Memvalidasi data 
+  4. Menyimpan perubahan data 
+pengadaan 
+  5. Menampilkan halaman daftar 
+pengadaan beserta pesan data 
+berhasil diubah 
+Alur alternatif : jika data tidak valid maka website menampilkan pesan. 
+Hapus data pengadaan kaos 
+Aktor Website 
+1. Klik menu Pengadaan Kaos 1. Menampilkan halaman daftar 
+pengadaan 
+2. Klik tombol hapus pada pengadaan 2. Menampilkan konfirmasi 
+hapus 
+3. Klik tombol ya 3. Menghapus data pengadaan 
+  4. Menampilkan halaman daftar 
+pengadaan beserta pesan data 
+berhasil dihapus 
+Alur alternatif : jika klik tombol batal maka website kembali ke halaman daftar pengadaan. 
+Ubah status pengadaan 
+Aktor Website 
+1. Klik menu Pengadaan Kaos 1. Menampilkan halaman daftar 
+pengadaan 
+2. Klik tombol ubah status pada pengadaan 2. Menampilkan pilihan status 
+(Dipesan atau Diterima) 
+3. Pilih status   
+4. Klik tombol simpan 3. Memeriksa status yang dipilih 
+  4. Menyimpan status 
+pengadaan 
+  5. Menampilkan halaman daftar 
+pengadaan beserta pesan 
+status berhasil diubah 
+Alur alternatif : jika status belum dipilih maka website menampilkan pesan. 
+Cari data pengadaan kaos 
+Aktor Website 
+1. Klik menu Pengadaan Kaos 1. Menampilkan halaman daftar 
+pengadaan 
+2. Isikan nomor pesanan pada kolom cari   
+3. Klik tombol cari 2. Mencari data pengadaan 
+36 
+
+TEMPLATE SRS RPL SI GANJIL 2026/2027 
+  3. Menampilkan daftar 
+pengadaan yang sesuai 
+Alur alternatif : jika data tidak ditemukan maka website menampilkan pesan data tidak 
+ditemukan. 
+ 
+4.3.7 Use case Deskripsi Invoice dan WOP 
+Tabel 13. Use Case Deskripsi Invoice dan WOP 
+Nama Use Case Invoice dan WOP 
+Aktor Owner, Admin (Customer sebagai aktor eksternal yang menerima 
+invoice) 
+Deskripsi Invoice dan WOP terdiri dari tampil data invoice, buat invoice PDF, 
+kirim invoice, cetak WOP, dan cari data invoice. Admin hanya dapat 
+mengelola data pada cabang yang ditugaskan 
+Pre-condition Pengguna sudah login dan data pesanan sudah tersedia 
+Post-condition Invoice terkirim kepada customer atau WOP berhasil dicetak 
+Tampil data invoice 
+Aktor Website 
+1. Klik menu Invoice dan WOP 1. Menampilkan halaman daftar pesanan 
+beserta status invoice 
+Alur alternatif : jika belum ada data maka website menampilkan pesan data belum tersedia. 
+Buat invoice PDF 
+Aktor Website 
+1. Klik menu Invoice dan WOP 1. Menampilkan halaman daftar pesanan 
+2. Pilih pesanan lalu klik tombol buat invoice 2. Mengecek kelengkapan data customer 
+  3. Membuat invoice PDF dari data pesanan 
+  4. Menampilkan halaman pratinjau invoice 
+Alur alternatif : jika data customer pada pesanan belum lengkap maka website menampilkan 
+pesan. 
+Kirim invoice 
+Aktor Website 
+1. Klik menu Invoice dan WOP 1. Menampilkan halaman daftar pesanan 
+2. Pilih pesanan lalu klik tombol kirim 
+WhatsApp atau kirim email 
+2. Mengirim invoice PDF ke nomor WhatsApp 
+atau email customer 
+  3. Mencatat status pengiriman (terkirim atau 
+gagal) 
+  4. Menampilkan konfirmasi pengiriman 
+Alur alternatif : jika pengiriman gagal maka website menampilkan pesan dan pengguna dapat 
+mengirim ulang. 
+Cetak WOP 
+Aktor Website 
+37 
+
+TEMPLATE SRS RPL SI GANJIL 2026/2027 
+1. Klik menu Invoice dan WOP 1. Menampilkan halaman daftar pesanan 
+2. Pilih pesanan lalu klik tombol cetak WOP 2. Mengecek kelengkapan data pesanan 
+  3. Membuat WOP tanpa nominal harga 
+  4. Menampilkan halaman pratinjau WOP 
+3. Klik tombol cetak 5. Mencetak WOP 
+Alur alternatif : jika data pesanan belum lengkap maka website menampilkan pesan. 
+Cari data invoice 
+Aktor Website 
+1. Klik menu Invoice dan WOP 1. Menampilkan halaman daftar pesanan 
+2. Isikan nomor pesanan pada kolom cari   
+3. Klik tombol cari 2. Mencari data invoice 
+  3. Menampilkan daftar invoice yang sesuai 
+Alur alternatif : jika data tidak ditemukan maka website menampilkan pesan data tidak 
+ditemukan. 
+ 
+4.3.8 Use Case Deskripsi Dashboard dan Rekap Laporan 
+Tabel 14. Use Case Deskripsi Dashboard dan Rekap Laporan 
+Nama Use 
+Case 
+Dashboard dan Rekap Laporan 
+Aktor Owner, Admin 
+Deskripsi Dashboard dan Rekap Laporan terdiri dari tampil ringkasan dashboard, tampil 
+rekap laporan, dan filter laporan. Owner melihat data semua cabang, sedangkan 
+Admin hanya melihat data cabang yang ditugaskan 
+Pre-conditio
+n 
+Pengguna sudah login 
+Post-conditi
+on 
+Website menampilkan ringkasan atau rekap laporan sesuai pilihan pengguna 
+Tampil ringkasan dashboard 
+Aktor Website 
+1. Klik menu Dashboard 1. Menampilkan halaman 
+dashboard berisi jumlah 
+pesanan, total penjualan, total 
+piutang, dan pesanan 
+mendekati deadline 
+Alur alternatif : jika belum ada data maka website menampilkan pesan data belum tersedia. 
+Tampil rekap laporan 
+Aktor Website 
+1. Klik menu Rekap Laporan 1. Menampilkan halaman rekap 
+penjualan, piutang, dan 
+keuangan 
+Alur alternatif : jika belum ada data maka website menampilkan pesan data belum tersedia. 
+38 
+
+TEMPLATE SRS RPL SI GANJIL 2026/2027 
+Filter laporan 
+Aktor Website 
+1. Klik menu Rekap Laporan 1. Menampilkan halaman rekap 
+penjualan, piutang, dan 
+keuangan 
+2. Pilih cabang (khusus Owner) dan bulan   
+3. Klik tombol tampilkan 2. Mencari data laporan 
+  3. Menampilkan laporan sesuai 
+cabang dan bulan 
+Alur alternatif : jika tidak ada data pada pilihan tersebut maka website menampilkan pesan data 
+tidak ditemukan. 
+ 
+4.3.9 Use case deskripsi Landing Page dan Daftar Member 
+Tabel 15. Use Case Deskripsi Landing Page dan Daftar Member 
+Nama Use 
+Case 
+Landing Page dan Daftar Member 
+Aktor Customer 
+Deskripsi Landing Page dan Daftar Member terdiri dari tampil landing page dan daftar 
+member. Customer membuka landing page lalu dapat mendaftar sebagai 
+member untuk memperoleh potongan harga saat bertransaksi di Duta Media 
+Pre-condition Customer dapat mengakses website melalui browser (tidak perlu login) 
+Post-condition Website menampilkan landing page atau konfirmasi pendaftaran member 
+berhasil beserta informasi potongan harga 
+Tampil landing page 
+Aktor Website 
+1. Buka landing page 1. Menampilkan halaman 
+landing page 
+Alur alternatif : tidak ada. 
+Daftar member 
+Aktor Website 
+1. Buka landing page 1. Menampilkan halaman 
+landing page 
+2. Klik tombol daftar member 2. Menampilkan form 
+pendaftaran member 
+3. Isikan nama, nomor WhatsApp, email, dan alamat   
+39 
+
+TEMPLATE SRS RPL SI GANJIL 2026/2027 
+4. Klik tombol daftar 3. Memvalidasi data dan 
+mengecek nomor WhatsApp 
+belum terdaftar 
+  4. Menyimpan data member 
+  5. Menampilkan konfirmasi 
+pendaftaran member berhasil 
+beserta informasi potongan 
+harga 
+Alur alternatif : jika data tidak valid atau nomor WhatsApp sudah terdaftar maka website 
+menampilkan pesan lalu kembali ke form pendaftaran member. 
+ 
+4.4 Activity Diagram 
+Setiap fungsi pada use case deskripsi dibuat satu activity diagram dengan dua 
+swimlane: aktor dan website. Satu simbol aksi mewakili satu langkah aktor, satu 
+tampilan atau proses website, atau satu pesan pada alur alternatif. Simbol yang 
+dipakai tercantum pada tabel berikut. 
+Tabel 16. Simbol Activity Diagram 
+ 
+40 
+Simbol Nama Arti 
+Lingkaran hitam penuh Initial node Awal alur aktivitas 
+Persegi panjang sudut 
+membulat 
+Action Satu aksi aktor, satu proses website, atau 
+satu tampilan yang dikeluarkan website 
+Belah ketupat Decision Percabangan alur berdasarkan kondisi, 
+misalnya data valid atau tidak valid 
+Lingkaran dengan titik hitam 
+di tengah 
+Final node Akhir alur aktivitas 
+Dua kolom vertikal Swimlane Pemisah tanggung jawab antara aktor dan 
+website 
+Panah dengan kepala 
+terbuka 
+Control flow Arah alur dari satu aktivitas ke aktivitas 
+berikutnya 
+
+TEMPLATE SRS RPL SI GANJIL 2026/2027 
+4.4.1 Activity diagram fitur Login 
+ 
+ 
+Gambar 4. Activity Diagram Login pengguna 
+Gambar 4 menggambarkan alur login pengguna pada website oleh Owner, Admin. 
+Alur dimulai dari aksi aktor “Buka website” dan berakhir ketika website “menampilkan halaman 
+dashboard sesuai peran”. Pada alur alternatif, pada percabangan “Username dan password 
+valid”, jika hasilnya tidak valid, website menampilkan pesan username atau password salah 
+41 
+
+
+TEMPLATE SRS RPL SI GANJIL 2026/2027 
+lalu alur kembali ke “menampilkan halaman login”. Jumlah simbol aksi pada diagram adalah 7, 
+terdiri dari 3 aksi aktor, 3 tampilan atau proses website, dan 1 pesan alur alternatif.  
+ 
+ 
+Gambar 5. Activity Diagram Logout 
+Gambar 5 menggambarkan alur logout pada website oleh Owner, Admin. Alur dimulai 
+dari aksi aktor “Klik tombol logout” dan berakhir ketika website “menampilkan halaman login”. 
+Pada alur alternatif, pada percabangan “Konfirmasi logout”, jika pengguna memilih batal, alur 
+berakhir. Jumlah simbol aksi pada diagram adalah 5, terdiri dari 2 aksi aktor, 3 tampilan atau 
+proses website, dan 0 pesan alur alternatif.  
+42 
+
+
+TEMPLATE SRS RPL SI GANJIL 2026/2027 
+ 43 
+
+
+TEMPLATE SRS RPL SI GANJIL 2026/2027 
+Gambar 6. Activity Diagram Lupa password (reset password) 
+Gambar 6 menggambarkan alur lupa password (reset password) pada website oleh 
+Owner dan Admin. Alur dimulai dari aksi aktor “Buka website” dan berakhir ketika website 
+“menampilkan konfirmasi ubah password”. Pada alur alternatif, pada percabangan “Username 
+terdaftar”, jika hasilnya tidak terdaftar, website langsung menampilkan pesan tautan reset 
+telah dikirim tanpa mengirim email;pada percabangan “Tautan valid”, jika hasilnya tidak valid 
+atau kedaluwarsa, website menampilkan pesan tautan tidak valid lalu alur kembali ke 
+“menampilkan halaman login”; pada percabangan “Password valid”, jika hasilnya tidak valid, 
+website menampilkan pesan password tidak sesuai ketentuan lalu alur kembali ke 
+“menampilkan halaman input password baru”. Jumlah simbol aksi pada diagram adalah 19, 
+terdiri dari 7 aksi aktor, 10 tampilan atau proses website, dan 2 pesan alur alternatif. 
+4.4.2 Activity diagram fitur Akun 
+ 
+ 
+Gambar 7. Activity Diagram Tampil data akun 
+44 
+
+
+TEMPLATE SRS RPL SI GANJIL 2026/2027 
+Gambar 7 menggambarkan alur tampil data akun pada website oleh Owner. Alur 
+dimulai dari aksi aktor “Klik menu Akun” dan berakhir ketika website “menampilkan halaman 
+daftar akun”. Pada alur alternatif, pada percabangan “Data tersedia”, jika hasilnya belum 
+tersedia, website menampilkan pesan data belum tersedia lalu alur berakhir. Jumlah simbol 
+aksi pada diagram adalah 3, terdiri dari 1 aksi aktor, 1 tampilan atau proses website, dan 1 
+pesan alur alternatif.  
+ 
+45 
+
+TEMPLATE SRS RPL SI GANJIL 2026/2027 
+ 
+46 
+
+
+TEMPLATE SRS RPL SI GANJIL 2026/2027 
+Gambar 8. Activity Diagram Tambah data akun 
+Gambar 8 menggambarkan alur tambah data akun pada website oleh Owner. Alur 
+dimulai dari aksi aktor “Klik menu Akun” dan berakhir ketika website “menampilkan halaman 
+daftar akun beserta pesan data berhasil ditambahkan”. Pada alur alternatif, pada 
+percabangan “Data valid”, jika hasilnya tidak valid, website menampilkan pesan data tidak 
+valid atau username sudah dipakai lalu alur kembali ke “menampilkan halaman form tambah 
+akun”. Jumlah simbol aksi pada diagram adalah 10, terdiri dari 4 aksi aktor, 5 tampilan atau 
+proses website, dan 1 pesan alur alternatif.  
+ 
+ 
+ 
+ 
+ 
+ 
+47 
+
+TEMPLATE SRS RPL SI GANJIL 2026/2027 
+ 
+48 
+
+
+TEMPLATE SRS RPL SI GANJIL 2026/2027 
+ 
+Gambar 9. Activity Diagram Ubah data akun 
+Gambar 9 menggambarkan alur ubah data akun pada website oleh Owner. Alur 
+dimulai dari aksi aktor “Klik menu Akun” dan berakhir ketika website “menampilkan halaman 
+daftar akun beserta pesan data berhasil diubah”. Pada alur alternatif, pada percabangan 
+“Data valid”, jika hasilnya tidak valid, website menampilkan pesan data tidak valid atau 
+username sudah dipakai lalu alur kembali ke “menampilkan halaman form ubah akun berisi 
+data lama”. Jumlah simbol aksi pada diagram adalah 10, terdiri dari 4 aksi aktor, 5 tampilan 
+atau proses website, dan 1 pesan alur alternatif.  
+ 
+ 
+49 
+
+TEMPLATE SRS RPL SI GANJIL 2026/2027 
+ 
+50 
+
+
+TEMPLATE SRS RPL SI GANJIL 2026/2027 
+ 
+Gambar 10. Activity Diagram Hapus data akun 
+Gambar 10 menggambarkan alur hapus data akun pada website oleh Owner. Alur 
+dimulai dari aksi aktor “Klik menu Akun” dan berakhir ketika website “menampilkan halaman 
+daftar akun beserta pesan data berhasil dihapus”. Pada alur alternatif, pada percabangan 
+“Konfirmasi hapus”, jika pengguna memilih batal, alur kembali ke “menampilkan halaman 
+daftar akun”; pada percabangan “Akun sedang dipakai login”, jika hasilnya dipakai, website 
+menampilkan pesan data tidak dapat dihapus lalu alur kembali ke “menampilkan halaman 
+daftar akun”. Jumlah simbol aksi pada diagram adalah 9, terdiri dari 3 aksi aktor, 5 tampilan 
+atau proses website, dan 1 pesan alur alternatif.  
+51 
+
+TEMPLATE SRS RPL SI GANJIL 2026/2027 
+ 
+52 
+
+
+TEMPLATE SRS RPL SI GANJIL 2026/2027 
+Gambar 11. Activity Diagram Reset password akun 
+Gambar 11 menggambarkan alur reset password akun pada website oleh Owner. Alur dimulai 
+dari aksi aktor “Klik menu Akun” dan berakhir ketika website “menampilkan konfirmasi 
+password berhasil diubah”. Pada alur alternatif, pada percabangan “Password valid”, jika 
+hasilnya tidak valid, website menampilkan pesan password tidak sesuai ketentuan lalu alur 
+kembali ke “menampilkan halaman form password baru”. Jumlah simbol aksi pada diagram 
+adalah 10, terdiri dari 4 aksi aktor, 5 tampilan atau proses website, dan 1 pesan alur alternatif. 
+ 
+53 
+
+TEMPLATE SRS RPL SI GANJIL 2026/2027 
+ 
+ 
+Gambar 12. Activity Diagram Cari data akun 
+Gambar 12 menggambarkan alur cari data akun pada website oleh Owner. Alur dimulai dari 
+aksi aktor “Klik menu Akun” dan berakhir ketika website “menampilkan daftar akun yang 
+sesuai”. Pada alur alternatif, pada percabangan “Data ditemukan”, jika hasilnya tidak 
+ditemukan, website menampilkan pesan data tidak ditemukan lalu alur kembali ke 
+“menampilkan halaman daftar akun”. Jumlah simbol aksi pada diagram adalah 7, terdiri dari 3 
+aksi aktor, 3 tampilan atau proses website, dan 1 pesan alur alternatif. 
+54 
+
+
+TEMPLATE SRS RPL SI GANJIL 2026/2027 
+4.4.3 Activity diagram fitur Cabang 
+ 
+ 
+Gambar 13. Activity Diagram Tampil data cabang 
+Gambar 13 menggambarkan alur tampil data cabang pada website oleh Owner. Alur 
+dimulai dari aksi aktor “Klik menu Cabang” dan berakhir ketika website “menampilkan 
+halaman daftar cabang”. Pada alur alternatif, website menampilkan pesan lalu alur berakhir. 
+Jumlah simbol aksi pada diagram adalah 3, terdiri dari 1 aksi aktor, 1 tampilan atau proses 
+website, dan 1 pesan alur alternatif. 
+55 
+
+
+TEMPLATE SRS RPL SI GANJIL 2026/2027 
+ 
+56 
+
+
+TEMPLATE SRS RPL SI GANJIL 2026/2027 
+Gambar 14. Activity Diagram Tambah data cabang 
+Gambar 14 menggambarkan alur tambah data cabang pada website oleh Owner. Alur dimulai 
+dari aksi aktor “Klik menu Cabang” dan berakhir ketika website “menampilkan halaman daftar 
+cabang beserta pesan data berhasil ditambahkan”. Pada alur alternatif, pada percabangan 
+“Data valid”, jika hasilnya tidak valid, website menampilkan pesan data tidak valid lalu alur 
+kembali ke “menampilkan halaman form tambah cabang”. Jumlah simbol aksi pada diagram 
+adalah 10, terdiri dari 4 aksi aktor, 5 tampilan atau proses website, dan 1 pesan alur alternatif. 
+ 
+57 
+
+TEMPLATE SRS RPL SI GANJIL 2026/2027 
+ 
+58 
+
+
+TEMPLATE SRS RPL SI GANJIL 2026/2027 
+Gambar 15. Activity Diagram Ubah data cabang 
+Gambar 15 menggambarkan alur ubah data cabang pada website oleh Owner. Alur 
+dimulai dari aksi aktor “Klik menu Cabang” dan berakhir ketika website “menampilkan 
+halaman daftar cabang beserta pesan data berhasil diubah”. Pada alur alternatif, pada 
+percabangan “Data valid”, jika hasilnya tidak valid, website menampilkan pesan data tidak 
+valid lalu alur kembali ke “menampilkan halaman form ubah cabang berisi data lama”. Jumlah 
+simbol aksi pada diagram adalah 10, terdiri dari 4 aksi aktor, 5 tampilan atau proses website, 
+dan 1 pesan alur alternatif. 
+59 
+
+TEMPLATE SRS RPL SI GANJIL 2026/2027 
+ 
+60 
+
+
+TEMPLATE SRS RPL SI GANJIL 2026/2027 
+ 
+Gambar 16. Activity Diagram Hapus data cabang 
+Gambar 16 menggambarkan alur hapus data cabang pada website oleh Owner. Alur 
+dimulai dari aksi aktor “Klik menu Cabang” dan berakhir ketika website “menampilkan 
+halaman daftar cabang beserta pesan data berhasil dihapus”. Pada alur alternatif, website 
+menampilkan pesan lalu alur kembali ke “menampilkan halaman daftar cabang”. Jumlah 
+simbol aksi pada diagram adalah 9, terdiri dari 3 aksi aktor, 5 tampilan atau proses website, 
+dan 1 pesan alur alternatif. 
+61 
+
+TEMPLATE SRS RPL SI GANJIL 2026/2027 
+ 
+Gambar 17. Activity Diagram Cari data cabang 
+Gambar 17 menggambarkan alur cari data cabang pada website oleh Owner. Alur 
+dimulai dari aksi aktor “Klik menu Cabang” dan berakhir ketika website “menampilkan daftar 
+cabang yang sesuai”. Pada alur alternatif, pada percabangan “Data ditemukan”, jika hasilnya 
+tidak ditemukan, website menampilkan pesan data tidak ditemukan lalu alur kembali ke 
+“menampilkan halaman daftar cabang”. Jumlah simbol aksi pada diagram adalah 7, terdiri dari 
+3 aksi aktor, 3 tampilan atau proses website, dan 1 pesan alur alternatif. 
+62 
+
+
+TEMPLATE SRS RPL SI GANJIL 2026/2027 
+ 
+63 
+
+TEMPLATE SRS RPL SI GANJIL 2026/2027 
+4.4.4 Activity diagram fitur Master Data dan Kalkulator Harga 
+ 
+Gambar 18. Activity Diagram Tampil data master (Owner) 
+Gambar 18 menggambarkan alur tampil data master (Owner) pada website oleh 
+Owner. Alur dimulai dari aksi aktor “Klik menu Master Data” dan berakhir ketika website 
+“menampilkan halaman daftar data pada kelompok terpilih”. Pada alur alternatif, website 
+menampilkan pesan lalu alur berakhir. Jumlah simbol aksi pada diagram adalah 5, terdiri dari 
+2 aksi aktor, 2 tampilan atau proses website, dan 1 pesan alur alternatif. 
+ 
+64 
+
+
+TEMPLATE SRS RPL SI GANJIL 2026/2027 
+65 
+
+
+TEMPLATE SRS RPL SI GANJIL 2026/2027 
+Gambar 19. Activity Diagram Tambah data master (Owner) 
+Gambar 19 menggambarkan alur tambah data master (Owner) pada website oleh 
+Owner. Alur dimulai dari aksi aktor “Klik menu Master Data” dan berakhir ketika website 
+“menampilkan halaman daftar data beserta pesan data berhasil ditambahkan”. Pada alur 
+alternatif, pada percabangan “Data valid”, jika hasilnya tidak valid, website menampilkan 
+pesan data tidak valid atau nama sudah ada lalu alur kembali ke “menampilkan halaman form 
+tambah data”. Jumlah simbol aksi pada diagram adalah 12, terdiri dari 5 aksi aktor, 6 tampilan 
+atau proses website, dan 1 pesan alur alternatif. 
+66 
+
+TEMPLATE SRS RPL SI GANJIL 2026/2027 
+67 
+
+
+TEMPLATE SRS RPL SI GANJIL 2026/2027 
+Gambar 20. Activity Diagram Ubah data master (Owner) 
+Gambar 20 menggambarkan alur ubah data master (Owner) pada website oleh Owner. 
+Alur dimulai dari aksi aktor “Klik menu Master Data” dan berakhir ketika website “menampilkan 
+halaman daftar data beserta pesan data berhasil diubah”. Pada alur alternatif, website 
+menampilkan pesan lalu alur kembali ke “menampilkan halaman form ubah data berisi data 
+lama”. Jumlah simbol aksi pada diagram adalah 12, terdiri dari 5 aksi aktor, 6 tampilan atau 
+proses website, dan 1 pesan alur alternatif. 
+68 
+
+TEMPLATE SRS RPL SI GANJIL 2026/2027 
+69 
+
+
+TEMPLATE SRS RPL SI GANJIL 2026/2027 
+Gambar 21. Activity Diagram Hapus data master (Owner) 
+Gambar 21 menggambarkan alur hapus data master (Owner) pada website oleh 
+Owner. Alur dimulai dari aksi aktor “Klik menu Master Data” dan berakhir ketika website 
+“menampilkan halaman daftar data beserta pesan data berhasil dihapus”. Pada alur alternatif, 
+website menampilkan pesan lalu alur kembali ke “menampilkan halaman daftar data pada 
+kelompok terpilih”. Jumlah simbol aksi pada diagram adalah 11, terdiri dari 4 aksi aktor, 6 
+tampilan atau proses website, dan 1 pesan alur alternatif. 
+70 
+
+TEMPLATE SRS RPL SI GANJIL 2026/2027 
+ 
+Gambar 22. Activity Diagram Cari data master (Owner) 
+Gambar 22 menggambarkan alur cari data master (Owner) pada website oleh Owner. 
+Alur dimulai dari aksi aktor “Klik menu Master Data” dan berakhir ketika website “menampilkan 
+71 
+
+
+TEMPLATE SRS RPL SI GANJIL 2026/2027 
+daftar data yang sesuai”. Pada alur alternatif, website menampilkan pesan lalu alur kembali ke 
+“menampilkan halaman daftar data pada kelompok terpilih”. Jumlah simbol aksi pada diagram 
+adalah 9, terdiri dari 4 aksi aktor, 4 tampilan atau proses website, dan 1 pesan alur alternatif. 
+ 
+72 
+
+
+TEMPLATE SRS RPL SI GANJIL 2026/2027 
+Gambar 23. Activity Diagram Hitung estimasi harga 
+Gambar 23 menggambarkan alur hitung estimasi harga pada website oleh Owner, 
+Admin. Alur dimulai dari aksi aktor “Klik menu Kalkulator Harga” dan berakhir ketika website 
+“menampilkan hasil estimasi beserta rincian perhitungan”. Pada alur alternatif, website 
+menampilkan pesan lalu alur kembali ke “menampilkan halaman form kalkulator harga”. 
+Jumlah simbol aksi pada diagram adalah 9, terdiri dari 4 aksi aktor, 4 tampilan atau proses 
+website, dan 1 pesan alur alternatif. 
+73 
+
+TEMPLATE SRS RPL SI GANJIL 2026/2027 
+ 
+Gambar 24. Activity Diagram Simpan estimasi menjadi pesanan 
+Gambar 24 menggambarkan alur simpan estimasi menjadi pesanan pada website oleh 
+Owner, Admin. Alur dimulai dari aksi aktor “Klik tombol buat pesanan pada hasil estimasi” dan 
+berakhir ketika website “menampilkan halaman daftar pesanan beserta pesan data berhasil 
+ditambahkan”. Pada alur alternatif, pada percabangan “Data valid”, jika hasilnya tidak valid, 
+74 
+
+
+TEMPLATE SRS RPL SI GANJIL 2026/2027 
+website menampilkan pesan data tidak valid lalu alur kembali ke “menampilkan halaman form 
+pesanan berisi data hasil estimasi”. Jumlah simbol aksi pada diagram adalah 8, terdiri dari 3 
+aksi aktor, 4 tampilan atau proses website, dan 1 pesan alur alternatif. 
+4.4.5 Activity diagram fitur Pesanan dan Data Customer 
+ 
+Gambar 25. Activity Diagram Tampil data pesanan 
+Gambar 25 menggambarkan alur tampil data pesanan pada website oleh Owner, 
+Admin. Alur dimulai dari aksi aktor “Klik menu Pesanan” dan berakhir ketika website 
+“menampilkan halaman daftar pesanan”. Pada alur alternatif, website menampilkan pesan lalu 
+alur berakhir. Jumlah simbol aksi pada diagram adalah 3, terdiri dari 1 aksi aktor, 1 tampilan 
+atau proses website, dan 1 pesan alur alternatif. 
+75 
+
+
+TEMPLATE SRS RPL SI GANJIL 2026/2027 
+ 
+76 
+
+
+TEMPLATE SRS RPL SI GANJIL 2026/2027 
+Gambar 26. Activity Diagram Tambah data pesanan 
+Gambar 26 menggambarkan alur tambah data pesanan pada website oleh Owner, 
+Admin. Alur dimulai dari aksi aktor “Klik menu Pesanan” dan berakhir ketika website 
+“menampilkan halaman daftar pesanan beserta pesan data berhasil ditambahkan”. Pada alur 
+alternatif, website menampilkan pesan lalu alur kembali ke “menampilkan halaman form 
+tambah pesanan”. Jumlah simbol aksi pada diagram adalah 10, terdiri dari 4 aksi aktor, 5 
+tampilan atau proses website, dan 1 pesan alur alternatif. 
+77 
+
+TEMPLATE SRS RPL SI GANJIL 2026/2027 
+ 
+78 
+
+
+TEMPLATE SRS RPL SI GANJIL 2026/2027 
+Gambar 27. Activity Diagram Ubah data pesanan 
+Gambar 27 menggambarkan alur ubah data pesanan pada website oleh Owner, 
+Admin. Alur dimulai dari aksi aktor “Klik menu Pesanan” dan berakhir ketika website 
+“menampilkan halaman daftar pesanan beserta pesan data berhasil diubah”. Pada alur 
+alternatif, website menampilkan pesan lalu alur kembali ke “menampilkan halaman form ubah 
+pesanan berisi data lama”. Jumlah simbol aksi pada diagram adalah 10, terdiri dari 4 aksi 
+aktor, 5 tampilan atau proses website, dan 1 pesan alur alternatif. 
+79 
+
+TEMPLATE SRS RPL SI GANJIL 2026/2027 
+ 
+80 
+
+
+TEMPLATE SRS RPL SI GANJIL 2026/2027 
+Gambar 28. Activity Diagram Hapus data pesanan 
+Gambar 28 menggambarkan alur hapus data pesanan pada website oleh Owner, 
+Admin. Alur dimulai dari aksi aktor “Klik menu Pesanan” dan berakhir ketika website 
+“menampilkan halaman daftar pesanan beserta pesan data berhasil dihapus”. Pada alur 
+alternatif, pada percabangan “Konfirmasi hapus”, jika pengguna memilih batal, alur kembali ke 
+“menampilkan halaman daftar pesanan”; pada percabangan “Pesanan memiliki data terkait”, 
+jika hasilnya memiliki, website menampilkan pesan data tidak dapat dihapus lalu alur kembali 
+ke “menampilkan halaman daftar pesanan”. Jumlah simbol aksi pada diagram adalah 9, terdiri 
+dari 3 aksi aktor, 5 tampilan atau proses website, dan 1 pesan alur alternatif. 
+ 
+ 
+ 
+81 
+
+TEMPLATE SRS RPL SI GANJIL 2026/2027 
+ 
+Gambar 29. Activity Diagram Catat pembayaran 
+Gambar 29 menggambarkan alur catat pembayaran pada website oleh Owner, Admin. Alur 
+dimulai dari aksi aktor “Klik menu Pesanan” dan berakhir ketika website “menampilkan 
+halaman detail pesanan”. Pada alur alternatif, website menampilkan pesan lalu alur kembali 
+82 
+
+
+TEMPLATE SRS RPL SI GANJIL 2026/2027 
+ke “menampilkan halaman form pembayaran”. Jumlah simbol aksi pada diagram adalah 10, 
+terdiri dari 4 aksi aktor, 5 tampilan atau proses website, dan 1 pesan alur alternatif.  
+ 
+83 
+
+
+TEMPLATE SRS RPL SI GANJIL 2026/2027 
+Gambar 30. Activity Diagram Cari dan filter data pesanan 
+Gambar 30 menggambarkan alur cari dan filter data pesanan pada website oleh Owner, 
+Admin. Alur dimulai dari aksi aktor “Klik menu Pesanan” dan berakhir ketika website 
+“menampilkan daftar pesanan yang sesuai”. Pada alur alternatif, website menampilkan pesan 
+lalu alur kembali ke “menampilkan halaman daftar pesanan”. Jumlah simbol aksi pada 
+diagram adalah 7, terdiri dari 3 aksi aktor, 3 tampilan atau proses website, dan 1 pesan alur 
+alternatif. 
+ 
+Gambar 31. Activity Diagram Tampil data customer 
+Gambar 31 menggambarkan alur tampil data customer pada website oleh Owner, 
+Admin. Alur dimulai dari aksi aktor “Klik menu Data Customer” dan berakhir ketika website 
+“menampilkan halaman daftar customer”. Pada alur alternatif, website menampilkan pesan 
+lalu alur berakhir. Jumlah simbol aksi pada diagram adalah 3, terdiri dari 1 aksi aktor, 1 
+tampilan atau proses website, dan 1 pesan alur alternatif. 
+ 
+84 
+
+
+TEMPLATE SRS RPL SI GANJIL 2026/2027 
+ 
+85 
+
+
+TEMPLATE SRS RPL SI GANJIL 2026/2027 
+Gambar 32. Activity Diagram Tambah data customer 
+Gambar 32 menggambarkan alur tambah data customer pada website oleh Owner, 
+Admin. Alur dimulai dari aksi aktor “Klik menu Data Customer” dan berakhir ketika website 
+“menampilkan halaman daftar customer beserta pesan data berhasil ditambahkan”. Pada alur 
+alternatif, website menampilkan pesan lalu alur kembali ke “menampilkan halaman form 
+tambah customer”. Jumlah simbol aksi pada diagram adalah 10, terdiri dari 4 aksi aktor, 5 
+tampilan atau proses website, dan 1 pesan alur alternatif. 
+ 
+86 
+
+TEMPLATE SRS RPL SI GANJIL 2026/2027 
+ 
+87 
+
+
+TEMPLATE SRS RPL SI GANJIL 2026/2027 
+Gambar 33. Activity Diagram Ubah data customer 
+Gambar 33 menggambarkan alur ubah data customer pada website oleh Owner, 
+Admin. Alur dimulai dari aksi aktor “Klik menu Data Customer” dan berakhir ketika website 
+“menampilkan halaman daftar customer beserta pesan data berhasil diubah”. Pada alur 
+alternatif, website menampilkan pesan lalu alur kembali ke “menampilkan halaman form ubah 
+customer berisi data lama”. Jumlah simbol aksi pada diagram adalah 10, terdiri dari 4 aksi 
+aktor, 5 tampilan atau proses website, dan 1 pesan alur alternatif. 
+88 
+
+TEMPLATE SRS RPL SI GANJIL 2026/2027 
+ 
+89 
+
+
+TEMPLATE SRS RPL SI GANJIL 2026/2027 
+Gambar 34. Activity Diagram Hapus data customer 
+Gambar 34 menggambarkan alur hapus data customer pada website oleh Owner, 
+Admin. Alur dimulai dari aksi aktor “Klik menu Data Customer” dan berakhir ketika website 
+“menampilkan halaman daftar customer beserta pesan data berhasil dihapus”. Pada alur 
+alternatif, website menampilkan pesan lalu alur kembali ke “menampilkan halaman daftar 
+customer”. Jumlah simbol aksi pada diagram adalah 9, terdiri dari 3 aksi aktor, 5 tampilan atau 
+proses website, dan 1 pesan alur alternatif. 
+ 
+90 
+
+
+TEMPLATE SRS RPL SI GANJIL 2026/2027 
+Gambar 35. Activity Diagram Cari data customer 
+Gambar 35 menggambarkan alur cari data customer pada website oleh Owner, Admin. 
+Alur dimulai dari aksi aktor “Klik menu Data Customer” dan berakhir ketika website 
+“menampilkan daftar customer yang sesuai”. Pada alur alternatif, website menampilkan pesan 
+lalu alur kembali ke “menampilkan halaman daftar customer”. Jumlah simbol aksi pada 
+diagram adalah 7, terdiri dari 3 aksi aktor, 3 tampilan atau proses website, dan 1 pesan alur 
+alternatif. 
+ 
+91 
+
+TEMPLATE SRS RPL SI GANJIL 2026/2027 
+4.4.6 Activity diagram fitur Pengadaan Kaos 
+ 
+Gambar 36. Activity Diagram Tampil data pengadaan kaos 
+Gambar 36 menggambarkan alur tampil data pengadaan kaos pada website oleh 
+Owner, Admin. Alur dimulai dari aksi aktor “Klik menu Pengadaan Kaos” dan berakhir ketika 
+website “menampilkan halaman daftar pengadaan”. Pada alur alternatif, website menampilkan 
+pesan lalu alur berakhir. Jumlah simbol aksi pada diagram adalah 3, terdiri dari 1 aksi aktor, 1 
+tampilan atau proses website, dan 1 pesan alur alternatif. 
+92 
+
+
+TEMPLATE SRS RPL SI GANJIL 2026/2027 
+ 
+93 
+
+
+TEMPLATE SRS RPL SI GANJIL 2026/2027 
+Gambar 37. Activity Diagram Tambah data pengadaan kaos 
+Gambar 37 menggambarkan alur tambah data pengadaan kaos pada website oleh 
+Owner, Admin. Alur dimulai dari aksi aktor “Klik menu Pengadaan Kaos” dan berakhir ketika 
+website “menampilkan halaman daftar pengadaan beserta pesan data berhasil ditambahkan”. 
+Pada alur alternatif, website menampilkan pesan lalu alur kembali ke “menampilkan halaman 
+form tambah pengadaan”. Jumlah simbol aksi pada diagram adalah 10, terdiri dari 4 aksi 
+aktor, 5 tampilan atau proses website, dan 1 pesan alur alternatif. 
+94 
+
+TEMPLATE SRS RPL SI GANJIL 2026/2027 
+ 
+95 
+
+
+TEMPLATE SRS RPL SI GANJIL 2026/2027 
+ 
+Gambar 38. Activity Diagram Ubah data pengadaan kaos 
+Gambar 38 menggambarkan alur ubah data pengadaan kaos pada website oleh 
+Owner, Admin. Alur dimulai dari aksi aktor “Klik menu Pengadaan Kaos” dan berakhir ketika 
+website “menampilkan halaman daftar pengadaan beserta pesan data berhasil diubah”. Pada 
+alur alternatif, website menampilkan pesan lalu alur kembali ke “menampilkan halaman form 
+ubah pengadaan berisi data lama”. Jumlah simbol aksi pada diagram adalah 10, terdiri dari 4 
+aksi aktor, 5 tampilan atau proses website, dan 1 pesan alur alternatif. 
+96 
+
+TEMPLATE SRS RPL SI GANJIL 2026/2027 
+ 
+ 
+Gambar 39. Activity Diagram Hapus data pengadaan kaos 
+Gambar 39 menggambarkan alur hapus data pengadaan kaos pada website oleh 
+Owner, Admin. Alur dimulai dari aksi aktor “Klik menu Pengadaan Kaos” dan berakhir ketika 
+website “menampilkan halaman daftar pengadaan beserta pesan data berhasil dihapus”. 
+97 
+
+
+TEMPLATE SRS RPL SI GANJIL 2026/2027 
+Pada alur alternatif, jika pengguna memilih batal maka alur kembali ke “menampilkan halaman 
+daftar pengadaan”. Jumlah simbol aksi pada diagram adalah 7, terdiri dari 3 aksi aktor, 4 
+tampilan atau proses website, dan 0 pesan alur alternatif. 
+ 
+ 
+ 
+98 
+
+TEMPLATE SRS RPL SI GANJIL 2026/2027 
+ 
+99 
+
+
+TEMPLATE SRS RPL SI GANJIL 2026/2027 
+ 
+Gambar 40. Activity Diagram Ubah status pengadaan 
+Gambar 40 menggambarkan alur ubah status pengadaan pada website oleh Owner, 
+Admin. Alur dimulai dari aksi aktor “Klik menu Pengadaan Kaos” dan berakhir ketika website 
+“menampilkan halaman daftar pengadaan beserta pesan status berhasil diubah”. Pada alur 
+alternatif, website menampilkan pesan lalu alur kembali ke “menampilkan pilihan status 
+(Dipesan atau Diterima)”. Jumlah simbol aksi pada diagram adalah 10, terdiri dari 4 aksi aktor, 
+5 tampilan atau proses website, dan 1 pesan alur alternatif. 
+ 
+100 
+
+TEMPLATE SRS RPL SI GANJIL 2026/2027 
+ 
+ 
+Gambar 41. Activity Diagram Cari data pengadaan kaos 
+Gambar 41 menggambarkan alur cari data pengadaan kaos pada website oleh Owner, 
+Admin. Alur dimulai dari aksi aktor “Klik menu Pengadaan Kaos” dan berakhir ketika website 
+“menampilkan daftar pengadaan yang sesuai”. Pada alur alternatif, website menampilkan 
+pesan lalu alur kembali ke “menampilkan halaman daftar pengadaan”. Jumlah simbol aksi 
+pada diagram adalah 7, terdiri dari 3 aksi aktor, 3 tampilan atau proses website, dan 1 pesan 
+alur alternatif. 
+101 
+
+
+TEMPLATE SRS RPL SI GANJIL 2026/2027 
+ 
+ 
+ 
+4.4.7 Activity diagram fitur Invoice dan WOP 
+ 
+Gambar 42. Activity Diagram Tampil data invoice 
+Gambar 42 menggambarkan alur tampil data invoice pada website oleh Owner, Admin. 
+Alur dimulai dari aksi aktor “Klik menu Invoice dan WOP” dan berakhir ketika website 
+“menampilkan halaman daftar pesanan beserta status invoice”. Pada alur alternatif, website 
+menampilkan pesan lalu alur berakhir. Jumlah simbol aksi pada diagram adalah 3, terdiri dari 
+1 aksi aktor, 1 tampilan atau proses website, dan 1 pesan alur alternatif. 
+ 
+102 
+
+
+TEMPLATE SRS RPL SI GANJIL 2026/2027 
+ 
+Gambar 43. Activity Diagram Buat invoice PDF 
+Gambar 43 menggambarkan alur buat invoice PDF pada website oleh Owner, Admin. 
+Alur dimulai dari aksi aktor “Klik menu Invoice dan WOP” dan berakhir ketika website 
+“menampilkan halaman pratinjau invoice”. Pada alur alternatif, website menampilkan pesan 
+lalu alur kembali ke “menampilkan halaman daftar pesanan”. Jumlah simbol aksi pada 
+diagram adalah 7, terdiri dari 2 aksi aktor, 4 tampilan atau proses website, dan 1 pesan alur 
+alternatif. 
+103 
+
+
+TEMPLATE SRS RPL SI GANJIL 2026/2027 
+ 
+ 
+Gambar 44. Activity Diagram Kirim invoice 
+Gambar 44 menggambarkan alur kirim invoice pada website oleh Owner, Admin. Alur 
+dimulai dari aksi aktor “Klik menu Invoice dan WOP” dan berakhir ketika website 
+“menampilkan konfirmasi pengiriman”. Pada alur alternatif, website menampilkan pesan lalu 
+alur kembali ke “menampilkan halaman daftar pesanan”. Jumlah simbol aksi pada diagram 
+adalah 7, terdiri dari 2 aksi aktor, 4 tampilan atau proses website, dan 1 pesan alur alternatif. 
+104 
+
+
+TEMPLATE SRS RPL SI GANJIL 2026/2027 
+ 
+ 
+Gambar 45. Activity Diagram Cetak WOP 
+105 
+
+
+TEMPLATE SRS RPL SI GANJIL 2026/2027 
+Gambar 45 menggambarkan alur cetak WOP pada website oleh Owner, Admin. Alur 
+dimulai dari aksi aktor “Klik menu Invoice dan WOP” dan berakhir ketika website “mencetak 
+WOP”. Pada alur alternatif, website menampilkan pesan lalu alur kembali ke “menampilkan 
+halaman daftar pesanan”. Jumlah simbol aksi pada diagram adalah 9, terdiri dari 3 aksi aktor, 
+5 tampilan atau proses website, dan 1 pesan alur alternatif. 
+ 
+Gambar 46. Activity Diagram Cari data invoice 
+106 
+
+
+TEMPLATE SRS RPL SI GANJIL 2026/2027 
+Gambar 46 menggambarkan alur cari data invoice pada website oleh Owner, Admin. 
+Alur dimulai dari aksi aktor “Klik menu Invoice dan WOP” dan berakhir ketika website 
+“menampilkan daftar invoice yang sesuai”. Pada alur alternatif, website menampilkan pesan 
+lalu alur kembali ke “menampilkan halaman daftar pesanan”. Jumlah simbol aksi pada 
+diagram adalah 7, terdiri dari 3 aksi aktor, 3 tampilan atau proses website, dan 1 pesan alur 
+alternatif. 
+ 
+ 
+ 
+4.4.8 Activity diagram fitur Dashboard dan Rekap Laporan 
+ 
+107 
+
+
+TEMPLATE SRS RPL SI GANJIL 2026/2027 
+Gambar 47. Activity Diagram Tampil ringkasan dashboard 
+Gambar 47 menggambarkan alur tampil ringkasan dashboard pada website oleh 
+Owner, Admin. Alur dimulai dari aksi aktor “Klik menu Dashboard” dan berakhir ketika website 
+“menampilkan halaman dashboard berisi jumlah pesanan, total penjualan, total piutang, dan 
+pesanan mendekati deadline”. Pada alur alternatif, website menampilkan pesan lalu alur 
+berakhir. Jumlah simbol aksi pada diagram adalah 3, terdiri dari 1 aksi aktor, 1 tampilan atau 
+proses website, dan 1 pesan alur alternatif. 
+ 
+ 
+Gambar 48. Activity Diagram Tampil rekap laporan 
+Gambar 48 menggambarkan alur tampil rekap laporan pada website oleh Owner, 
+Admin. Alur dimulai dari aksi aktor “Klik menu Rekap Laporan” dan berakhir ketika website 
+“menampilkan halaman rekap penjualan, piutang, dan keuangan”. Pada alur alternatif, website 
+menampilkan pesan lalu alur berakhir. Jumlah simbol aksi pada diagram adalah 3, terdiri dari 
+1 aksi aktor, 1 tampilan atau proses website, dan 1 pesan alur alternatif. 
+108 
+
+
+TEMPLATE SRS RPL SI GANJIL 2026/2027 
+ 
+ 
+Gambar 49. Activity Diagram Filter laporan 
+Gambar 49 menggambarkan alur filter laporan pada website oleh Owner, Admin. Alur 
+dimulai dari aksi aktor “Klik menu Rekap Laporan” dan berakhir ketika website “menampilkan 
+laporan sesuai cabang dan bulan”. Pada alur alternatif, website menampilkan pesan lalu alur 
+kembali ke “menampilkan halaman rekap penjualan, piutang, dan keuangan”. Jumlah simbol 
+aksi pada diagram adalah 7, terdiri dari 3 aksi aktor, 3 tampilan atau proses website, dan 1 
+109 
+
+
+TEMPLATE SRS RPL SI GANJIL 2026/2027 
+pesan alur alternatif. 
+ 
+110 
+
+TEMPLATE SRS RPL SI GANJIL 2026/2027 
+4.4.9 Activity diagram fitur Landing Page dan Daftar Member  
+ 
+Gambar 50. Activity Diagram Tampil landing page 
+ Gambar 50 menggambarkan alur tampil landing page pada website oleh Customer. 
+Alur dimulai dari aksi aktor “Buka landing page” dan berakhir ketika website “menampilkan 
+halaman landing page”. Tidak terdapat alur alternatif pada fungsi ini. Jumlah simbol aksi pada 
+diagram adalah 2, terdiri dari 1 aksi aktor, 1 tampilan atau proses website, dan 0 pesan alur 
+alternatif. 
+ 
+111 
+
+
+TEMPLATE SRS RPL SI GANJIL 2026/2027 
+ 
+112 
+
+
+TEMPLATE SRS RPL SI GANJIL 2026/2027 
+Gambar 51. Activity Diagram Daftar member 
+Gambar 51 menggambarkan alur daftar member pada website oleh Customer. Alur dimulai 
+dari aksi aktor “Buka landing page” dan berakhir ketika website “menampilkan konfirmasi 
+pendaftaran member berhasil beserta informasi potongan harga”. Pada alur alternatif, pada 
+percabangan “Data valid dan nomor belum terdaftar”, jika hasilnya tidak valid, website 
+menampilkan pesan data tidak valid atau nomor WhatsApp sudah terdaftar lalu alur kembali 
+ke “menampilkan form pendaftaran member”. Jumlah simbol aksi pada diagram adalah 10, 
+terdiri dari 4 aksi aktor, 5 tampilan atau proses website, dan 1 pesan alur alternatif. 
+ 
+ 
+113 
+
+TEMPLATE SRS RPL SI GANJIL 2026/2027 
+4.5 Kebutuhan Database 
+4.5.1 Entity Relationship Diagram 
+ 
+ Gambar 52. Physical Data Model (PDM) Entity Relationship Diagram pada Sistem 
+Manajemen Internal PrintCraft 
+ Gambar 52 menggambarkan struktur fisik basis data (Physical Data Model / PDM) 
+pada sistem manajemen internal PrintCraft (printcraft_db). Diagram ini memodelkan seluruh 
+13 tabel entitas yang saling berelasi di dalam basis data MySQL, meliputi tabel operasional 
+internal (cabang, akun), master data komponen biaya ternormalisasi (bahan, ukuran, 
+jenis_sablon, harga_beli_kaos, potongan_member), transaksi pelanggan dan produksi 
+(customer, pesanan, pembayaran), logistik bahan (pengadaan_kaos), serta penerbitan dan 
+pelacakan dokumen (invoice, pengiriman_invoice). 
+ 
+ 
+114 
+
+
+TEMPLATE SRS RPL SI GANJIL 2026/2027 
+4.5.2 Class Diagrams 
+ 4.5.2.1 Logic Class Fitur Landing Page dan Daftar Member (PC-003) 
+1. Jumlah class/file yang ada di salah satu fitur project : 
+1.Fitur Landing Page dan Daftar Member (PC-003) diimplementasikan 
+menggunakan arsitektur Model-View-Controller (MVC) pada Laravel. 
+2. Komponen file yang digunakan berjumlah 7, yaitu: 
+a. Konfigurasi Database: `config/database.php`direpresentasikan sebagai 
+komponen konfigurasi Database) . 
+b. Model: `DaftarMember`. 
+c. Controller: `LandingPageController` dan `DaftarMemberController`. 
+d. View: `view_landing_page`, `form_member`, dan 
+`view_konfirmasi_member`. 
+3. Class Model LandingPage tidak dibuat karena halaman landing page hanya 
+menampilkan konten statis dan tidak memerlukan pembacaan maupun 
+penyimpanan data ke tabel database. 
+4. Class `Index` tidak dibuat karena routing dan entry point aplikasi telah 
+disediakan oleh Laravel. 
+ 
+2. Menentukan logic class 
+1. Jumlah file View mengikuti halaman pada use case deskripsi (Tabel 15), yaitu 
+3 file View (tampil landing page, form daftar, konfirmasi), maka logic class fitur 
+ini: 
+a. Merepresentasikan konfigurasi koneksi config/database.php pada Laravel 
+dengan variabel db (array), nama_database (String), dan function 
+koneksi(nama_database). Komponen ini bertindak sebagai penyedia 
+koneksi global Laravel dan tidak memiliki relasi dependency antar-class 
+biasa  
+b. `DaftarMember` (Model) Menjadi satu-satunya Model pada fitur ini yang 
+bertugas menangani logika manipulasi data, yaitu validasi data isian, 
+pengecekan keunikan nomor WhatsApp, pengambilan kategori member, 
+penyimpanan data customer baru, serta pembacaan persentase potongan 
+harga. Sesuai konsep OOP dan MVC, Model ini berdiri mandiri dan tidak 
+dihubungkan langsung ke Model lain di dalam Class Diagram. 
+115 
+
+TEMPLATE SRS RPL SI GANJIL 2026/2027 
+c. LandingPageController: Bertugas melayani request halaman depan 
+dengan menjalankan function index() untuk mengembalikan View 
+view_landing_page. Controller ini tidak memanggil Model karena konten 
+bersifat statis. 
+d. DaftarMemberController: Bertindak sebagai pengendali utama alur 
+pendaftaran member. Controller ini menerima request dari View, 
+memanggil method pada Model DaftarMember, mengevaluasi hasil 
+proses, dan mengarahkan navigasi ke View konfirmasi.  
+e. Class View (view_landing_page, form_member, 
+view_konfirmasi_member): Berupa template Blade yang berinteraksi 
+langsung dengan pengguna. Setiap View memiliki 1 function utama untuk 
+memanggil Controller yang bersangkutan ketika tombol aksi dijalankan.  
+f. Data pendaftaran member disimpan langsung pada tabel customer 
+dengan nilai kolom kategori diisi 'Member'. Oleh karena itu, fitur ini tidak 
+memerlukan tabel landing_page maupun Model LandingPage. Informasi 
+persentase potongan harga dan masa berlakunya dibaca dari tabel 
+potongan_member. 
+2. Data member disimpan sebagai data Customer dengan kategori Member, 
+sehingga fitur ini tidak memerlukan class model tambahan. 
+3. Variabel dan Function 
+3.1 Rincian Variabel 
+a. Database (Komponen Konfigurasi):  
+Memiliki 2 variabel konseptual (db bertipe array dan nama_database 
+bertipe String) serta 1 function konseptual. 
+b. DaftarMember (Model):  
+Memiliki 6 atribut data dan 6 function. 
+c. LandingPageController (Controller):  
+ Tidak memiliki variabel dan memiliki 1 function. 
+d. DaftarMemberController (Controller):  
+Tidak memiliki variabel dan memiliki 3 function. 
+e. view_landing_page (View):  
+116 
+
+TEMPLATE SRS RPL SI GANJIL 2026/2027 
+Tidak memiliki variabel dan memiliki 1 function. 
+f. form_member (View):  
+Tidak memiliki variabel dan memiliki 1 function. 
+g. view_konfirmasi_member (View):  
+Tidak memiliki variabel dan memiliki 1 function.  
+3.2 Rincian Function 
+a. Database (Komponen Konfigurasi) 
+1. Variabel: db: array, nama_database: String 
+2. Function: 
+a. koneksi(nama_database): Merepresentasikan proses 
+inisialisasi koneksi basis data berdasarkan file konfigurasi 
+config/database.php pada Laravel. Function ini bersifat 
+konseptual pada diagram karena pengelolaan koneksi 
+ditangani secara langsung oleh layanan basis data 
+framework Laravel. 
+b. DaftarMember (Class Model) 
+1. Variabel/Atribut: id_customer: int, nama: String, no_whatsapp: String, 
+email: String, alamat: String, kategori: String    
+2. Function: 
+a. validasiData(data): Memeriksa kelengkapan dan format isian 
+formulir pendaftaran sebelum diproses lebih lanjut, kemudian 
+mengembalikan hasil validasi. 
+b. buatDataMember(data, id_kategori_customer): Menyusun 
+struktur data pelanggan (customer) baru berdasarkan data yang 
+telah tervalidasi beserta penambahan ID kategori Member, 
+kemudian mengembalikan record data member. 
+c. nomorWhatsappTerdaftar(nomor_whatsapp): Memverifikasi ke 
+basis data apakah nomor WhatsApp sudah terdaftar 
+sebelumnya, kemudian mengembalikan nilai boolean (true/false). 
+d. ambilKategoriMember(): Menetapkan status kategori pelanggan 
+'Member' dan memeriksa aturan potongan aktif dari tabel 
+potongan_member, kemudian mengembalikannya ke controller. 
+117 
+
+TEMPLATE SRS RPL SI GANJIL 2026/2027 
+e. simpanMember(data_member): Mengeksekusi penyimpanan 
+record pelanggan baru ke basis data dan mengembalikan nilai 
+id_customer yang terbentuk. 
+f. ambilInfoPotonganMember(id_kategori_customer): Mengambil 
+informasi persentase diskon kategori Member dari basis data, 
+kemudian mengembalikan rincian informasi potongan harga 
+tersebut. 
+c. LandingPageController (Class Controller) 
+1. Function: 
+a. index(): Memproses request dan mengembalikan tampilan 
+view_landing_page sebagai halaman utama (landing page) situs 
+web. Function ini tidak memanggil Model karena konten halaman 
+bersifat statis. 
+d. DaftarMemberController (Class Controller) 
+1. Function: 
+a. create(): Memproses request pembukaan formulir dan 
+menampilkan form_member sebagai halaman pendaftaran 
+member. 
+b. store(request): Menerima data request dari formulir pendaftaran, 
+memanggil DaftarMember::validasiData(), memverifikasi nomor 
+melalui nomorWhatsappTerdaftar(), mengambil kategori melalui 
+ambilKategoriMember(), menyusun struktur data melalui 
+buatDataMember(), dan menyimpan data melalui 
+simpanMember(). Apabila validasi gagal atau nomor sudah 
+terdaftar, Controller akan mengembalikan pengguna ke halaman 
+form_member disertai pesan kesalahan (error); apabila berhasil, 
+alur diarahkan ke halaman konfirmasi. 
+c. berhasil(id_customer): Mengambil data member baru beserta 
+besaran diskon melalui Model DaftarMember, kemudian 
+mengarahkan tampilan ke view_konfirmasi_member. 
+e. view_landing_page (Class View) 
+1. Function: 
+118 
+
+TEMPLATE SRS RPL SI GANJIL 2026/2027 
+a. daftarMember(): Merepresentasikan aksi pengguna saat 
+menekan tombol Daftar Member untuk mengakses route GET 
+/daftar-member yang mengeksekusi 
+DaftarMemberController::create(). 
+f. form_member (Class View) 
+1. Function: 
+a. prosesDaftar(): Merepresentasikan aksi pengguna saat menekan 
+tombol kirim (submit) pendaftaran melalui route POST 
+/daftar-member yang mengeksekusi 
+DaftarMemberController::store(request). 
+g. view_konfirmasi_member (Class View) 
+1. Function: 
+a. tampilKonfirmasi(): Merepresentasikan aksi perenderan hasil 
+pendaftaran member yang berhasil melalui route GET 
+/daftar-member/berhasil yang dipanggil dari 
+DaftarMemberController::berhasil(). 
+4. Relasi Tabel 
+4.1 DaftarMember dan Database (Koneksi)  
+a. Relasi berupa asosiasi/koneksi satu arah dari Model DaftarMember 
+menuju komponen Database. Komponen Database merepresentasikan 
+penyedia layanan koneksi konfigurasi Laravel (config/database.php) dan 
+bukan merupakan dependency class biasa.  
+b. Sesuai dengan prinsip arsitektur MVC (Model-View-Controller), hanya 
+Model DaftarMember yang melakukan pertukaran data secara langsung 
+dengan komponen Database. Controller maupun View tidak diperkenankan 
+mengakses Database secara langsung. 
+4.2 Controller dan Model (DaftarMemberController dan DaftarMember)  
+a. Relasi berupa dependency (1 ke 1), di mana DaftarMemberController 
+bergantung pada Model DaftarMember untuk menjalankan seluruh logika 
+bisnis dan manipulasi data pendaftaran.  
+b. LandingPageController tidak memiliki relasi ke Model mana pun karena 
+halaman landing page hanya menyajikan konten tampilan statis. 
+119 
+
+TEMPLATE SRS RPL SI GANJIL 2026/2027 
+4.3 Class View dan Class Controller  
+a. Relasi berupa dependency (1 ke 1) dari View menuju Controller, di mana 
+setiap interaksi atau penekanan tombol pada View akan memanggil function 
+tertentu pada Controller yang bersangkutan.  
+b. view_landing_page terhubung ke LandingPageController melalui route 
+GET / serta terhubung ke DaftarMemberController melalui route GET 
+/daftar-member. c. form_member dan view_konfirmasi_member memiliki 
+relasi dependency langsung ke DaftarMemberController. Seluruh komponen 
+View tidak memiliki relasi langsung dengan Model maupun Database. 
+4.4 Relasi Antar-Model (Konsep OOP & MVC)  
+a. Sesuai dengan aturan arsitektur MVC dan konsep Object-Oriented 
+Programming (OOP), antar-Model tidak dihubungkan secara langsung 
+menggunakan relasi relasional basis data di dalam diagram kelas (class 
+diagram). Controller bertindak sebagai penghubung utama seluruh alur 
+pemrosesan data.  
+b. Hubungan kontekstual dengan KategoriCustomer (PC-002) dan Pesanan 
+(PC-003) pada diagram hanya menggambarkan keterkaitan domain data 
+konveksi, di mana satu data member merujuk pada satu kategori master data 
+dan dapat memiliki banyak riwayat pesanan (1 ke 0..*). 
+4.5 DaftarMember dan Login/Akun (PC-001)  
+a. Kedua komponen ini tidak memiliki relasi apa pun karena pelanggan 
+(Customer) merupakan aktor eksternal yang tidak memiliki akun login dan 
+tidak diwajibkan melakukan proses autentikasi saat mendaftar sebagai 
+member.  
+b. Tidak terdapat foreign key, pemanggilan method, maupun garis 
+dependency antara DaftarMember dan modul Login/Akun. 
+120 
+
+TEMPLATE SRS RPL SI GANJIL 2026/2027 
+ 121 
+
+
+TEMPLATE SRS RPL SI GANJIL 2026/2027 
+Gambar 53. Class Diagram Fitur Landing Page dan Daftar Member (PC-003)  
+Link Draw IO : Class Diagram Fitur 
+    Gambar 53 menampilkan perancangan kelas (class diagram) untuk fitur Landing Page dan Daftar Member (PC-003) berbasis 
+arsitektur Model-View-Controller (MVC) pada framework Laravel. Diagram terdiri dari komponen penyedia konfigurasi koneksi 
+basis data (Database), satu model entitas (DaftarMember) yang mengelola seluruh logika bisnis manipulasi data secara mandiri 
+tanpa terhubung langsung ke model lain, dua pengendali (LandingPageController dan DaftarMemberController), serta tiga kelas 
+antarmuka pengguna (view_landing_page, form_member, dan view_konfirmasi_member). Seluruh interaksi dari antarmuka 
+diarahkan menuju controller melalui dependency pemanggilan method sebelum berinteraksi dengan model.  
+ 4.5.2.2 Logic Class Fitur Master Data dan Kalkulator Harga (PC-002) 
+1. Jumlah class/file yang ada di salah satu fitur project : 
+1. Fitur Master Data dan Kalkulator Harga (PC-002) diimplementasikan menggunakan arsitektur 
+Model-View-Controller (MVC) pada Laravel. 
+2. Komponen file yang digunakan berjumlah 6, yaitu: 
+a. Konfigurasi Database: config/database.php direpresentasikan sebagai komponen 
+konfigurasi Database. 
+b. Model: ModelMasterData dan ModelKalkulator. 
+c. Controller: KalkulatorHargaController. 
+d.  View: form_kalkulator dan view_hasil_estimasi. 
+3. Class Model tambahan untuk setiap komponen tidak dibuat terpisah pada diagram kelas karena 
+seluruh lima tabel komponen biaya (bahan, ukuran, jenis_sablon, harga_beli_kaos, dan 
+potongan_member) diakses secara terpadu melalui ModelMasterData. 
+4. Class Index tidak dibuat karena routing dan entry point aplikasi telah disediakan oleh Laravel. 
+2. Menentukan logic class 
+122 
+
+TEMPLATE SRS RPL SI GANJIL 2026/2027 
+1. Jumlah file View mengikuti alur antarmuka pada use case deskripsi (Tabel 10), yaitu 2 file View (form 
+input kalkulator dan modal/tampilan hasil estimasi), maka logic class fitur ini: 
+a. Merepresentasikan konfigurasi koneksi config/database.php pada Laravel dengan variabel db 
+(array), nama_database (String), dan function koneksi(nama_database). Komponen ini bertindak 
+sebagai penyedia koneksi global Laravel dan tidak memiliki relasi dependency antar-class biasa. 
+b. ModelMasterData (Model): Bertugas menangani pembacaan data tarif acuan konveksi dari tabel 
+bahan, ukuran, jenis_sablon, riwayat modal kaos dari harga_beli_kaos, serta aturan diskon aktif 
+dari potongan_member. 
+c. ModelKalkulator (Model): Bertugas menangani logika kalkulasi perhitungan biaya, yaitu validasi 
+data isian, perhitungan HPP kaos polos, perhitungan biaya sablon, penguncian margin 
+keuntungan (30% untuk Admin), serta perhitungan total estimasi pesanan. Sesuai konsep OOP 
+dan MVC, Model ini berdiri mandiri dan tidak dihubungkan langsung ke Model lain di dalam Class 
+Diagram. 
+d. KalkulatorHargaController (Controller): Bertindak sebagai pengendali utama alur kalkulasi harga. 
+Controller ini menerima request dari View, memanggil method pada ModelKalkulator dan 
+ModelMasterData, mengevaluasi hasil proses, dan mengarahkan navigasi ke View hasil estimasi. 
+e. Class View (form_kalkulator dan view_hasil_estimasi): Berupa template Blade yang berinteraksi 
+langsung dengan pengguna. Setiap View memiliki 1 function utama untuk memanggil Controller 
+yang bersangkutan ketika tombol aksi dijalankan. 
+f. Data perhitungan estimasi menggunakan acuan tarif yang tersimpan pada tabel bahan, ukuran, 
+jenis_sablon, harga_beli_kaos, dan potongan_member. Hasil estimasi disajikan langsung di 
+antarmuka web dan dapat disimpan menjadi pesanan baru ke tabel pesanan. 
+ 
+123 
+
+TEMPLATE SRS RPL SI GANJIL 2026/2027 
+ 2.Akses ke lima tabel komponen konveksi (bahan, ukuran, jenis_sablon, harga_beli_kaos, dan 
+potongan_member) dikelola melalui satu class ModelMasterData, sehingga diagram kelas tetap ringkas 
+dan terstruktur. 
+3. Variabel dan Function 
+3.1 Rincian Variabel 
+a. Database (Komponen Konfigurasi): 
+Memiliki 2 variabel konseptual (db bertipe array dan nama_database bertipe String) serta 1 
+function konseptual. 
+b. ModelMasterData (Class Model): 
+Variabel/Atribut: id_bahan: int, id_ukuran: int, id_jenis_sablon: int, id_harga_beli: int, 
+id_potongan: int 
+Function: 
+ambilTarifKomponen(id_bahan, id_ukuran, id_jenis_sablon, kategori, total_estimasi): Mengambil 
+tarif dasar bahan kain (bahan & harga_beli_kaos aktif), biaya tambahan ukuran (ukuran), tarif 
+jasa sablon (jenis_sablon), serta potongan member aktif (potongan_member), kemudian 
+mengembalikan kumpulan record tarif komponen. 
+ 
+c. ModelKalkulator (Model): 
+Memiliki 7 atribut data (id_bahan: int, id_ukuran: int, id_sablon: int, id_kategori_customer: int, 
+jumlah_pesanan: int, harga_beli_kaos: Decimal, margin_persen: Decimal) dan 2 function. 
+d. KalkulatorHargaController (Controller): 
+Tidak memiliki variabel dan memiliki 2 function. 
+e. form_kalkulator (View): 
+Tidak memiliki variabel dan memiliki 1 function. 
+124 
+
+TEMPLATE SRS RPL SI GANJIL 2026/2027 
+f. view_hasil_estimasi (View): 
+Tidak memiliki variabel dan memiliki 1 function. 
+ 
+3.2 Rincian Function 
+a. Database (Komponen Konfigurasi) 
+1. Variabel: db: array, nama_database: String 
+2. Function: 
+a. koneksi(nama_database): Merepresentasikan proses inisialisasi koneksi basis data 
+berdasarkan file konfigurasi config/database.php pada Laravel. Function ini bersifat 
+konseptual pada diagram karena pengelolaan koneksi ditangani secara langsung oleh 
+layanan basis data framework Laravel. 
+ b. ModelMasterData (Class Model) 
+1. Variabel/Atribut: id_master: int, kelompok_data: String, nama: String, nilai: Decimal 
+2. Function: 
+a. ambilTarifKomponen(id_bahan, id_ukuran, id_sablon): Mengambil rincian data tarif dasar 
+bahan kain, biaya ukuran, dan tarif jenis sablon dari tabel master data di basis data, 
+kemudian mengembalikan record tarif komponen. 
+c. ModelKalkulator (Class Model) 
+1. Variabel/Atribut: id_bahan: int, id_ukuran: int, id_sablon: int, id_kategori_customer: int, 
+jumlah_pesanan: int, harga_beli_kaos: Decimal, margin_persen: Decimal 
+2. Function: 
+125 
+
+TEMPLATE SRS RPL SI GANJIL 2026/2027 
+a. validasiData(data): Memeriksa kelengkapan isian spesifikasi formulir kalkulator dan 
+memastikan batas minimal pemesanan (jumlah pesanan minimal 12 pcs), kemudian 
+mengembalikan nilai boolean (true/false). 
+b. hitungEstimasi(data, tarif_komponen): Melakukan kalkulasi matematis terhadap HPP 
+kaos polos, biaya sablon, margin keuntungan 30%, potongan member, serta 
+mengembalikan rincian data hasil estimasi harga. 
+d. KalkulatorHargaController (Class Controller) 
+1. Function: 
+a. index(): Memproses request pembukaan menu kalkulator harga dan mengembalikan 
+tampilan form_kalkulator sebagai halaman input spesifikasi pesanan. 
+b. hitung(request): Menerima data request dari form kalkulator, memanggil 
+ModelKalkulator::validasiData(), memanggil ModelMasterData::ambilTarifKomponen(), 
+memanggil ModelKalkulator::hitungEstimasi(). Apabila validasi gagal atau jumlah 
+pesanan kurang dari 12 pcs, Controller akan mengembalikan pengguna ke halaman 
+form_kalkulator disertai pesan kesalahan (error); apabila berhasil, alur diarahkan ke 
+tampilan view_hasil_estimasi. 
+e. form_kalkulator (Class View) 
+1. Function: 
+a. hitungEstimasi(): Merepresentasikan aksi pengguna saat menekan tombol "Hitung" 
+untuk mengakses route POST /kalkulator/hitung yang mengeksekusi 
+KalkulatorHargaController::hitung(request). 
+f.  view_hasil_estimasi (Class View) 
+1. Function: 
+126 
+
+TEMPLATE SRS RPL SI GANJIL 2026/2027 
+a. tampilHasil(): Merepresentasikan aksi perenderan kartu rincian estimasi harga satuan 
+dan total biaya yang berhasil dihitung di layar pengguna. 
+4. Relasi Tabel 
+4.1 ModelMasterData dan Database (Koneksi) 
+ a. Relasi berupa asosiasi/koneksi satu arah dari Model ModelMasterData menuju komponen Database. 
+Komponen Database merepresentasikan penyedia layanan koneksi konfigurasi Laravel 
+(config/database.php) dan bukan merupakan dependency class biasa. 
+b. Sesuai dengan prinsip arsitektur MVC (Model-View-Controller), hanya Class Model yang melakukan 
+pertukaran data secara langsung dengan komponen Database. Controller maupun View tidak 
+diperkenankan mengakses Database secara langsung. 
+4.2 Controller dan Model (KalkulatorHargaController, ModelKalkulator, dan ModelMasterData) 
+a. Relasi berupa dependency (1 ke 1), di mana KalkulatorHargaController bergantung pada 
+ModelKalkulator dan ModelMasterData untuk menjalankan seluruh logika perhitungan dan 
+pengambilan tarif komponen konveksi. 
+4.3 Class View dan Class Controller 
+a. Relasi berupa dependency (1 ke 1) dari View menuju Controller, di mana setiap interaksi atau 
+penekanan tombol pada View akan memanggil function tertentu pada Controller yang bersangkutan. 
+b. form_kalkulator terhubung ke KalkulatorHargaController melalui route POST /kalkulator/hitung. View 
+view_hasil_estimasi menerima perenderan data langsung dari controller. Seluruh komponen View tidak 
+memiliki relasi langsung dengan Model maupun Database. 
+4.4 Relasi Antar-Model (Konsep OOP & MVC) 
+127 
+
+TEMPLATE SRS RPL SI GANJIL 2026/2027 
+a. Sesuai dengan aturan arsitektur MVC dan konsep Object-Oriented Programming (OOP), 
+antar-Model tidak dihubungkan secara langsung menggunakan relasi relasional basis data di dalam 
+diagram kelas (class diagram). Controller bertindak sebagai penghubung utama seluruh alur 
+pemrosesan data. 
+b. Hubungan kontekstual antara data master komponen dan kalkulasi pesanan pada sistem hanya 
+menggambarkan keterkaitan domain data konveksi, di mana tarif master digunakan sebagai acuan 
+variabel kalkulator harga. 
+4.5 ModelKalkulator dan Login/Akun (PC-001) 
+a. Komponen kalkulator harga dapat diakses oleh pengguna internal yang telah terautentikasi (Owner 
+dan Admin) dengan batasan margin keuntungan terkunci otomatis 30% untuk Admin cabang. Tidak 
+terdapat foreign key langsung antara ModelKalkulator dan tabel akun pengguna. 
+128 
+
+TEMPLATE SRS RPL SI GANJIL 2026/2027 
+ 
+129 
+
+
+TEMPLATE SRS RPL SI GANJIL 2026/2027 
+Gambar 54. Class Diagram Fitur Master Data dan Kalkulator Harga (PC-002) 
+Link Draw IO :Class Diagram 
+Gambar 54 menampilkan perancangan kelas (class diagram) untuk Fitur Master Data dan Kalkulator Harga (PC-002) berbasis 
+arsitektur Model-View-Controller (MVC) pada framework Laravel. Diagram terdiri dari komponen konfigurasi koneksi basis data 
+(Database), dua model entitas (ModelMasterData yang mengelola pembacaan tabel bahan, ukuran, jenis_sablon, harga_beli_kaos, 
+serta potongan_member, dan ModelKalkulator yang mengelola logika kalkulasi HPP secara mandiri), satu pengendali 
+(KalkulatorHargaController), serta kelas antarmuka pengguna (form_kalkulator dan view_hasil_estimasi). Seluruh interaksi dari 
+antarmuka diarahkan menuju controller melalui dependency pemanggilan method sebelum berinteraksi dengan model. 
+ 
+130 
+
+TEMPLATE SRS RPL SI GANJIL 2026/2027 
+4.6 Sequence Diagram 
+4.6.1 Sequence Diagram Fitur Landing Page (PC-003) 
+1. Aktor (Customer) Buka landing page pada browser. 
+2. Lifeline Boundary view_landing_page menerima aksi akses tersebut dan 
+mengeksekusi function daftarMember() melalui route GET / menuju Control 
+LandingPageController  
+3. LandingPageController menjalankan self-call function index() untuk memproses 
+permintaan tampilan. Karena landing page bersifat statis dan informatif, 
+Controller tidak memanggil Model maupun komponen Database  
+4. LandingPageController mengirimkan pesan return (view_landing_page) kembali 
+ke Boundary view_landing_page  
+5. Pesan return berhenti pada Boundary view_landing_page sebagai batas 
+antarmuka visual yang dilihat oleh Customer di layar. 
+6. Komponen yang terlibat: 
+a. Aktor: Customer 
+b. Boundary: view_landing_page 
+c. Control: LandingPageController 
+131 
+
+TEMPLATE SRS RPL SI GANJIL 2026/2027 
+ 
+Gambar 55. Sequence Diagram Tampil Landing Page. 
+Link Draw IO : Sequence Diagram Landing Page 
+Gambar 54. menampilkan sequence diagram fitur tampil landing page. Customer 
+mengakses halaman awal melalui boundary view_landing_page yang memanggil function 
+index() pada LandingPageController melalui route GET /. Controller memproses permintaan 
+secara statis tanpa melibatkan database dan mengembalikan pesan return 
+(view_landing_page) ke boundary tampilan. Seluruh pesan balasan berhenti pada boundary 
+antarmuka pengguna.  
+ 
+132 
+
+
+TEMPLATE SRS RPL SI GANJIL 2026/2027 
+4.6.2 Sequence Diagram Fitur Daftar Member (PC-003) 
+1. Customer menekan tombol "Daftar Member" pada halaman landing page. 
+2. Boundary view_landing_page menjalankan function daftarMember() melalui route 
+GET /daftar-member menuju Control DaftarMemberController. 
+3. DaftarMemberController mengeksekusi self-call function create() untuk menyiapkan 
+form pendaftaran. 
+4. DaftarMemberController mengirimkan pesan return (form_member) ke Boundary 
+form_member sehingga form tampil di layar Customer. 
+5. Customer mengisi data diri (nama, nomor WhatsApp, email, dan alamat) pada 
+form_member lalu menekan tombol "Daftar". 
+6. Boundary form_member mengeksekusi function prosesDaftar() melalui route POST 
+/daftar-member menuju Control DaftarMemberController dengan menjalankan 
+function store(request). 
+7. DaftarMemberController memanggil function validasiData(data) pada Entity 
+DaftarMember, kemudian Model mengembalikan pesan return hasil validasi. 
+8. DaftarMemberController memanggil function 
+nomorWhatsappTerdaftar(nomor_whatsapp) pada Entity DaftarMember. Entity 
+DaftarMember melakukan verifikasi ke komponen Database dengan memanggil 
+function koneksi(nama_database), lalu menerima return boolean dari Database dan 
+mengembalikannya ke Controller sebagai return boolean. 
+9. Sistem mengevaluasi hasil validasi melalui blok percabangan alt (alternatif): a. 
+Kondisi [true] (Data valid dan nomor WhatsApp belum terdaftar): 
+a. DaftarMemberController memanggil function ambilKategoriMember() pada 
+Entity DaftarMember. Entity mengambil data kategori via 
+koneksi(nama_database) pada Database dan mengembalikan return 
+id_kategori_customer ke Controller. 
+b. DaftarMemberController memanggil function buatDataMember(data, 
+id_kategori_customer) pada Entity DaftarMember dan menerima return 
+data_member. 
+c. DaftarMemberController memanggil function simpanMember(data_member) 
+pada Entity DaftarMember. Entity menyimpan data customer baru via 
+koneksi(nama_database) pada Database dan mengembalikan return 
+id_customer ke Controller. 
+133 
+
+TEMPLATE SRS RPL SI GANJIL 2026/2027 
+d. DaftarMemberController memanggil function 
+ambilInfoPotonganMember(id_kategori_customer) pada Entity DaftarMember 
+via Database dan menerima return info_potongan. 
+e. DaftarMemberController mengeksekusi self-call berhasil(id_customer) lalu 
+memanggil Boundary view_konfirmasi_member. 
+f. Boundary view_konfirmasi_member menjalankan self-call tampilKonfirmasi() 
+untuk menampilkan rincian member baru dan besaran diskon di layar. b. 
+Kondisi [false] (Data tidak valid atau nomor WhatsApp sudah terdaftar): 
+g. DaftarMemberController membatalkan penyimpanan data dan mengirimkan 
+pesan return (form_member dengan pesan error) kembali ke Boundary 
+form_member. 
+10. Seluruh pesan balasan (return) berhenti pada lifeline Boundary View sebagai batas 
+antarmuka visual pengguna dan tidak dikembalikan ke Aktor. 
+11. Komponen yang terlibat: 
+1. Aktor: Customer 
+2. Boundary: view_landing_page, form_member, view_konfirmasi_member 
+3. Control: DaftarMemberController 
+4. Entity: DaftarMember 
+5. Database: Database 
+4.6.2.1 Kondisi [true] (Data valid dan nomor WhatsApp belum terdaftar): 
+1. DaftarMemberController memanggil function ambilKategoriMember() pada 
+Entity DaftarMember. Entity memanggil data kategori via 
+koneksi(nama_database) pada Database dan mengembalikan return 
+id_kategori_customer ke Controller. 
+2. DaftarMemberController memanggil function buatDataMember(data, 
+id_kategori_customer) pada Entity DaftarMember dan menerima return 
+data_member. 
+3. DaftarMemberController memanggil function simpanMember(data_member) 
+pada Entity DaftarMember. Entity menyimpan record customer baru via 
+koneksi(nama_database) pada Database dan mengembalikan return 
+id_customer ke Controller. 
+134 
+
+TEMPLATE SRS RPL SI GANJIL 2026/2027 
+4. DaftarMemberController memanggil function 
+ambilInfoPotonganMember(id_kategori_customer) pada Entity 
+DaftarMember via Database dan menerima return info_potongan. 
+5. DaftarMemberController mengeksekusi self-call berhasil(id_customer) lalu 
+mengarahkan alur ke Boundary view_konfirmasi_member. 
+6. Boundary view_konfirmasi_member menjalankan self-call tampilKonfirmasi() 
+untuk merender data member dan informasi potongan harga di layar. 
+4.6.2.2 Kondisi [false] (Data tidak valid atau nomor WhatsApp sudah terdaftar): 
+7. DaftarMemberController membatalkan penyimpanan data dan mengirimkan 
+pesan return (form_member) disertai pesan error kembali ke Boundary 
+form_member. j. Seluruh pesan return berhenti pada lifeline Boundary View 
+dan tidak ditarik kembali ke Aktor. 
+4.6.2.3 Komponen yang terlibat: 
+1. Aktor: Customer 
+2. Boundary: view_landing_page, form_member, view_konfirmasi_member 
+3. Control: DaftarMemberController 
+4. Entity: DaftarMember 
+5. Database: Database 
+135 
+
+TEMPLATE SRS RPL SI GANJIL 2026/2027 
+ 
+136 
+
+
+TEMPLATE SRS RPL SI GANJIL 2026/2027 
+ 
+Gambar 56. Sequence Diagram Daftar Member 
+Link Draw IO : Sequence Diagram Daftar Member 
+Gambar 55.menampilkan sequence diagram fitur pendaftaran member. Interaksi 
+diawali Customer membuka form pendaftaran dari landing page, dilanjutkan pengiriman data 
+melalui prosesDaftar(). DaftarMemberController memanggil method validasi dan pengecekan 
+nomor WhatsApp pada model DaftarMember. Pada blok alt kondisi true, controller 
+mengeksekusi pembentukan data, penyimpanan data baru, pengambilan informasi diskon 
+melalui model, dan mengarahkan ke view_konfirmasi_member. Pada kondisi false, controller 
+mengembalikan form_member beserta pesan error. Seluruh pesan balasan return berhenti 
+pada boundary view  
+4.6.3 Sequence Diagram Fitur Master Data dan Kalkulator Harga (PC-002) 
+1. Aktor (Owner/Admin) memilih bahan kain, ukuran kaos, jenis sablon, kategori 
+customer, serta mengisikan jumlah pesanan dan harga beli kaos pada halaman 
+form kalkulator harga, lalu menekan tombol "Hitung". 
+2. Boundary form_kalkulator mengeksekusi function hitungEstimasi() melalui route 
+POST /kalkulator/hitung menuju Control KalkulatorHargaController. 
+3. Control KalkulatorHargaController menjalankan self-call function hitung(request) 
+untuk memproses data isian formulir. 
+4. Control KalkulatorHargaController memanggil function validasiData(data) pada 
+Entity ModelKalkulator, kemudian Model mengembalikan pesan return hasil 
+validasi (return boolean). 
+5. Sistem mengevaluasi hasil validasi melalui blok percabangan alt (alternatif): 
+a. Kondisi [true] (Data valid dan jumlah pesanan minimal 12 pcs): 
+1. KalkulatorHargaController memanggil function 
+ambilTarifKomponen(id_bahan, id_ukuran, id_jenis_sablon, kategori, 
+total_estimasi) pada Entity ModelMasterData. Entity mengambil data tarif 
+dari tabel bahan, ukuran, jenis_sablon, harga_beli_kaos, dan 
+potongan_member via koneksi(nama_database) pada Database dan 
+mengembalikan return tarif_komponen ke Controller. 
+2. KalkulatorHargaController memanggil function hitungEstimasi(data, 
+tarif_komponen) pada Entity ModelKalkulator. Entity mengkalkulasi HPP, 
+137 
+
+TEMPLATE SRS RPL SI GANJIL 2026/2027 
+biaya sablon, margin laba 30%, dan mengembalikan return hasil_estimasi 
+ke Controller. 
+3. KalkulatorHargaController mengirimkan pesan return 
+(view_hasil_estimasi) ke Boundary view_hasil_estimasi. 
+4. Boundary view_hasil_estimasi menjalankan self-call tampilHasil() untuk 
+menampilkan rincian harga satuan dan total biaya estimasi pesanan di 
+layar. 
+b. Kondisi [false] (Data tidak valid atau jumlah pesanan kurang dari 12 pcs): 
+5. KalkulatorHargaController membatalkan perhitungan kalkulasi dan 
+mengirimkan pesan return (form_kalkulator dengan pesan error) kembali 
+ke Boundary form_kalkulator. 
+6. Seluruh pesan balasan (return) berhenti pada lifeline Boundary View sebagai 
+batas antarmuka visual pengguna dan tidak dikembalikan ke Aktor. 
+7. Komponen yang terlibat: 
+1. Aktor: Owner, Admin 
+2. Boundary: form_kalkulator, view_hasil_estimasi 
+3. Control: KalkulatorHargaController 
+4. Entity: ModelKalkulator, ModelMasterData 
+5. Database: Database 
+4.6.3.1 Kondisi [true] (Data valid dan jumlah pesanan minimal 12 pcs): 
+1. KalkulatorHargaController memanggil function 
+ambilTarifKomponen(id_bahan, id_ukuran, id_sablon) pada Entity 
+ModelMasterData. Entity memanggil data tarif via 
+koneksi(nama_database) pada Database dan mengembalikan return 
+tarif_komponen ke Controller. 
+2. KalkulatorHargaController memanggil function hitungEstimasi(data, 
+tarif_komponen) pada Entity ModelKalkulator dan menerima return 
+hasil_estimasi. 
+3. KalkulatorHargaController mengirimkan pesan return view_hasil_estimasi 
+lalu mengarahkan alur ke Boundary view_hasil_estimasi. 
+138 
+
+TEMPLATE SRS RPL SI GANJIL 2026/2027 
+4. Boundary view_hasil_estimasi menjalankan self-call tampilHasil() untuk 
+merender rincian kalkulasi harga di layar pengguna. 
+4.6.3.2 Kondisi [false] (Data tidak valid atau jumlah pesanan kurang dari 12 
+pcs): 
+1. KalkulatorHargaController membatalkan perhitungan dan mengirimkan 
+pesan return (form_kalkulator) disertai pesan error kembali ke Boundary 
+form_kalkulator. Seluruh pesan return berhenti pada lifeline Boundary 
+View dan tidak ditarik kembali ke Aktor. 
+4.6.3.3 Komponen yang terlibat: 
+1. Aktor: Owner, Admin 
+2. Boundary: form_kalkulator, view_hasil_estimasi 
+3. Control: KalkulatorHargaController 
+4. Entity: ModelKalkulator, ModelMasterData 
+5. Database: Database 
+ 
+ 
+139 
+
+TEMPLATE SRS RPL SI GANJIL 2026/2027 
+ 
+Gambar 57. Sequence Diagram Fitur Master Data dan Kalkulator Harga (PC-002) 
+Link DrawIO : Sequence Diagram Fitur Master Data dan Kalkulator Harga 
+Gambar 57 menampilkan sequence diagram untuk Fitur Master Data dan Kalkulator 
+Harga (PC-002). Interaksi diawali pengguna memilih spesifikasi dan mengisikan jumlah 
+pesanan pada form kalkulator, dilanjutkan pengiriman data melalui hitungEstimasi(). 
+KalkulatorHargaController memanggil method validasi pada model ModelKalkulator. Pada blok 
+alt kondisi true, controller mengeksekusi pengambilan data tarif pada model ModelMasterData, 
+perhitungan estimasi melalui ModelKalkulator, dan mengarahkan ke view_hasil_estimasi. Pada 
+kondisi false, controller mengembalikan form_kalkulator beserta pesan error. Seluruh pesan 
+balasan return berhenti pada boundary view.  
+140 
+
+
+TEMPLATE SRS RPL SI GANJIL 2026/2027 
+5. Kebutuhan Non-Fungsional Produk atau Aplikasi 
+5.1 Kebutuhan Produk 
+5.1.1 Usability 
+a. Menggunakan layout antarmuka modern yang intuitif dan mudah dipahami, 
+dengan navigasi utama berada pada sidebar sisi kiri (lebar 256 px) pada desktop 
+dan berubah menjadi menu ringkas pada smartphone. Struktur halaman formulir, 
+tabel data, dan kartu detail dibuat konsisten di setiap fitur. 
+b. Letak tombol mudah dicari dan diidentifikasi: tombol aksi utama berwarna Vibrant 
+Violet #7C3AED berada di kanan bawah form atau header tabel; tombol Batal 
+berlatar putih dengan border netral Slate; tombol Hapus berwarna Rose Red 
+#DC2626 dan selalu didahului dialog konfirmasi; tombol Kirim Invoice berwarna 
+Emerald Green #16A34A. 
+c. Penulisan menu jelas dan konsisten dengan istilah alur kerja konveksi: Overview 
+Flowchart, Dashboard Konsolidasi, Dashboard Cabang, Manajemen Akun, 
+Cabang Workshop, Master Komponen, Kalkulator Harga, Data Pesanan, 
+Pelanggan & Member, Pengadaan Kaos, Faktur Invoice, Work Order (WOP), dan 
+Rekap Keuangan. 
+d. Menu disesuaikan dengan peran pengguna (Role-Based Access Control): Owner 
+memiliki hak akses seluruh cabang; Admin Cabang hanya mengakses data 
+cabangnya dengan margin terkunci 30%; Customer hanya mengakses landing 
+page dan form Daftar Member tanpa login akun. 
+e. Tipografi berjenjang dan nyaman dibaca, memadukan font Manrope untuk 
+judul/display, font Inter untuk teks antarmuka (ukuran minimal 14 px), dan font 
+JetBrains Mono untuk kalkulasi mata uang Rupiah bulat dan nomor order. 
+f. Terdapat pesan error yang jelas dan komunikatif dalam Bahasa Indonesia, 
+misalnya “Jumlah pesanan minimal 12 pcs” atau “Nomor WhatsApp wajib diawali 
+angka 08 atau 62”. 
+g. Umpan balik sistem berhasil dan gagal ditampilkan secara mengambang 
+(Floating Toast) di sudut kanan atas layar serta validasi kontekstual tepat di 
+bawah kolom input yang bersangkutan. 
+h. Aplikasi responsif dan nyaman digunakan pada desktop/laptop (minimal 1024 px) 
+maupun smartphone (minimal 360 px), dengan area target sentuh tombol 
+minimal 44×44 px. 
+141 
+
+TEMPLATE SRS RPL SI GANJIL 2026/2027 
+i. Format data konsisten: mata uang ditampilkan dalam format Rupiah bulat tanpa 
+sen (contoh Rp 1.250.000) dan tanggal berformat DD-MM-YYYY. 
+j. Status pembayaran dan progres kerja mudah dibedakan melalui warna soft 
+badge: DP 50% kuning/amber (#F59E0B), Lunas hijau (#10B981), piutang 
+melewati deadline merah (#EF4444), dan deadline mendekati batas oranye 
+(#F97316). 
+k. Aksi berisiko seperti penghapusan data akun, cabang, master data, pesanan, 
+dan customer selalu memunculkan modal dialog konfirmasi eksplisit sebelum 
+data dihapus permanen. 
+l. Invoice dan WOP dihasilkan dalam format PDF siap cetak ukuran A4, di mana 
+lembar WOP workshop tidak memuat rincian nominal harga. 
+m. Form mudah diisi dan divalidasi dengan jelas: kolom wajib diisi ditandai, petunjuk 
+format nomor WhatsApp Indonesia dan format angka ditampilkan, serta validasi 
+muncul saat data tidak sesuai. 
+n. Pengguna dapat menggunakan navigasi dasar dengan keyboard, elemen yang 
+aktif memiliki indikator fokus, dan label form terhubung dengan input agar mudah 
+dioperasikan. 
+o. Aplikasi menampilkan indikator loading, pesan data belum tersedia, dan pesan 
+data tidak ditemukan agar pengguna selalu memahami status halaman. 
+5.1.2 Efficiency 
+5.1.2.1 Performance 
+a. Waktu Muat Halaman: Aplikasi dirancang untuk memberikan waktu muat yang 
+wajar pada layanan web hosting komersial standar. Halaman landing page, form 
+login, dan dashboard utama ditargetkan tampil maksimal 3–5 detik pada koneksi 
+internet stabil (minimal 2 Mbps). Halaman daftar data seperti Pesanan, Data 
+Customer, dan Invoice juga ditargetkan tampil dalam rentang waktu yang sama 
+dengan memanfaatkan fitur paginasi bawaan Laravel (maksimal 25 baris per 
+halaman). 
+b. Proses Kalkulator Harga: Sesuai tujuan proyek untuk mempercepat estimasi dari 
+15 menit menjadi kurang dari 2 menit, proses perhitungan harga (saat tombol 
+Hitung ditekan) di sistem ditargetkan selesai dan menampilkan rincian maksimal 
+dalam 2 detik. Hal ini memastikan Admin dapat memproses pesanan dengan 
+sangat cepat tanpa menunggu loading server. 
+142 
+
+TEMPLATE SRS RPL SI GANJIL 2026/2027 
+c. Keamanan dan Gagal Login: Jika pengguna salah memasukkan username atau 
+password, sistem akan menampilkan pesan error maksimal dalam 1 detik. Untuk 
+menjaga keamanan dari akses tidak sah, dibatasi maksimal 5 kali percobaan 
+gagal dalam kurun waktu 15 menit. Jika melewati batas tersebut, akun akan 
+dikunci sementara selama 15 menit dan Admin/Owner harus menunggu masa 
+tenggang berakhir sebelum bisa mencoba login kembali. 
+d. Pembuatan Dokumen (Invoice & WOP): Proses pembuatan file PDF untuk 
+invoice dan Work Order Print (WOP) menggunakan library 
+barryvdh/laravel-dompdf ditargetkan selesai dan menampilkan pratinjau 
+maksimal dalam 5 detik per dokumen. Hal ini untuk memastikan Admin tidak 
+terhambat saat harus mencetak WOP untuk segera diberikan ke bagian 
+produksi. 
+e. Kegagalan Integrasi Pihak Ketiga (WhatsApp/Email): Sesuai analisis risiko 
+proyek, pengiriman invoice sangat bergantung pada API pihak ketiga. Sistem 
+akan menunggu respons maksimal 10 detik. Jika API gagal atau timeout, sistem 
+tidak akan hang (macet), melainkan langsung menampilkan status "Gagal". 
+Sebagai mitigasi, aplikasi tetap menyediakan opsi unduh PDF secara manual 
+agar Admin dapat mengirimkannya sendiri via WhatsApp Web atau email biasa. 
+f. Operasional dan Sesi Pengguna: Aplikasi harus dapat diakses kapan saja 
+selama layanan hosting uptime. Karena menggunakan shared hosting, target 
+ketersediaan disesuaikan secara realistis pada angka 99% per bulan di luar 
+jadwal maintenance. Sesi login pengguna akan berakhir otomatis jika tidak ada 
+aktivitas (idle) selama 30 menit untuk mencegah penyalahgunaan akses, dan 
+aplikasi tidak memiliki mode offline. 
+g. Beban Pengguna Bersamaan: Mengingat skala operasional Duta Media saat ini, 
+aplikasi ditargetkan mampu melayani minimal 20 pengguna aktif secara 
+bersamaan (Owner, Admin pusat, dan Admin cabang) tanpa mengalami 
+penurunan performa yang berarti atau error pada database. 
+h. Pemrosesan Laporan: Halaman Rekap Laporan (penjualan, piutang, keuangan) 
+yang ditarik berdasarkan filter cabang dan bulan, ditargetkan muncul maksimal 
+dalam 5 detik. Jika data transaksi sudah sangat menumpuk (di atas 10.000 
+baris), pengembang telah menyiapkan indeks database agar query tetap berjalan 
+cepat. 
+143 
+
+TEMPLATE SRS RPL SI GANJIL 2026/2027 
+5.1.2.2 Space 
+a. Kapasitas Penyimpanan Server: Hosting web minimal menyediakan alokasi 
+ruang penyimpanan sebesar 10 GB SSD untuk menampung berkas aplikasi 
+framework Laravel, aset antarmuka, serta arsip dokumen PDF (Invoice dan 
+WOP) yang diterbitkan sistem. 
+b. Kapasitas Basis Data: Alokasi ruang database MySQL minimal 1 GB, dirancang 
+mampu menampung riwayat transaksi pesanan, katalog master data, pengadaan 
+vendor, dan data pelanggan hingga puluhan ribu transaksi tanpa penurunan 
+kecepatan kueri. 
+c. Memori Operasional Server (RAM): Server minimal memiliki alokasi RAM 2 GB 
+(rekomendasi 4 GB) untuk menjamin kelancaran kompilasi template Blade, 
+kalkulasi HPP otomatis, dan rendering dokumen PDF via library 
+barryvdh/laravel-dompdf. 
+d. Kapasitas Bandwidth: Hosting minimal menyediakan kuota bandwidth sebesar 
+100 GB per bulan dengan kecepatan transfer data minimal 10 Mbps agar akses 
+multi-cabang dan pengunduhan invoice PDF berlangsung stabil. 
+5.1.2.3 Security  
+a. Enkripsi Kata Sandi: Seluruh password pengguna internal (Owner dan Admin 
+Cabang) dienkripsi satu arah menggunakan algoritma hashing Bcrypt dengan 
+cost factor minimal 10 pada kolom password_hash basis data. 
+b. Kontrol Akses Berbasis Peran: Mengimplementasikan middleware autentikasi 
+Laravel (auth, role:owner, role:admin) untuk mengisolasi hak akses per cabang. 
+Customer tidak memiliki akun dan tidak diizinkan mengakses area portal internal. 
+c. Proteksi Siber Web: a. CSRF Protection: Setiap pengiriman formulir web (POST, 
+PUT, DELETE) wajib menyertakan token CSRF untuk mencegah manipulasi sesi 
+transaksi dari situs luar. b. SQL Injection Prevention: Kueri database 
+memanfaatkan Eloquent ORM dan PDO Prepared Statements dengan parameter 
+binding. c. XSS Protection: Seluruh data keluaran yang dirender antarmuka 
+disaring otomatis menggunakan sintaks kurung kurawal ganda Blade ({{ }}). 
+d. Pembatasan Percobaan Login (Rate Limiting): Diterapkan pembatasan maksimal 
+5 kali percobaan login gagal dalam 15 menit. Jika terlampaui, sistem otomatis 
+mengunci akses login selama 15 menit untuk mencegah serangan brute force. 
+144 
+
+TEMPLATE SRS RPL SI GANJIL 2026/2027 
+e. Enkripsi Komunikasi: Seluruh komunikasi antara browser pengguna dan web 
+server wajib melalui protokol HTTPS dengan sertifikat SSL/TLS 1.3 
+5.2 Kebutuhan Teknis Implementasi Coding 
+5.2.1 Ketentuan Data 
+Berisi penjabaran ketentuan mengenai batasan-batasan pada data produk/aplikasi. 
+Ketentuan mengenai batasan-batasan pada data yang digunakan terdiri dari :  
+a. Fitur login 
+1. Username harus huruf dan angka, semua huruf kecil, panjang 4–30 
+karakter 
+2. Password harus minimal 8 karakter dengan kombinasi huruf dan angka 
+b. Fitur akun 
+1. Nama lengkap harus berisi huruf dan panjang maksimal 100 karakter 
+2. Email harus format email standar (@ dan nama domain) serta bersifat 
+unik 
+3. Peran (role) memilih otomatis dari data yang sudah tersedia (Owner atau 
+Admin) 
+4. Cabang penugasan memilih dari data cabang yang sudah tersedia 
+c. Fitur cabang 
+1. Nama cabang harus berisi huruf dan angka dengan panjang maksimal 
+100 karakter. 
+2. Alamat cabang berisi teks deskriptif alamat fisik workshop 
+3. Nomor telepon cabang harus berupa deret angka dengan panjang 10–15 
+digit 
+d. Fitur master data 
+1. Nama bahan kain dan nama sablon harus berisi huruf dan panjang 
+maksimal 100 karakter 
+2. Tarif jasa sablon dan HPP kaos polos harus berupa angka bilangan bulat 
+dalam satuan Rupiah tanpa sen 
+3. Ukuran kaos memilih otomatis dari data yang sudah tersedia (S, M, L, XL, 
+XXL, 3XL) 
+4. Tambahan biaya ukuran jumbo (surcharge) harus berupa angka bilangan 
+bulat dalam Rupiah 
+145 
+
+TEMPLATE SRS RPL SI GANJIL 2026/2027 
+5. Potongan member harus berupa angka persentase dengan minimal 
+pemesanan 12 pcs 
+e. Fitur kalkulator harga 
+1. Jumlah pesanan harus berupa angka bilangan bulat minimal 12 pcs 
+2. Bahan kain kaos memilih otomatis dari data yang sudah tersedia 
+3. Teknik dan area sablon memilih otomatis dari data yang sudah tersedia 
+4. Status keanggotaan customer memilih otomatis dari pilihan reguler atau 
+member 
+5. Margin keuntungan terkunci otomatis 30% untuk admin cabang dan dapat 
+diatur oleh owner 
+f. Fitur pesanan dan data customer 
+1. Nomor pesanan terisi otomatis oleh sistem dengan format 
+ORD-YYYY-XXX dan bersifat unik 
+2. Nama customer harus berisi huruf dan panjang maksimal 100 karakter 
+3. Nomor WhatsApp customer harus berupa angka diawali 08 atau 628 
+dengan panjang 10–14 digit 
+4. Jumlah pesanan (qty) harus berupa angka bilangan bulat minimal 12 pcs 
+5. Batas waktu pengerjaan (deadline) harus berupa tanggal valid minimal 
+berjarak 3 hari kerja dari tanggal input pesanan 
+6. Total harga pesanan harus berupa angka bilangan bulat dalam Rupiah 
+tanpa sen 
+7. Status pengerjaan pesanan memilih otomatis dari tahapan workshop 
+yang tersedia 
+8. Pembayaran uang muka (DP) minimal 50% dari total tagihan pesanan 
+9. Metode pembayaran memilih otomatis dari pilihan tunai, transfer bank, 
+atau QRIS 
+g. Fitur pengadaan kaos 
+1. Nomor PO pengadaan terisi otomatis oleh sistem dengan format 
+PO-YYYY-XXX dan bersifat unik 
+2. Nama pemasok (supplier/vendor) harus berisi huruf dan panjang 
+maksimal 100 karakter 
+3. Jumlah kaos polos yang dipesan harus berupa angka bilangan bulat 
+sesuai kebutuhan pesanan 
+4. Total biaya pengadaan harus berupa angka bilangan bulat dalam Rupiah 
+146 
+
+TEMPLATE SRS RPL SI GANJIL 2026/2027 
+5. Status pengadaan memilih otomatis dari status logistik yang sudah 
+tersedia (Dipesan ke Vendor, Dalam Pengiriman, Tiba di Cabang) 
+h. Fitur invoice dan WOP 
+1. Nomor faktur invoice terisi otomatis dengan format INV-YYYY-XXX 
+2. Nomor lembar kerja WOP terisi otomatis dengan format WOP-YYYY-XXX 
+3. Dokumen WOP produksi tidak memuat kolom nominal harga, biaya, 
+maupun rincian pembayaran 
+i. Fitur dashboard dan rekap laporan 
+1. Filter cabang memilih otomatis dari daftar cabang yang terdaftar atau opsi 
+semua cabang 
+2. Filter periode laporan memilih bulan dan tahun transaksi 
+j. Fitur landing page dan daftar member 
+1. Nama lengkap calon member harus berisi huruf dan panjang maksimal 
+100 karakter 
+2. Nomor WhatsApp harus berupa angka diawali 08 atau 628 dengan 
+panjang 10–14 digit dan belum pernah terdaftar 
+3. Alamat calon member berisi teks alamat domisili pengiriman 
+ 
+147 
+
+TEMPLATE SRS RPL SI GANJIL 2026/2027 
+5.2.2 Validasi 
+a. Fitur login 
+1. Validasi pada input username sesuai ketentuan data 
+2. Validasi pada input password sesuai ketentuan data 
+3. Validasi kecocokan username dan password dengan data di database 
+4. Validasi pembatasan percobaan login maksimal 5 kali gagal berturut-turut 
+b. Fitur akun 
+1. Validasi pada input nama lengkap sesuai ketentuan data 
+2. Validasi pada input email sesuai ketentuan data 
+3. Validasi keunikan username dan email agar tidak terduplikasi 
+4. Validasi pilih peran dan cabang dari data yang sudah tersedia 
+c. Fitur cabang 
+1. Validasi pada input nama cabang sesuai ketentuan data 
+2. Validasi pada input nomor telepon sesuai ketentuan data 
+3. Validasi penghapusan cabang yang masih memiliki relasi transaksi 
+pesanan aktif 
+d. Fitur master data 
+1. Validasi pada input nama bahan dan jenis sablon sesuai ketentuan data 
+2. Validasi pada input tarif jasa sablon dan HPP berupa angka bilangan 
+bulat positif 
+3. Validasi pilih ukuran kaos dan potongan member dari data yang sudah 
+tersedia 
+e. Fitur kalkulator harga 
+1. Validasi pada input jumlah pesanan minimal 12 pcs 
+2. Validasi pilih bahan kain dan teknik sablon otomatis dari data yang 
+tersedia 
+3. Validasi kalkulasi otomatis HPP, margin keuntungan, dan estimasi harga 
+per pcs 
+f. Fitur pesanan dan data customer 
+1. Validasi kelengkapan seluruh isian formulir pesanan baru (kolom 
+mandatori wajib diisi) 
+2. Validasi pada input nomor WhatsApp customer sesuai ketentuan data 
+3. Validasi pada input jumlah pesanan minimal 12 pcs 
+148 
+
+TEMPLATE SRS RPL SI GANJIL 2026/2027 
+4. Validasi batas waktu pengerjaan (deadline) minimal berjarak 3 hari kerja 
+ke depan 
+5. Validasi nominal pembayaran kasir tidak boleh melebihi sisa piutang 
+pesanan 
+6. Validasi penguncian status pesanan otomatis menjadi Lunas saat 
+akumulasi pembayaran terpenuhi 
+g. Fitur pengadaan kaos 
+1. Validasi pada input nama pemasok (vendor) sesuai ketentuan data 
+2. Validasi pada input jumlah kaos pengadaan sesuai kebutuhan pesanan 
+3. Validasi pilih status pengadaan logistik otomatis dari data yang sudah 
+tersedia 
+h. Fitur invoice dan WOP 
+1. Validasi pencetakan faktur invoice sesuai rincian transaksi pesanan dan 
+riwayat pembayaran 
+2. Validasi lembar kerja WOP bengkel produksi tidak memuat nominal harga 
+dan rincian biaya 
+i. Fitur dashboard dan rekap laporan 
+1. Validasi pemilihan filter cabang dan periode tanggal sebelum data laporan 
+ditampilkan 
+2. Validasi hak akses data laporan keuangan sesuai peran pengguna 
+(Owner melihat seluruh cabang, Admin hanya cabangnya) 
+j. Fitur landing page dan daftar member 
+1. Validasi kelengkapan isian formulir pendaftaran member online 
+2. Validasi format nomor WhatsApp diawali 08 atau 628 dengan panjang 
+10–14 digit 
+3. Validasi keunikan nomor WhatsApp belum pernah terdaftar sebagai 
+customer atau member sebelumnya  
+149 
+
+TEMPLATE SRS RPL SI GANJIL 2026/2027 
+Kontribusi Anggota Kelompok :  
+Nama , Nim Persentase 
+Ahmad Zaenuri Zafa Muzaky (24.12.3197) 50% 
+Nailah Putri Alidya (24.12.3373) 50% 
+ 
+ 
+150 

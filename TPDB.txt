@@ -1,0 +1,2263 @@
+ 
+UJIAN TENGAH SEMESTER  
+TUGAS PROYEK DIGITAL BISNIS 
+ 
+ 
+ 
+ 
+Anggota: 
+AHMAD ZAENURI ZAFA MUZAKY  (24.12.3197) 
+REZZA ALFAT HARYA SAMBADA  (24.12.3314) 
+NAILAH PUTRI ALIDYA   (24.12.3373) 
+ 
+ 
+Dosen: 
+Donni Prabowo, S.Kom., M.Kom 
+ 
+Program Studi  
+S1 - Sistem Informasi  
+Fakultas Ilmu  Komputer 
+Universitas Amikom Yogyakarta  
+2026 
+ 
+ 
+ 
+
+
+ 
+ 
+ 
+DAFTAR ISI 
+1. Latar belakang 3 
+2. Analisis Bisnis Model 4 
+a. Penjelasan Mengenai Lean Canvas dan Business Model Canvas 4 
+b. Topik Produk dan Pembuatan Lean Canvas 5 
+c. Rumusan Masalah dari Observasi dan Wawancara 10 
+d. Analisis SWOT 11 
+3. Analisis kebutuhan fungsional dan teknologi yang digunakan 14 
+a. Analisis Kebutuhan Fungsional 14 
+b. Analisis Kebutuhan Non-Fungsional 16 
+c. Keterkaitan Masalah, Kebutuhan, dan Fitur 18 
+d. Teknologi yang digunakan dalam pembuatan website 19 
+4. Permodelan proses 20 
+a. Use Case Diagram 20 
+b. Use Case Deskripsi 22 
+c. Class Diagram 40 
+d. Sequence Diagram 48 
+5. Pemodelan database 54 
+a. Relasi Tabel 54 
+b. Struktur Tabel 54 
+6. Perancangan antar muka 59 
+a. Link Figma: 59 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+2 
+
+ 
+ 
+1. Latar belakang 
+ Perkembangan teknologi informasi mendorong sektor usaha jasa konveksi dan sablon 
+untuk melakukan transformasi digital guna meningkatkan efisiensi operasional di tengah 
+kompleksitas produk yang bersifat kustom (custom). Variabilitas spesifikasi pesanan, seperti 
+jenis bahan kaos, ukuran, hingga teknik sablon, menuntut ketelitian tinggi dalam 
+penghitungan harga dan koordinasi produksi. Namun, pada praktiknya, banyak vendor 
+konveksi dan sablon masih mengandalkan pencatatan manual sehingga penyusunan estimasi 
+harga memakan waktu lama berkisar hingga 15 menit per transaksi dan rentan terhadap 
+kesalahan kalkulasi. Selain itu, data pesanan, tenggat waktu pengerjaan (deadline), status 
+pembayaran, piutang, hingga pengadaan kaos sering kali tidak terpusat, serta pembuatan 
+dokumen seperti faktur (invoice) dan Work Order Print (WOP) masih dilakukan secara 
+terpisah. 
+Permasalahan operasional tersebut semakin krusial bagi vendor yang memiliki lebih 
+dari satu cabang usaha, karena pemilik bisnis (owner) kesulitan memantau arus transaksi, 
+status piutang, dan laporan keuangan secara waktu nyata (real-time) dari jarak jauh. Di sisi 
+lain, sistem pemberian potongan harga bagi pelanggan tetap (member) juga belum terintegrasi 
+secara otomatis dalam proses perhitungan transaksi. Berdasarkan kondisi dan kebutuhan 
+tersebut, dikembangkanlah PrintCraft, sebuah sistem manajemen internal berbasis web untuk 
+vendor konveksi dan sablon yang mengintegrasikan kalkulator harga kustom (memangkas 
+waktu estimasi menjadi kurang dari dua menit), manajemen pesanan dan pengadaan kaos, 
+pencetakan invoice serta WOP otomatis, dasbor laporan keuangan per cabang, hingga 
+halaman pendaftaran member publik untuk menunjang efektivitas dan akurasi operasional 
+bisnis secara menyeluruh. 
+ 
+3 
+
+ 
+ 
+2. Analisis Bisnis Model  
+a. Penjelasan Mengenai Lean Canvas dan Business Model Canvas  
+1.  Apa itu Lean Canvas? 
+Lean Canvas adalah sebuah template rencana bisnis satu halaman yang diadaptasi dari 
+Business Model Canvas (BMC) dan diciptakan oleh Ash Maurya. Lean Canvas dirancang 
+secara khusus untuk para pengusaha dan startup yang masih berada pada tahap awal 
+pengembangan ide dengan tingkat ketidakpastian yang tinggi. Fokus utama dari Lean Canvas 
+adalah pada pemahaman masalah secara mendalam dan penemuan solusi, serta membantu 
+pendiri untuk memvalidasi ide mereka secara cepat, efisien, dan meminimalisir risiko 
+kegagalan produk di pasar. 
+2.  Perbedaan Lean Canvas dengan Business Model Canvas 
+Meskipun keduanya memiliki format sembilan blok dasar, Lean Canvas mengubah 
+empat blok dari Business Model Canvas agar lebih berpusat pada produk dan relevan dengan 
+tantangan yang dihadapi startup baru. Berikut adalah perbedaannya : 
+Blok yang Diganti pada BMC Blok Pengganti pada Lean Canvas Fokus Utama Lean Canvas 
+Key Partners (Mitra Utama) Problem (Masalah) Mengidentifikasi 1-3 masalah 
+teratas yang dihadapi target 
+pasar yang ingin diselesaikan 
+oleh produk Anda. 
+Key Activities (Aktivitas 
+Utama) 
+Solution (Solusi) Menentukan fitur atau cara 
+utama yang ditawarkan 
+produk untuk memecahkan 
+masalah pelanggan tersebut. 
+Key Resources (Sumber Daya 
+Utama) 
+Key Metrics (Metrik Utama) Menentukan indikator atau 
+angka utama untuk mengukur 
+keberhasilan dan traksi awal 
+bisnis (misal: jumlah 
+pendaftaran). 
+Customer Relationships 
+(Hubungan Pelanggan) 
+Unfair Advantage (Keunggulan 
+Kompetitif) 
+Sesuatu spesifik dari bisnis 
+Anda yang sangat sulit ditiru 
+atau dibeli oleh kompetitor 
+besar. 
+3. Kapan Menggunakan Lean Canvas dan Business Model Canvas? 
+a. Gunakan Lean Canvas saat: Anda sedang memulai bisnis baru atau startup, masih 
+dalam tahap pencarian ide atau validasi asumsi, produk belum sepenuhnya 
+4 
+
+ 
+ 
+dikembangkan, dan tingkat ketidakpastian di pasar masih sangat tinggi. 
+b. Gunakan Business Model Canvas saat: Bisnis Anda sudah berjalan dan modelnya 
+sudah terbukti (established), Anda sedang merencanakan ekspansi strategis, atau 
+ketika Anda perlu menganalisis operasi, rantai pasokan, dan sumber daya 
+perusahaan yang sudah mapan. 
+b. Topik Produk dan Pembuatan Lean Canvas  
+1. Topik Produk:  
+PrintCraft : Sistem Manajemen Internal dan Kalkulator Harga Custom untuk 
+Vendor Konveksi & Sablon  
+2. Deskripsi Produk:  
+PrintCraft merupakan sistem manajemen internal berbasis web untuk vendor 
+konveksi dan sablon dengan arsitektur MVC menggunakan framework Laravel 
+dan basis data MySQL terpusat. Sistem berfokus pada pengelolaan operasional 
+mulai dari perhitungan harga pesanan custom secara instan, pencatatan pesanan 
+(minimal order 12 pcs dengan uang muka DP minimal 50%), status pembayaran 
+dan piutang, hingga pencatatan pengadaan kaos polos per pesanan dari pihak 
+ketiga dan laporan keuangan per cabang. Pembuatan sistem ini bertujuan untuk 
+mempercepat penyusunan estimasi harga yang sebelumnya dihitung manual (dari 
+±15 menit menjadi kurang dari 2 menit), memusatkan pencatatan pesanan, 
+deadline, dan piutang agar mudah dipantau, memungkinkan Owner memantau 
+bisnis dari seluruh cabang secara jarak jauh, serta mengurangi pencatatan manual 
+melalui faktur invoice PDF dan Work Order Production (WOP) tanpa nominal 
+harga yang dihasilkan langsung dari data pesanan. Output yang dihasilkan adalah 
+aplikasi web dengan fitur autentikasi, manajemen akun staf, dan data cabang; 
+master data dan kalkulator harga custom pesanan dan data customer; pengadaan 
+kaos invoice dan WOP dashboard dan rekap laporan serta landing page publik 
+yang memungkinkan customer mendaftar sebagai member untuk memperoleh 
+potongan harga otomatis pada kalkulator harga. 
+5 
+
+ 
+ 
+Lean Canvas - Sistem Manajemen Internal dan Kalkulator Harga Custom untuk Vendor Konveksi & Sablon : 
+ 
+6 
+
+
+ 
+ 
+1. Problem (Masalah Utama) 
+1. Estimasi Manual & Error (M1): Perhitungan harga custom berdasarkan kombinasi 
+variabel bahan, ukuran, jenis sablon, jumlah pesanan, dan harga beli kaos masih 
+dilakukan secara manual sehingga memakan waktu ±15 menit, rentan salah hitung, 
+dan menggerus margin usaha. 
+2. Laporan & Pencatatan Berantakan (M2): Pencatatan pesanan, jadwal deadline, status 
+pembayaran (DP minimal 50% atau Lunas), dan piutang masih tersebar di buku 
+catatan maupun chat WhatsApp, sehingga sulit dipantau dan direkap oleh Admin 
+maupun Owner. 
+3. Pengadaan Kaos Tak Terkontrol (M3): Kaos dibeli dari pihak ketiga pasca-order 
+masuk, namun pencatatannya masih manual sehingga terkadang tidak tercatat dan 
+kontrol operasional per pesanan masih kurang. 
+4. Nota dan Pembukuan Manual serta Berulang (M4): Nota dan pembukuan keuangan 
+dicatat di buku catatan sehingga pencatatan berulang di berbagai tempat; invoice dan 
+lembar kerja produksi belum dihasilkan otomatis dari data pesanan. 
+5. Pemantauan Antarcabang Sulit (M5): Laporan dan rekapitulasi data antarcabang 
+belum terpusat sehingga Owner tidak dapat memantau bisnis dari jarak jauh. 
+2. Customer Segments (Segmen Pelanggan) 
+1. Target Utama (Pengguna Internal): Owner dan Admin UMKM vendor konveksi, 
+sablon kaos, serta percetakan lokal. Owner membutuhkan kontrol penuh lintas cabang 
+dan audit keuangan, sedangkan Admin mengelola operasional cabang yang 
+ditugaskan. 
+2. Early Adopters: Duta Media (vendor konveksi dan sablon dengan beberapa cabang di 
+Yogyakarta) yang melayani pesanan dari kalangan mahasiswa hingga masyarakat 
+umum, serta menginginkan pencatatan yang rapi dan pemantauan bisnis jarak jauh. 
+3. Member / Pelanggan (Aktor Eksternal): Customer umum dan mahasiswa yang 
+memesan produk konveksi dan mendaftar sebagai member melalui landing page 
+untuk mendapatkan potongan harga bertingkat. 
+ 
+ 
+ 
+ 
+7 
+
+ 
+ 
+3. Unique Value Proposition (Nilai Jual Unik) 
+"Satu dashboard operasional berbasis admin untuk menghitung harga custom 
+secara presisi, mengelola pesanan dan pengadaan kaos, serta mencetak invoice dan 
+WOP, sehingga Owner dapat memantau laporan setiap cabang tanpa pencatatan 
+ulang."  
+High-Level Concept: 
+Control center operasional terpadu UMKM vendor konveksi & sablon 
+multi-cabang.  
+4. Solution (Solusi / Fitur Utama MVP) 
+1. Kalkulator Custom & Direct Input : Menghasilkan estimasi harga secara instan (< 2 
+menit) berdasarkan variabel bahan, ukuran, jenis sablon, jumlah pesanan, kategori 
+customer/member, dan harga beli kaos, dengan margin terkunci 30% untuk admin 
+cabang yang dapat langsung dikonversi menjadi pesanan. 
+2. CRUD Order Log & Pengadaan Kaos: Mengelola data pesanan dengan validasi DP 
+minimal 50%, sisa piutang, dan deadline, serta mencatat log pengadaan kaos polos 
+dari pemasok pihak ketiga per pesanan (status Dipesan, Dalam Pengiriman, Tiba di 
+Cabang). 
+3. Invoice, WOP & Rekap Cabang: Menghasilkan invoice PDF dalam satu klik yang 
+dikirim kepada customer melalui WhatsApp API dan email SMTP, mencetak Work 
+Order Production (WOP) tanpa nominal harga sebagai acuan PIC produksi, serta 
+menyediakan rekap penjualan, piutang, dan laporan keuangan per cabang dan per 
+bulan. 
+4. Landing Page dan Daftar Member : Halaman publik responsif tanpa login yang 
+memuat profil usaha, kalkulator mandiri, dan form pendaftaran member secara gratis 
+dengan potongan bertingkat otomatis pada kalkulator harga. 
+5. Channels (Saluran Distribusi) 
+1. Direct Sales: Pendekatan langsung kepada vendor konveksi dan sablon di sekitar area 
+kampus (dimulai dari Duta Media sebagai cabang pilot). 
+2. Komunitas: Promosi melalui grup WhatsApp dan Facebook pengusaha konveksi serta 
+sablon lokal. 
+3. Demo Day: Presentasi dan showcase sistem pada kegiatan Capstone Proyek Digital 
+Bisnis. 
+8 
+
+ 
+ 
+4. Landing Page Website & Kanal Digital: Portal pendaftaran member online dan 
+pengiriman dokumen invoice digital langsung via WhatsApp dan email.  
+6. Revenue Streams (Sumber Pendapatan) 
+1. B2B Subscription: Model biaya berlangganan bulanan atau tahunan untuk setiap akun 
+vendor konveksi yang menggunakan platform PrintCraft. 
+2. Tiered Pricing: Paket berlangganan bertingkat yang dibedakan berdasarkan kuota 
+jumlah transaksi pesanan per bulan, jumlah akun staf, dan ketersediaan cabang 
+workshop. 
+7. Cost Structure (Struktur Biaya) 
+1. Infrastruktur Server & Basis Data: Biaya sewa cloud hosting komersial / VPS (alokasi 
+penyimpanan SSD minimal 10 GB, RAM 2-4 GB) dan basis data MySQL terpusat. 
+2. Domain & Keamanan: Biaya pembelian dan perpanjangan domain resmi serta 
+sertifikat SSL/TLS (HTTPS). 
+3. Layanan Pihak Ketiga: Biaya gateway pengiriman WhatsApp API dan layanan email 
+SMTP untuk pengiriman invoice. 
+4. Development & Operations: Biaya operasional pengembangan selama 8 minggu, 
+termasuk tools, internet, dan kebutuhan tim proyek Capstone. 
+5. Potongan Harga Member: Selisih nilai diskon bertingkat yang diberikan kepada 
+member pada setiap pesanan yang dipantau melalui pengaturan master data oleh 
+Owner agar tetap menjaga margin usaha. 
+8. Key Metrics (Metrik Utama) 
+1. Time-to-Quote: Mengukur efisiensi waktu penyusunan estimasi harga pesanan 
+custom, dengan target pemangkasan durasi dari ±15 menit menjadi kurang dari 2 
+menit. 
+2. Order Creation Rate: Total volume pesanan yang berhasil dicatat serta berkas invoice 
+PDF dan WOP yang diterbitkan melalui sistem. 
+3. Daily Active Users (DAU): Tingkat keaktifan harian Admin cabang dalam mencatat 
+transaksi dan Owner dalam memantau laporan. 
+4. Tingkat Invoice Terkirim: Rasio sukses pengiriman invoice PDF ke nomor WhatsApp 
+dan email customer melalui integrasi API. 
+5. Pertumbuhan Member: Jumlah member baru yang terdaftar melalui landing page dan 
+persentase pesanan yang berasal dari member untuk mengukur dampak retensi 
+9 
+
+ 
+ 
+pelanggan. 
+9. Unfair Advantage (Keunggulan Kompetitif) 
+1. Alur Spesifik Vendor Lokal: Dirancang spesifik sesuai alur kerja nyata dan istilah 
+teknis vendor konveksi/sablon UMKM di Indonesia, termasuk alur pembelian kaos 
+polos ke pihak ketiga setelah pesanan masuk (bukan sistem stok retail umum) dan 
+operasional multi-cabang. 
+2. Lightweight & Admin-Centric: Sistem berfokus pada kontrol operasional Owner dan 
+Admin tanpa membebani pekerja dengan antarmuka yang rumit, serta perlindungan 
+privasi bengkel di mana lembar kerja WOP secara sistematis menyembunyikan 
+nominal harga dan biaya produksi. 
+c. Rumusan Masalah dari Observasi dan Wawancara 
+Kode Masalah Temuan Dampak 
+M1 Estimasi 
+harga custom 
+dihitung 
+manual 
+Harga dihitung dari bahan, ukuran, jenis 
+sablon, jumlah, dan harga beli kaos; satu 
+estimasi sekitar 15 menit 
+Pelayanan lambat, rentan 
+salah hitung, margin usaha 
+berkurang 
+M2 Pencatatan 
+pesanan 
+tersebar 
+Pesanan, deadline, status DP/Lunas, dan 
+piutang ada di buku catatan dan chat 
+WhatsApp. “Pencatatan manual itu 
+kadang tercatat, kadang tidak.” 
+Sulit direkap Admin maupun 
+Owner; deadline dan piutang 
+berisiko terlewat 
+M3 Pengadaan 
+kaos tidak 
+terkontrol 
+Kaos dibeli dari pihak ketiga setelah 
+pesanan masuk, dicatat manual dan 
+terkadang tidak tercatat. “Kontrolingnya 
+memang masih kurang.” 
+Pembelian tidak terlacak per 
+pesanan; kontrol operasional 
+lemah 
+M4 Nota dan 
+pembukuan 
+manual serta 
+berulang 
+Nota dan keuangan dicatat di buku 
+(“Keuangan masih pakai buku.”); invoice 
+dan dokumen kerja belum dibuat dari data 
+pesanan 
+Pencatatan ganda di beberapa 
+tempat; customer belum 
+menerima nota PDF yang 
+jelas; produksi belum punya 
+acuan tanpa nominal harga 
+M5 Pemantauan 
+antarcabang 
+sulit 
+Laporan dan rekap antarcabang belum 
+terpusat 
+Owner tidak dapat memantau 
+bisnis dari jarak jauh 
+ 
+ 
+ 
+10 
+
+ 
+ 
+d. Analisis SWOT 
+SWOT dilakukan pada produk PrintCraft. Bagian Strength berisi fitur yang menjawab 
+masalah hasil wawancara dan akan muncul di produk akhir. Kolom Dasar menunjukkan asal 
+poin: temuan wawancara/observasi atau asumsi tim yang perlu divalidasi ke mitra. 
+1. Strength (S) 
+Kode Kekuatan Menjawab 
+S1 Kalkulator harga custom otomatis dari bahan, ukuran, jenis 
+sablon, jumlah, dan harga beli kaos, dengan target estimasi 
+kurang dari 2 menit (sebelumnya sekitar 15 menit) 
+M1 
+S2 Pesanan, deadline, status DP/Lunas, dan piutang tercatat terpusat 
+dalam satu sistem 
+M2 
+S3 Pengadaan kaos dicatat per pesanan sejak pesanan masuk hingga 
+kaos diterima 
+M3 
+S4 Invoice PDF dan WOP tanpa nominal harga dibuat langsung dari 
+data pesanan; invoice dapat dikirim lewat WhatsApp dan email 
+M4 
+S5 Akses berbasis peran dan cabang: Owner melihat semua cabang 
+dengan laporan per cabang dan per bulan, Admin hanya 
+cabangnya 
+M5 
+S6 Antarmuka sederhana dan mudah dipakai orang awam; kebutuhan 
+digali langsung dari mitra nyata (early adopter) 
+M1–M5 
+S7 Landing page publik dan pendaftaran member gratis, dengan 
+potongan bertingkat yang otomatis dihitung pada kalkulator 
+harga.  
+M2 (usulan tim, 
+M6) 
+ 
+2. Weakness (W) 
+Kode Kelemahan Dasar 
+W1 Cakupan awal berupa MVP, sehingga fitur lanjutan (mis. 
+manajemen stok kaos, pembayaran online, aplikasi mobile 
+native) belum tersedia 
+Asumsi tim 
+W2 Akurasi kalkulator bergantung pada master data (bahan, 
+ukuran, jenis sablon, harga beli kaos); bila tidak diperbarui, 
+estimasi bisa keliru 
+Wawancara, asumsi tim 
+W3 Pengadaan hanya mencatat; sistem belum terhubung ke 
+pihak ketiga penyedia kaos, sehingga pembelian tetap 
+dilakukan di luar sistem 
+Wawancara 
+W4 Pengguna terbiasa mencatat di buku dan WhatsApp, belum 
+terbiasa dengan sistem digital 
+Observasi, wawancara 
+W5 Pengiriman invoice bergantung pada layanan pihak ketiga 
+(WhatsApp dan penyedia email) 
+Asumsi tim 
+W6 Tim pengembang terbatas (3 anggota) dan waktu 
+pengerjaan mengikuti jadwal perkuliahan 
+Asumsi tim 
+W7 Tabel potongan bertingkat (batas nilai pesanan dan 
+besarnya persentase) belum ditetapkan dan belum disetujui 
+mitra.  
+Asumsi tim 
+ 
+11 
+
+ 
+ 
+3. Opportunities (O) 
+Kode Peluang Dasar 
+O1 Duta Media memiliki beberapa cabang, sehingga sistem 
+langsung diuji pada skala multi-cabang dan mudah direplikasi ke 
+cabang baru 
+Wawancara 
+O2 WhatsApp dan email sudah akrab bagi pelanggan, sehingga 
+pengiriman invoice lewat kedua kanal mudah diterima 
+Wawancara 
+O3 Vendor konveksi dan sablon lain kemungkinan menghadapi 
+masalah serupa (estimasi manual, pencatatan tersebar), sehingga 
+PrintCraft berpeluang dipakai lebih luas 
+Asumsi tim 
+O4 Pengembangan fitur lanjutan: pengingat deadline dan piutang, 
+pembayaran online/QRIS, manajemen stok kaos, pelacakan 
+status pesanan untuk customer 
+Asumsi tim 
+O5 Data pesanan dan pengadaan yang terkumpul dapat dianalisis, 
+mis. margin per jenis sablon dan produk terlaris 
+Asumsi tim 
+O6 Member yang terdaftar dapat menjadi pelanggan berulang dan 
+menerima informasi pesanan melalui WhatsApp atau email 
+Asumsi tim 
+ 
+4. Threats (T) 
+Kode Ancaman Dasar 
+T1 Kebiasaan mencatat manual bisa berlanjut sehingga data di 
+sistem tidak lengkap (“kadang tercatat, kadang tidak”) 
+Wawancara 
+T2 Risiko kebocoran data bisnis (harga beli, margin, keuangan) dan 
+data pelanggan 
+Asumsi tim 
+T3 Harga kaos dari pihak ketiga dapat berubah sewaktu-waktu 
+sehingga estimasi tidak sesuai harga beli aktual 
+Wawancara, 
+asumsi tim 
+T4 Ketergantungan pada koneksi internet dan layanan hosting; 
+gangguan menghambat operasional cabang 
+Asumsi tim 
+T5 Aplikasi kasir atau POS umum di pasaran yang sudah dikenal 
+pelaku usaha 
+Asumsi tim 
+T6 Potongan bertingkat dapat menurunkan margin jika batasnya 
+terlalu rendah atau persentasenya terlalu besar, sementara mitra 
+menekankan pentingnya margin.  
+Wawancara, 
+asumsi tim 
+ 
+5. Strategi SO, WO, ST, WT 
+Strategi Berdasarkan Uraian 
+SO1 S1, S4, O2, O3 Jadikan kalkulator otomatis dan invoice PDF via 
+WhatsApp/email sebagai fitur unggulan dalam demo ke 
+mitra dan calon pengguna lain 
+SO2 S2, S5, O1 Terapkan bertahap: mulai dari satu cabang pilot, lalu 
+seluruh cabang dan cabang baru, memanfaatkan akses 
+Owner multi-cabang 
+SO3 S2, S3, O5 Manfaatkan data pesanan dan pengadaan terpusat untuk 
+rekap bulanan dan analisis margin sebagai dasar keputusan 
+Owner 
+WO1 W4, O1 Adakan pelatihan singkat dan panduan penggunaan untuk 
+Admin tiap cabang, serta pendampingan di minggu awal 
+12 
+
+ 
+ 
+Strategi Berdasarkan Uraian 
+WO2 W1, W3, O4 Susun roadmap fitur lanjutan (stok kaos, pengingat 
+piutang, pembayaran online) berdasarkan umpan balik 
+pilot, mengikuti siklus build-measure-learn 
+WO3 W2, O5 Sediakan pengelolaan master data yang mudah diubah 
+beserta riwayat harga beli agar harga dasar kalkulator 
+mudah diperbarui 
+ST1 S5, T2 Terapkan hak akses per peran dan cabang, login aman, 
+password ter-hash, HTTPS, dan backup berkala 
+ST2 S1, T3 Hitung harga dari master data harga beli yang mudah 
+diperbarui, dengan riwayat perubahan harga 
+ST3 S2, S4, T1 Jadikan input pesanan satu-satunya sumber invoice dan 
+WOP, sehingga Admin terdorong mencatat di sistem 
+WT1 W4, T1 Susun SOP pencatatan baru dan masa transisi paralel 
+(catatan lama dan sistem) selama beberapa minggu 
+WT2 W5, T4 Lakukan backup data berkala dan sediakan opsi 
+unduh/cetak invoice PDF manual bila layanan WhatsApp 
+atau email terganggu 
+WT3 W1, W6, T5 Batasi lingkup pada kebutuhan inti mitra (MVP) dan 
+validasi tiap iterasi ke mitra, dengan fokus pada kebutuhan 
+khas konveksi/sablon (kalkulator custom, pengadaan kaos 
+per pesanan) yang tidak dimiliki aplikasi kasir umum 
+SO4 S7, O2, O6 Gunakan landing page dan kanal WhatsApp atau email 
+untuk mengajak customer mendaftar sebagai member 
+sejak awal pilot. 
+WT4 W7, T6 Sediakan pengaturan potongan di master data oleh Owner, 
+dengan batas maksimum dan masa berlaku, dan tetapkan 
+aturan tersebut bersama mitra sebelum peluncuran. 
+ 
+6. Ringkasan SWOT 
+Kekuatan utama PrintCraft ada pada otomatisasi harga, pencatatan terpusat, pengadaan kaos 
+per pesanan, dokumen otomatis (invoice dan WOP), dan akses terpisah Owner dan Admin, yang 
+semuanya menjawab temuan wawancara. Kelemahan dan ancaman terbesar bersumber dari 
+kebiasaan pengguna yang masih manual serta keamanan dan akurasi data. Strategi yang 
+diprioritaskan: peluncuran bertahap dengan pelatihan, SOP pencatatan baru, pengamanan akses 
+dan data, serta pengelolaan master data harga yang mudah diperbarui Pendaftaran member 
+melalui landing page juga menjadi kekuatan baru, dengan syarat besaran potongan ditetapkan 
+bersama mitra agar margin tetap terjaga 
+13 
+
+ 
+ 
+3. Analisis kebutuhan fungsional dan teknologi yang digunakan 
+a. Analisis Kebutuhan Fungsional 
+Kebutuhan fungsional dirinci per modul.Aktor sistem adalah Owner dan Admin 
+cabang, serta Customer untuk fitur landing page dan pendaftaran member.Kolom Masalah 
+menunjukkan masalah (M1–M5) yang dijawab. 
+1. Akun dan Data Cabang 
+Kode Kebutuhan Aktor Masalah 
+FR-01 Login dan logout Owner, 
+Admin 
+M5 
+FR-02 Kelola akun Admin per cabang (tambah, ubah, nonaktifkan) Owner M5 
+FR-03 Kelola data cabang (tambah, ubah, hapus, cari) Owner M5 
+FR-04 Batasi akses data: Owner ke semua cabang, Admin hanya ke 
+cabangnya 
+Sistem M5 
+ 
+2. Master Data 
+Kode Kebutuhan Aktor Masalah 
+FR-05 Kelola data bahan (simpan, ubah, hapus, cari) Owner, Admin M1 
+FR-06 Kelola data ukuran Owner, Admin M1 
+FR-07 Kelola jenis sablon beserta tarifnya Owner, Admin M1 
+FR-08 Kelola harga beli kaos dan simpan riwayat 
+perubahannya 
+Owner, Admin M1, M3 
+ 
+3. Kalkulator Harga Custom 
+Kode Kebutuhan Aktor Masalah 
+FR-09 Hitung estimasi harga otomatis dari bahan, ukuran, 
+jenis sablon, jumlah, dan harga beli kaos 
+Owner, Admin M1 
+FR-10 Tampilkan rincian komponen harga pada hasil estimasi Owner, Admin M1 
+FR-11 Simpan estimasi dan ubah menjadi pesanan Admin M1, M2 
+ 
+4. Data Customer 
+Kode Kebutuhan Aktor Masalah 
+FR-12 Kelola data customer (simpan, ubah, hapus, cari 
+berdasarkan nama) termasuk nomor WhatsApp dan email 
+Admin M2, M4 
+ 
+5. Manajemen Pesanan 
+Kode Kebutuhan Aktor Masalah 
+FR-13 Input pesanan: customer, spesifikasi, jumlah, harga, dan 
+deadline 
+Admin M2 
+FR-14 Catat dan ubah status pembayaran (DP/Lunas) beserta 
+nominal pembayaran 
+Admin M2 
+FR-15 Hitung dan tampilkan piutang per pesanan dan per 
+customer 
+Owner, Admin M2 
+FR-16 Tampilkan daftar pesanan berdasarkan deadline Admin M2 
+FR-17 Cari dan filter pesanan (customer, status pembayaran, 
+tanggal, cabang) 
+Owner, Admin M2 
+14 
+
+ 
+ 
+6. Pengadaan Kaos per Pesanan 
+Kode Kebutuhan Aktor Masalah 
+FR-18 Catat kebutuhan kaos untuk setiap pesanan sejak pesanan 
+masuk 
+Admin M3 
+FR-19 Catat pembelian kaos dari pihak ketiga (pemasok, jumlah, 
+harga beli, tanggal) 
+Admin M3 
+FR-20 Perbarui status pengadaan hingga kaos diterima Admin M3 
+FR-21 Tampilkan pesanan yang kaosnya belum dibeli atau belum 
+diterima 
+Owner, 
+Admin 
+M3 
+ 
+7. Invoice dan WOP 
+Kode Kebutuhan Aktor Masalah 
+FR-22 Buat invoice PDF otomatis dari data pesanan Admin M4 
+FR-23 Cetak invoice Admin M4 
+FR-24 Kirim invoice ke customer lewat WhatsApp dan email Admin M4 
+FR-25 Buat WOP tanpa nominal harga dari data pesanan sebagai 
+acuan PIC produksi 
+Admin M4 
+ 
+8. Dashboard dan Rekap Laporan 
+Kode Kebutuhan Aktor Masalah 
+FR-26 Dashboard ringkasan pesanan, piutang, dan pendapatan 
+(Owner: semua cabang, Admin: cabangnya) 
+Owner, 
+Admin 
+M5 
+FR-27 Laporan penjualan dan piutang per cabang dan per bulan Owner M5 
+FR-28 Laporan keuangan (pemasukan dan pengeluaran, termasuk 
+pembelian kaos) 
+Owner M4, M5 
+ 
+9. Landing Page dan Daftar Member 
+Kode Kebutuhan Aktor Masalah 
+FR-29 Menampilkan landing page publik yang dapat diakses tanpa login Customer M6 
+FR-30 Mendaftar member melalui landing page dengan nama, nomor 
+WhatsApp, dan email; data tersimpan sebagai customer dengan 
+kategori Member 
+Customer M6 
+FR-31 Menampilkan konfirmasi pendaftaran member beserta informasi 
+potongan 
+Customer M6 
+FR-32 Mengatur tabel potongan bertingkat member, yaitu batas nilai 
+pesanan dan besaran potongan, beserta masa berlakunya 
+Owner M1, M6 
+FR-33 Menghitung potongan member secara otomatis berdasarkan nilai 
+pesanan, lalu menampilkannya pada rincian harga kalkulator 
+Owner, 
+Admin 
+M1, M6 
+FR-34 Menampilkan status member pada data customer dan data pesanan Owner, 
+Admin 
+M2, M6 
+ 
+ 
+15 
+
+ 
+ 
+b. Analisis Kebutuhan Non-Fungsional 
+Kebutuhan non-fungsional dikelompokkan menjadi Product, Organizational, dan 
+External requirements. Poin yang berasal dari wawancara: estimasi harga kurang dari 2 
+menit, pemisahan akses Owner dan Admin, invoice PDF, WOP tanpa nominal, dan 
+kemudahan bagi orang awam. Angka target lainnya adalah usulan tim yang perlu disepakati 
+dengan mitra. 
+Kode Kategori Kebutuhan Dasar 
+NFR-01 Product: 
+Usability 
+Antarmuka rapi dan sederhana dengan 
+alur input singkat dan istilah sesuai usaha 
+(DP, Lunas, piutang), sehingga mudah 
+dipakai orang awam tanpa pelatihan 
+panjang 
+Wawancara 
+NFR-02 Product: 
+Usability 
+Dapat diakses lewat browser di komputer 
+maupun HP (tampilan responsif), 
+termasuk landing page dan form 
+pendaftaran member, agar Owner dapat 
+memantau dari jarak jauh dan customer 
+dapat mendaftar dari ponsel. 
+Wawancara, usulan 
+NFR-03 Product: 
+Efficiency 
+(performance) 
+Seluruh proses estimasi harga selesai di 
+bawah 2 menit; hasil hitung tampil 
+maksimal 3 detik setelah data diisi 
+Wawancara, usulan 
+NFR-04 Product: 
+Efficiency 
+(performance) 
+Halaman utama dan daftar pesanan 
+dimuat maksimal 3 detik pada koneksi 
+normal; invoice dan WOP PDF dibuat 
+maksimal 5 detik 
+Usulan 
+NFR-05 Product: 
+Efficiency 
+(space) 
+Ukuran invoice PDF ringan (sekitar 1 MB 
+atau kurang) agar mudah dikirim lewat 
+WhatsApp dan email; kapasitas 
+penyimpanan cukup untuk riwayat 
+pesanan beberapa tahun 
+Usulan 
+NFR-06 Product: Security Login dengan akun per pengguna, 
+password disimpan ter-hash, dan sesi 
+berakhir otomatis bila tidak aktif 
+Usulan 
+NFR-07 Product: Security Hak akses berbasis peran dan cabang 
+(Owner semua cabang, Admin hanya 
+cabangnya); WOP tidak menampilkan 
+nominal harga 
+Wawancara 
+NFR-08 Organizational: 
+Environmental 
+Berbasis web, berjalan di browser moder 
+Gambar 2. Use Case Diagram Pengguna 
+Admin 
+Gambar 2 merupakan use case diagram 
+untuk pengguna Admin. Admin harus 
+login untuk mengakses fitur master data 
+dan kalkulator harga, pesanan dan data 
+Usulan 
+16 
+
+ 
+ 
+Kode Kategori Kebutuhan Dasar 
+customer, pengadaan kaos, invoice dan 
+WOP, serta dashboard dan rekap laporan 
+pada cabang yang ditugaskan. Customer 
+adalah aktor eksternal yang tidak login, 
+menerima invoice, dan dapat mendaftar 
+member (Gambar 3). 
+n pada perangkat yang sudah dimiliki 
+cabang, dan memerlukan koneksi internet 
+NFR-09 Organizational: 
+Operational 
+Sistem tersedia selama jam operasional 
+cabang dan data di-backup berkala (mis. 
+harian) 
+Usulan 
+NFR-10 Organizational: 
+Operational 
+Seluruh pesanan, pembayaran, dan 
+pengadaan wajib dicatat di sistem sesuai 
+SOP pencatatan baru; Admin dilatih dan 
+diberi panduan penggunaan 
+Wawancara 
+NFR-11 Organizational: 
+Development 
+Dikembangkan tim ThreadKarsa secara 
+iteratif (MVP, build-measure-learn) 
+dengan umpan balik mitra; dokumentasi 
+dan panduan pengguna disediakan 
+Usulan 
+NFR-12 External: 
+Regulatory 
+Pengelolaan data pribadi pelanggan 
+(nama, nomor WhatsApp, email) 
+mengikuti UU No. 27 Tahun 2022 tentang 
+Pelindungan Data Pribadi termasuk data 
+pendaftaran member (nama, nomor 
+WhatsApp, dan email).  
+Usulan 
+NFR-13 External: Ethical Data pelanggan dan keuangan hanya 
+dipakai untuk kepentingan usaha dan 
+tidak dibagikan ke pihak lain tanpa izin; 
+invoice hanya dikirim ke kontak customer 
+terkait 
+Usulan 
+NFR-14 External: 
+Legislative 
+(accounting) 
+Data transaksi (pendapatan, piutang, 
+pembelian kaos) dicatat konsisten, dan 
+setiap perubahan atau penghapusan 
+meninggalkan jejak (audit log) untuk 
+keperluan pembukuan 
+Wawancara, usulan 
+NFR-15 External: 
+Legislative 
+(safety/security) 
+Komunikasi data dienkripsi (HTTPS) dan 
+data sensitif dilindungi dari akses tanpa 
+izin 
+Usulan 
+NFR-16 External: Ethical Saat mendaftar member, customer 
+menyetujui pengumpulan dan penggunaan 
+datanya untuk layanan member dan 
+invoice. Customer dapat meminta 
+penghapusan datanya. 
+Usulan 
+ 
+17 
+
+ 
+ 
+ 
+c. Keterkaitan Masalah, Kebutuhan, dan Fitur 
+Masalah Fitur PrintCraft Fungsional Non-fungsional 
+M1 Estimasi harga 
+manual 
+Master Data; Kalkulator Harga 
+Custom 
+FR-05 s.d. 
+FR-11 
+NFR-03, 
+NFR-04 
+M2 Pencatatan tersebar Data Customer; Manajemen 
+Pesanan 
+FR-11 s.d. 
+FR-17 
+NFR-01, 
+NFR-10 
+M3 Pengadaan kaos 
+tidak terkontrol 
+Pengadaan Kaos per Pesanan FR-18 s.d. 
+FR-21 
+NFR-10, 
+NFR-14 
+M4 Nota dan 
+pembukuan manual 
+Invoice dan WOP; laporan 
+keuangan 
+FR-12, FR-22 
+s.d. FR-25, 
+FR-28 
+NFR-05, 
+NFR-07 
+M5 Pemantauan 
+antarcabang sulit 
+Akun dan Data Cabang; Dashboard 
+dan Rekap Laporan 
+FR-01 s.d. 
+FR-04, FR-26 
+s.d. FR-28 
+NFR-02, 
+NFR-06, 
+NFR-07 
+M6 Belum ada kanal 
+pendaftaran member 
+dan potongan (usulan 
+tim) 
+Landing Page dan Daftar Member FR-29 s.d. 
+FR-34 
+NFR-02, 
+NFR-12, 
+NFR-16 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+18 
+
+ 
+ 
+ 
+ 
+d. Teknologi yang digunakan dalam pembuatan website 
+Kategori  Teknologi  Fungsi  
+Arsitektur  Laravel MVC Mengelola logika bisnis, 
+autentikasi, hak akses 
+berbasis role (owner, 
+admin), kalkulator harga, 
+dan alur transaksi berbasis 
+web. 
+Basis data  MySQL  Menyimpan data cabang, 
+akun karyawan, master data, 
+data customer, pesanan, 
+pembayaran, dan pengadaan 
+kaos. 
+Integrasi komunikasi  API whatsapp dan SMTP email Mengirimkan dokumen 
+berformat PDF secara 
+otomatis ke whatsapp dan 
+email pelanggan. 
+Server  Cloud hosting dan domain  Menjalankan aplikasi web 
+dan basis data secara cloud 
+dengan koneksi internet 
+agar dapat dipantau secara 
+remote. 
+Keamanan  HTTPS, backup berkala Mengenkripsi komunikasi 
+data, mengamankan 
+kredensial akun karyawan, 
+membatasi akses, serta 
+menjaga ketersediaan dan 
+integritas data transaksi. 
+Antarmuka  Web browser Memungkinkan admin dan 
+owner dalam 
+mengoperasikan sistem dari 
+ponsel maupun komputer, 
+serta memudahkan client 
+dalam mengakses landing 
+page dan mendaftar. 
+Tools perancang UI Figma  Digunakan pada tahap 
+perancangan antarmuka 
+sistem. 
+ 
+19 
+
+ 
+ 
+4. Permodelan proses 
+a. Use Case Diagram  
+  
+Gambar 1. Use Case Diagram Pengguna Owner 
+Gambar 1 merupakan use case diagram untuk pengguna Owner. Owner harus login 
+untuk mengakses fitur akun, cabang, master data dan kalkulator harga, pesanan dan data 
+customer, pengadaan kaos, invoice dan WOP, serta dashboard dan rekap laporan. Customer 
+adalah aktor eksternal yang tidak login, menerima invoice, dan dapat mendaftar member 
+(Gambar 3). 
+20 
+
+
+ 
+ 
+Gambar 2. Use Case Diagram Pengguna Admin 
+Gambar 2 merupakan use case diagram untuk pengguna Admin. Admin harus 
+login untuk mengakses fitur master data dan kalkulator harga, pesanan dan data customer, 
+pengadaan kaos, invoice dan WOP, serta dashboard dan rekap laporan pada cabang yang 
+ditugaskan. Customer adalah aktor eksternal yang tidak login, menerima invoice, dan 
+dapat mendaftar member (Gambar 3). 
+ 
+Gambar 3. Use Case Diagram Customer 
+Gambar 3 merupakan use case diagram untuk pengguna Customer. Customer 
+mengakses landing page website Duta Media tanpa login, lalu mendaftar sebagai member 
+melalui tombol Daftar Member untuk memperoleh potongan harga saat bertransaksi. 
+Karena Customer tidak memiliki akun login, use case Landing Page dan Daftar Member 
+tidak memiliki hubungan include ke Login. Customer juga menerima invoice dari use 
+case Invoice dan WOP yang dikelola Owner dan Admin  
+21 
+
+
+ 
+ 
+b. Use Case Deskripsi  
+1. Use Case Deskripsi Login 
+Tabel Use Case Deskripsi Login 
+Nama Use Case Login 
+Aktor Owner, Admin 
+Deskripsi Login terdiri dari login pengguna, logout, dan lupa password (reset 
+password) 
+Pre-condition Pengguna memiliki username dan password yang aktif 
+Post-condition Website menampilkan halaman dashboard sesuai peran pengguna 
+Login pengguna 
+Aktor Website 
+1. Buka website 1. Menampilkan halaman login 
+2. Isikan username dan password   
+3. Klik tombol login 2. Mengecek username dan password valid 
+atau tidak 
+  3. Menampilkan halaman dashboard sesuai 
+peran 
+Alur alternatif : jika username atau password yang dimasukkan salah maka website 
+menampilkan pesan. 
+Logout 
+Aktor Website 
+1. Klik tombol logout 1. Menampilkan konfirmasi logout 
+2. Klik tombol ya 2. Mengakhiri sesi pengguna 
+  3. Menampilkan halaman login 
+Alur alternatif : jika klik tombol batal maka website kembali ke halaman terakhir. 
+Lupa password (reset password) 
+Aktor Website 
+1. Buka website 1. Menampilkan halaman login 
+2. Klik lupa password 2. Menampilkan halaman cek username 
+3. Isikan username pada textbox yang tersedia   
+22 
+
+ 
+ 
+4. Klik tombol kirim 3. Mengecek username 
+ 4. Mengirim tautan reset ke email 
+ 5. Menampilkan pesan tautan reset telah 
+dikirim 
+ 5. Buka tautan reset pada email 6. Memeriksa keabsahan tautan 
+ 7. Menampilkan halaman input password baru 
+6. Isikan password baru  
+7. Klik tombol ubah 8. Memvalidasi password baru 
+  9. Menyimpan password baru 
+  10. Menampilkan konfirmasi ubah password 
+Alur alternatif : jika username tidak ditemukan maka website tetap menampilkan pesan netral 
+bahwa tautan reset telah dikirim, tanpa mengirim email; jika tautan tidak valid atau sudah 
+kedaluwarsa maka website menampilkan pesan lalu kembali ke halaman login; jika password 
+baru tidak sesuai ketentuan maka website menampilkan pesan lalu kembali ke halaman input 
+password baru. 
+ 
+2. Use case Deskripsi Akun  
+Tabel Use Case Deskripsi Akun 
+Nama Use Case Akun 
+Aktor Owner 
+Deskripsi Akun terdiri dari tampil, tambah, ubah, hapus, reset password, dan cari 
+data akun 
+Pre-condition Owner sudah login 
+Post-condition Website menampilkan halaman daftar akun yang sudah diperbarui 
+Tampil data akun 
+Aktor Website 
+1. Klik menu Akun 1. Menampilkan halaman daftar 
+akun 
+Alur alternatif : jika belum ada data maka website menampilkan pesan data belum tersedia. 
+Tambah data akun 
+Aktor Website 
+23 
+
+ 
+ 
+1. Klik menu Akun 1. Menampilkan halaman daftar 
+akun 
+2. Klik tombol tambah 2. Menampilkan halaman form 
+tambah akun 
+3. Isikan email, nama, username, password, peran, dan cabang   
+4. Klik tombol simpan 3. Memvalidasi data 
+  4. Menyimpan data akun 
+  5. Menampilkan halaman daftar 
+akun beserta pesan data berhasil 
+ditambahkan 
+Alur alternatif : jika data tidak valid atau username sudah dipakai maka website menampilkan 
+pesan. 
+Ubah data akun 
+Aktor Website 
+1. Klik menu Akun 1. Menampilkan halaman daftar 
+akun 
+2. Klik tombol ubah pada akun 2. Menampilkan halaman form 
+ubah akun berisi data lama 
+3. Ubah email, nama, username, peran, dan cabang   
+4. Klik tombol simpan 3. Memvalidasi data 
+  4. Menyimpan perubahan data 
+akun 
+  5. Menampilkan halaman daftar 
+akun beserta pesan data berhasil 
+diubah 
+Alur alternatif : jika data tidak valid atau username sudah dipakai maka website menampilkan 
+pesan. 
+Hapus data akun 
+Aktor Website 
+1. Klik menu Akun 1. Menampilkan halaman daftar 
+akun 
+24 
+
+ 
+ 
+2. Klik tombol hapus pada akun 2. Menampilkan konfirmasi 
+hapus 
+3. Klik tombol ya 3. Mengecek apakah akun 
+sedang dipakai login 
+  4. Menghapus data akun 
+  5. Menampilkan halaman daftar 
+akun beserta pesan data berhasil 
+dihapus 
+Alur alternatif : jika klik tombol batal maka website kembali ke halaman daftar akun; jika akun 
+yang dihapus sedang dipakai login maka website menampilkan pesan data tidak dapat dihapus. 
+Reset password akun 
+Aktor Website 
+1. Klik menu Akun 1. Menampilkan halaman daftar 
+akun 
+2. Klik tombol reset password pada akun 2. Menampilkan halaman form 
+password baru 
+3. Isikan password baru   
+4. Klik tombol simpan 3. Memvalidasi password baru 
+  4. Menyimpan password baru 
+  5. Menampilkan konfirmasi 
+password berhasil diubah 
+Alur alternatif : jika password tidak sesuai ketentuan maka website menampilkan pesan. 
+Cari data akun 
+Aktor Website 
+1. Klik menu Akun 1. Menampilkan halaman daftar 
+akun 
+2. Isikan nama atau username pada kolom cari   
+3. Klik tombol cari 2. Mencari data akun 
+  3. Menampilkan daftar akun 
+yang sesuai 
+Alur alternatif : jika data tidak ditemukan maka website menampilkan pesan data tidak 
+ditemukan. 
+3. Use Case Deskripsi cabang 
+25 
+
+ 
+ 
+Tabel Use Case Deskripsi Cabang 
+Nama Use Case Cabang 
+Aktor Owner 
+Deskripsi Cabang terdiri dari tampil, tambah, ubah, hapus, dan cari data cabang 
+Pre-condition Owner sudah login 
+Post-condition Website menampilkan halaman daftar cabang yang sudah diperbarui 
+Tampil data cabang 
+Aktor Website 
+1. Klik menu Cabang 1. Menampilkan halaman daftar 
+cabang 
+Alur alternatif : jika belum ada data maka website menampilkan pesan data belum tersedia. 
+Tambah data cabang 
+Aktor Website 
+1. Klik menu Cabang 1. Menampilkan halaman daftar 
+cabang 
+2. Klik tombol tambah 2. Menampilkan halaman form 
+tambah cabang 
+3. Isikan nama, alamat, dan nomor telepon   
+4. Klik tombol simpan 3. Memvalidasi data 
+  4. Menyimpan data cabang 
+  5. Menampilkan halaman daftar 
+cabang beserta pesan data 
+berhasil ditambahkan 
+Alur alternatif : jika data tidak valid maka website menampilkan pesan. 
+Ubah data cabang 
+Aktor Website 
+1. Klik menu Cabang 1. Menampilkan halaman daftar 
+cabang 
+2. Klik tombol ubah pada cabang 2. Menampilkan halaman form 
+ubah cabang berisi data lama 
+3. Ubah data cabang   
+4. Klik tombol simpan 3. Memvalidasi data 
+26 
+
+ 
+ 
+  4. Menyimpan perubahan data 
+cabang 
+  5. Menampilkan halaman daftar 
+cabang beserta pesan data 
+berhasil diubah 
+Alur alternatif : jika data tidak valid maka website menampilkan pesan. 
+Hapus data cabang 
+Aktor Website 
+1. Klik menu Cabang 1. Menampilkan halaman daftar 
+cabang 
+2. Klik tombol hapus pada cabang 2. Menampilkan konfirmasi 
+hapus 
+3. Klik tombol ya 3. Mengecek apakah cabang 
+masih memiliki akun atau 
+pesanan 
+  4. Menghapus data cabang 
+  5. Menampilkan halaman daftar 
+cabang beserta pesan data 
+berhasil dihapus 
+Alur alternatif : jika klik tombol batal maka website kembali ke halaman daftar cabang; jika 
+cabang masih memiliki akun atau pesanan maka website menampilkan pesan data tidak dapat 
+dihapus. 
+Cari data cabang 
+Aktor Website 
+1. Klik menu Cabang 1. Menampilkan halaman daftar 
+cabang 
+2. Isikan nama cabang pada kolom cari   
+3. Klik tombol cari 2. Mencari data cabang 
+  3. Menampilkan daftar cabang 
+yang sesuai 
+Alur alternatif : jika data tidak ditemukan maka website menampilkan pesan data tidak 
+ditemukan. 
+ 
+27 
+
+ 
+ 
+4. Use case deskripsi  Master Data dan Kalkulator Harga 
+Tabel Use Case Deskripsi Master Data dan Kalkulator Harga 
+Nama Use 
+Case 
+Master Data dan Kalkulator Harga 
+Aktor Owner, Admin 
+Deskripsi Master Data dan Kalkulator Harga terdiri dari tampil, tambah, ubah, hapus, dan 
+cari data master (bahan, ukuran, jenis sablon, kategori customer, tarif), serta 
+hitung estimasi harga dan simpan estimasi menjadi pesanan. Data master hanya 
+dapat dikelola Owner, sedangkan Admin hanya menggunakan kalkulator harga 
+Pre-condition Pengguna sudah login 
+Post-conditio
+n 
+Website menampilkan data master yang sudah diperbarui, hasil estimasi harga, 
+atau data pesanan baru 
+Tampil data master (Owner) 
+Aktor Website 
+1. Klik menu Master Data 1. Menampilkan pilihan 
+kelompok data 
+2. Pilih kelompok data 2. Menampilkan halaman daftar 
+data pada kelompok terpilih 
+Alur alternatif : jika belum ada data maka website menampilkan pesan data belum tersedia. 
+Tambah data master (Owner) 
+Aktor Website 
+1. Klik menu Master Data 1. Menampilkan pilihan 
+kelompok data 
+2. Pilih kelompok data 2. Menampilkan halaman daftar 
+data pada kelompok terpilih 
+3. Klik tombol tambah 3. Menampilkan halaman form 
+tambah data 
+4. Isikan nama dan nilai (harga atau tarif)   
+5. Klik tombol simpan 4. Memvalidasi data 
+  5. Menyimpan data master 
+28 
+
+ 
+ 
+  6. Menampilkan halaman daftar 
+data beserta pesan data berhasil 
+ditambahkan 
+Alur alternatif : jika data tidak valid atau nama sudah ada maka website menampilkan pesan. 
+Ubah data master (Owner) 
+Aktor Website 
+1. Klik menu Master Data 1. Menampilkan pilihan 
+kelompok data 
+2. Pilih kelompok data 2. Menampilkan halaman daftar 
+data pada kelompok terpilih 
+3. Klik tombol ubah pada data 3. Menampilkan halaman form 
+ubah data berisi data lama 
+4. Ubah data master   
+5. Klik tombol simpan 4. Memvalidasi data 
+  5. Menyimpan perubahan data 
+master 
+  6. Menampilkan halaman daftar 
+data beserta pesan data berhasil 
+diubah 
+Alur alternatif : jika data tidak valid maka website menampilkan pesan. 
+Hapus data master (Owner) 
+Aktor Website 
+1. Klik menu Master Data 1. Menampilkan pilihan 
+kelompok data 
+2. Pilih kelompok data 2. Menampilkan halaman daftar 
+data pada kelompok terpilih 
+3. Klik tombol hapus pada data 3. Menampilkan konfirmasi 
+hapus 
+4. Klik tombol ya 4. Mengecek apakah data 
+master masih dipakai pada 
+pesanan 
+  5. Menghapus data master 
+29 
+
+ 
+ 
+  6. Menampilkan halaman daftar 
+data beserta pesan data berhasil 
+dihapus 
+Alur alternatif : jika klik tombol batal maka website kembali ke halaman daftar data; jika data 
+masih dipakai pada pesanan maka website menampilkan pesan data tidak dapat dihapus. 
+Cari data master (Owner) 
+Aktor Website 
+1. Klik menu Master Data 1. Menampilkan pilihan 
+kelompok data 
+2. Pilih kelompok data 2. Menampilkan halaman daftar 
+data pada kelompok terpilih 
+3. Isikan nama pada kolom cari   
+4. Klik tombol cari 3. Mencari data master 
+  4. Menampilkan daftar data 
+yang sesuai 
+Alur alternatif : jika data tidak ditemukan maka website menampilkan pesan data tidak 
+ditemukan. 
+Hitung estimasi harga 
+Aktor Website 
+1. Klik menu Kalkulator Harga 1. Menampilkan halaman form 
+kalkulator harga 
+2. Pilih bahan, ukuran, jenis sablon, dan kategori customer   
+3. Isikan jumlah pesanan dan harga beli kaos   
+4. Klik tombol hitung 2. Memvalidasi data 
+  3. Menghitung harga satuan dan 
+total berdasarkan data master 
+  4. Menampilkan hasil estimasi 
+beserta rincian perhitungan 
+Alur alternatif : jika ada kolom belum diisi atau jumlah tidak valid maka website menampilkan 
+pesan. 
+Simpan estimasi menjadi pesanan 
+Aktor Website 
+30 
+
+ 
+ 
+1. Klik tombol buat pesanan pada hasil estimasi 1. Menampilkan halaman form 
+pesanan berisi data hasil 
+estimasi 
+2. Pilih customer dan isikan deadline   
+3. Klik tombol simpan 2. Memvalidasi data 
+  3. Menyimpan data pesanan 
+  4. Menampilkan halaman daftar 
+pesanan beserta pesan data 
+berhasil ditambahkan 
+Alur alternatif : jika data tidak valid maka website menampilkan pesan. 
+ 
+5. Use case deskripsi pesanan dan data customer 
+Tabel Use Case Deskripsi Pesanan dan Data Customer 
+Nama Use Case Pesanan dan Data Customer 
+Aktor Owner, Admin 
+Deskripsi Pesanan dan Data Customer terdiri dari tampil, tambah, ubah, hapus, 
+catat pembayaran, serta cari dan filter data pesanan, dan tampil, 
+tambah, ubah, hapus, serta cari data customer. Admin hanya dapat 
+mengelola data pada cabang yang ditugaskan 
+Pre-condition Pengguna sudah login 
+Post-condition Website menampilkan daftar pesanan atau daftar customer yang 
+sudah diperbarui 
+Tampil data pesanan 
+Aktor Website 
+1. Klik menu Pesanan 1. Menampilkan halaman daftar pesanan 
+Alur alternatif : jika belum ada data maka website menampilkan pesan data belum tersedia. 
+Tambah data pesanan 
+Aktor Website 
+1. Klik menu Pesanan 1. Menampilkan halaman daftar pesanan 
+31 
+
+ 
+ 
+2. Klik tombol tambah 2. Menampilkan halaman form tambah 
+pesanan 
+3. Pilih customer, isikan spesifikasi pesanan, 
+total harga, dan deadline 
+  
+4. Klik tombol simpan 3. Memvalidasi data 
+  4. Menyimpan data pesanan 
+  5. Menampilkan halaman daftar pesanan 
+beserta pesan data berhasil ditambahkan 
+Alur alternatif : jika data tidak valid maka website menampilkan pesan. 
+Ubah data pesanan 
+Aktor Website 
+1. Klik menu Pesanan 1. Menampilkan halaman daftar pesanan 
+2. Klik tombol ubah pada pesanan 2. Menampilkan halaman form ubah pesanan 
+berisi data lama 
+3. Ubah data pesanan   
+4. Klik tombol simpan 3. Memvalidasi data 
+  4. Menyimpan perubahan data pesanan 
+  5. Menampilkan halaman daftar pesanan 
+beserta pesan data berhasil diubah 
+Alur alternatif : jika data tidak valid maka website menampilkan pesan. 
+Hapus data pesanan 
+Aktor Website 
+1. Klik menu Pesanan 1. Menampilkan halaman daftar pesanan 
+2. Klik tombol hapus pada pesanan 2. Menampilkan konfirmasi hapus 
+3. Klik tombol ya 3. Mengecek apakah pesanan memiliki data 
+terkait 
+  4. Menghapus data pesanan 
+32 
+
+ 
+ 
+ 5. Menampilkan halaman daftar pesanan 
+beserta pesan data berhasil dihapus 
+Alur alternatif : jika klik tombol batal maka website kembali ke halaman daftar pesanan; jika 
+pesanan memiliki data terkait maka website menampilkan pesan data tidak dapat dihapus. 
+Catat pembayaran 
+Aktor Website 
+1. Klik menu Pesanan 1. Menampilkan halaman daftar pesanan 
+2. Klik tombol pembayaran pada pesanan 2. Menampilkan halaman form pembayaran 
+3. Pilih status DP atau Lunas dan isikan 
+nominal dibayar 
+  
+4. Klik tombol simpan 3. Memvalidasi nominal 
+  4. Menyimpan pembayaran dan menghitung 
+sisa piutang 
+  5. Menampilkan halaman detail pesanan 
+Alur alternatif : jika nominal melebihi total harga atau tidak valid maka website menampilkan 
+pesan. 
+Cari dan filter data pesanan 
+Aktor Website 
+1. Klik menu Pesanan 1. Menampilkan halaman daftar pesanan 
+2. Isikan nama customer atau pilih status 
+pembayaran dan deadline 
+  
+3. Klik tombol cari 2. Mencari data pesanan 
+  3. Menampilkan daftar pesanan yang sesuai 
+Alur alternatif : jika data tidak ditemukan maka website menampilkan pesan data tidak 
+ditemukan. 
+Tampil data customer 
+Aktor Website 
+1. Klik menu Data Customer 1. Menampilkan halaman daftar customer 
+33 
+
+ 
+ 
+Alur alternatif : jika belum ada data maka website menampilkan pesan data belum tersedia. 
+Tambah data customer 
+Aktor Website 
+1. Klik menu Data Customer 1. Menampilkan halaman daftar customer 
+2. Klik tombol tambah 2. Menampilkan halaman form tambah 
+customer 
+3. Isikan nama, nomor WhatsApp, email, 
+alamat, dan kategori customer (Member atau 
+Non-Member) 
+  
+4. Klik tombol simpan 3. Memvalidasi data 
+  4. Menyimpan data customer 
+  5. Menampilkan halaman daftar customer 
+beserta pesan data berhasil ditambahkan 
+Alur alternatif : jika data tidak valid maka website menampilkan pesan. 
+Ubah data customer 
+Aktor Website 
+1. Klik menu Data Customer 1. Menampilkan halaman daftar customer 
+2. Klik tombol ubah pada customer 2. Menampilkan halaman form ubah 
+customer berisi data lama 
+3. Ubah data customer   
+4. Klik tombol simpan 3. Memvalidasi data 
+  4. Menyimpan perubahan data customer 
+  5. Menampilkan halaman daftar customer 
+beserta pesan data berhasil diubah 
+Alur alternatif : jika data tidak valid maka website menampilkan pesan. 
+Hapus data customer 
+Aktor Website 
+1. Klik menu Data Customer 1. Menampilkan halaman daftar customer 
+34 
+
+ 
+ 
+2. Klik tombol hapus pada customer 2. Menampilkan konfirmasi hapus 
+3. Klik tombol ya 3. Mengecek apakah customer masih 
+memiliki pesanan 
+  4. Menghapus data customer 
+  5. Menampilkan halaman daftar customer 
+beserta pesan data berhasil dihapus 
+Alur alternatif : jika klik tombol batal maka website kembali ke halaman daftar customer; jika 
+customer masih memiliki pesanan maka website menampilkan pesan data tidak dapat dihapus. 
+Cari data customer 
+Aktor Website 
+1. Klik menu Data Customer 1. Menampilkan halaman daftar customer 
+2. Isikan nama atau nomor WhatsApp pada 
+kolom cari 
+  
+3. Klik tombol cari 2. Mencari data customer 
+  3. Menampilkan daftar customer yang sesuai 
+Alur alternatif : jika data tidak ditemukan maka website menampilkan pesan data tidak 
+ditemukan. 
+6. Use case deskripsi pengadaan kaos  
+Tabel Use Case Deskripsi Pengadaan Kaos 
+Nama Use 
+Case 
+Pengadaan Kaos 
+Aktor Owner, Admin 
+Deskripsi Pengadaan Kaos terdiri dari tampil, tambah, ubah, hapus, ubah status, dan cari 
+data pengadaan kaos. Admin hanya dapat mengelola data pada cabang yang 
+ditugaskan 
+Pre-conditio
+n 
+Pengguna sudah login dan data pesanan sudah tercatat 
+Post-conditi
+on 
+Website menampilkan daftar pengadaan kaos yang sudah diperbarui 
+35 
+
+ 
+ 
+Tampil data pengadaan kaos 
+Aktor Website 
+1. Klik menu Pengadaan Kaos 1. Menampilkan halaman daftar 
+pengadaan 
+Alur alternatif : jika belum ada data maka website menampilkan pesan data belum tersedia. 
+Tambah data pengadaan kaos 
+Aktor Website 
+1. Klik menu Pengadaan Kaos 1. Menampilkan halaman daftar 
+pengadaan 
+2. Klik tombol tambah 2. Menampilkan halaman form 
+tambah pengadaan 
+3. Pilih pesanan, isikan pemasok, jumlah, harga beli, dan 
+tanggal beli 
+  
+4. Klik tombol simpan 3. Memvalidasi data 
+  4. Menyimpan data pengadaan 
+  5. Menampilkan halaman daftar 
+pengadaan beserta pesan data 
+berhasil ditambahkan 
+Alur alternatif : jika data tidak valid maka website menampilkan pesan. 
+Ubah data pengadaan kaos 
+Aktor Website 
+1. Klik menu Pengadaan Kaos 1. Menampilkan halaman daftar 
+pengadaan 
+2. Klik tombol ubah pada pengadaan 2. Menampilkan halaman form 
+ubah pengadaan berisi data lama 
+3. Ubah data pengadaan   
+4. Klik tombol simpan 3. Memvalidasi data 
+  4. Menyimpan perubahan data 
+pengadaan 
+36 
+
+ 
+ 
+  5. Menampilkan halaman daftar 
+pengadaan beserta pesan data 
+berhasil diubah 
+Alur alternatif : jika data tidak valid maka website menampilkan pesan. 
+Hapus data pengadaan kaos 
+Aktor Website 
+1. Klik menu Pengadaan Kaos 1. Menampilkan halaman daftar 
+pengadaan 
+2. Klik tombol hapus pada pengadaan 2. Menampilkan konfirmasi 
+hapus 
+3. Klik tombol ya 3. Menghapus data pengadaan 
+  4. Menampilkan halaman daftar 
+pengadaan beserta pesan data 
+berhasil dihapus 
+Alur alternatif : jika klik tombol batal maka website kembali ke halaman daftar pengadaan. 
+Ubah status pengadaan 
+Aktor Website 
+1. Klik menu Pengadaan Kaos 1. Menampilkan halaman daftar 
+pengadaan 
+2. Klik tombol ubah status pada pengadaan 2. Menampilkan pilihan status 
+(Dipesan atau Diterima) 
+3. Pilih status   
+4. Klik tombol simpan 3. Memeriksa status yang 
+dipilih 
+  4. Menyimpan status pengadaan 
+  5. Menampilkan halaman daftar 
+pengadaan beserta pesan status 
+berhasil diubah 
+Alur alternatif : jika status belum dipilih maka website menampilkan pesan. 
+Cari data pengadaan kaos 
+Aktor Website 
+37 
+
+ 
+ 
+1. Klik menu Pengadaan Kaos 1. Menampilkan halaman daftar 
+pengadaan 
+2. Isikan nomor pesanan pada kolom cari   
+3. Klik tombol cari 2. Mencari data pengadaan 
+  3. Menampilkan daftar 
+pengadaan yang sesuai 
+Alur alternatif : jika data tidak ditemukan maka website menampilkan pesan data tidak 
+ditemukan. 
+ 
+7. Use case deskripsi invoice dan WOP 
+Tabel Use Case Deskripsi Invoice dan WOP 
+Nama Use Case Invoice dan WOP 
+Aktor Owner, Admin (Customer sebagai aktor eksternal yang menerima 
+invoice) 
+Deskripsi Invoice dan WOP terdiri dari tampil data invoice, buat invoice PDF, 
+kirim invoice, cetak WOP, dan cari data invoice. Admin hanya dapat 
+mengelola data pada cabang yang ditugaskan 
+Pre-condition Pengguna sudah login dan data pesanan sudah tersedia 
+Post-condition Invoice terkirim kepada customer atau WOP berhasil dicetak 
+Tampil data invoice 
+Aktor Website 
+1. Klik menu Invoice dan WOP 1. Menampilkan halaman daftar pesanan 
+beserta status invoice 
+Alur alternatif : jika belum ada data maka website menampilkan pesan data belum tersedia. 
+Buat invoice PDF 
+Aktor Website 
+1. Klik menu Invoice dan WOP 1. Menampilkan halaman daftar pesanan 
+2. Pilih pesanan lalu klik tombol buat invoice 2. Mengecek kelengkapan data customer 
+  3. Membuat invoice PDF dari data pesanan 
+  4. Menampilkan halaman pratinjau invoice 
+38 
+
+ 
+ 
+Alur alternatif : jika data customer pada pesanan belum lengkap maka website menampilkan 
+pesan. 
+Kirim invoice 
+Aktor Website 
+1. Klik menu Invoice dan WOP 1. Menampilkan halaman daftar pesanan 
+2. Pilih pesanan lalu klik tombol kirim 
+WhatsApp atau kirim email 
+2. Mengirim invoice PDF ke nomor 
+WhatsApp atau email customer 
+  3. Mencatat status pengiriman (terkirim atau 
+gagal) 
+  4. Menampilkan konfirmasi pengiriman 
+Alur alternatif : jika pengiriman gagal maka website menampilkan pesan dan pengguna dapat 
+mengirim ulang. 
+Cetak WOP 
+Aktor Website 
+1. Klik menu Invoice dan WOP 1. Menampilkan halaman daftar pesanan 
+2. Pilih pesanan lalu klik tombol cetak WOP 2. Mengecek kelengkapan data pesanan 
+  3. Membuat WOP tanpa nominal harga 
+  4. Menampilkan halaman pratinjau WOP 
+3. Klik tombol cetak 5. Mencetak WOP 
+Alur alternatif : jika data pesanan belum lengkap maka website menampilkan pesan. 
+Cari data invoice 
+Aktor Website 
+1. Klik menu Invoice dan WOP 1. Menampilkan halaman daftar pesanan 
+2. Isikan nomor pesanan pada kolom cari   
+3. Klik tombol cari 2. Mencari data invoice 
+  3. Menampilkan daftar invoice yang sesuai 
+Alur alternatif : jika data tidak ditemukan maka website menampilkan pesan data tidak 
+ditemukan. 
+8. Use case deskripsi dashboard dan rekap laporan  
+Tabel Use case deskripsi dashboard dan rekap laporan  
+Nama Use 
+Case 
+Dashboard dan Rekap Laporan 
+39 
+
+ 
+ 
+Aktor Owner, Admin 
+Deskripsi Dashboard dan Rekap Laporan terdiri dari tampil ringkasan dashboard, tampil 
+rekap laporan, dan filter laporan. Owner melihat data semua cabang, sedangkan 
+Admin hanya melihat data cabang yang ditugaskan 
+Pre-conditio
+n 
+Pengguna sudah login 
+Post-conditi
+on 
+Website menampilkan ringkasan atau rekap laporan sesuai pilihan pengguna 
+Tampil ringkasan dashboard 
+Aktor Website 
+1. Klik menu Dashboard 1. Menampilkan halaman 
+dashboard berisi jumlah 
+pesanan, total penjualan, total 
+piutang, dan pesanan mendekati 
+deadline 
+Alur alternatif : jika belum ada data maka website menampilkan pesan data belum tersedia. 
+Tampil rekap laporan 
+Aktor Website 
+1. Klik menu Rekap Laporan 1. Menampilkan halaman rekap 
+penjualan, piutang, dan 
+keuangan 
+Alur alternatif : jika belum ada data maka website menampilkan pesan data belum tersedia. 
+Filter laporan 
+Aktor Website 
+1. Klik menu Rekap Laporan 1. Menampilkan halaman rekap 
+penjualan, piutang, dan 
+keuangan 
+2. Pilih cabang (khusus Owner) dan bulan   
+3. Klik tombol tampilkan 2. Mencari data laporan 
+  3. Menampilkan laporan sesuai 
+cabang dan bulan 
+40 
+
+ 
+ 
+Alur alternatif : jika tidak ada data pada pilihan tersebut maka website menampilkan pesan data 
+tidak ditemukan. 
+ 
+9. Use case deskripsi landing page dan member 
+Tabel Use case deskripsi landing page dan member 
+Nama Use 
+Case 
+Landing Page dan Daftar Member 
+Aktor Customer 
+Deskripsi Landing Page dan Daftar Member terdiri dari tampil landing page dan daftar 
+member. Customer membuka landing page lalu dapat mendaftar sebagai 
+member untuk memperoleh potongan harga saat bertransaksi di Duta Media 
+Pre-condition Customer dapat mengakses website melalui browser (tidak perlu login) 
+Post-condition Website menampilkan landing page atau konfirmasi pendaftaran member 
+berhasil beserta informasi potongan harga 
+Tampil landing page 
+Aktor Website 
+1. Buka landing page 1. Menampilkan halaman 
+landing page 
+Alur alternatif : tidak ada. 
+Daftar member 
+Aktor Website 
+1. Buka landing page 1. Menampilkan halaman 
+landing page 
+2. Klik tombol daftar member 2. Menampilkan form 
+pendaftaran member 
+3. Isikan nama, nomor WhatsApp, email, dan alamat   
+41 
+
+ 
+ 
+4. Klik tombol daftar 3. Memvalidasi data dan 
+mengecek nomor WhatsApp 
+belum terdaftar 
+  4. Menyimpan data member 
+  5. Menampilkan konfirmasi 
+pendaftaran member berhasil 
+beserta informasi potongan 
+harga 
+Alur alternatif : jika data tidak valid atau nomor WhatsApp sudah terdaftar maka website 
+menampilkan pesan lalu kembali ke form pendaftaran member. 
+ 
+42 
+
+ 
+ 
+c. Class Diagram 
+1. Class Diagram Fitur Login,Akun,Cabang 
+ 
+Gambar 4. Class Diagram Fitur Login, Akun, Cabang  
+A. Class Model (Entity): 
+1. Cabang: Menyimpan identitas cabang fisik konveksi (id_cabang, 
+nama_cabang, alamat, no_telp, status_aktif) dengan method manipulasi 
+tambahCabang(), ubahCabang(), dan getCabangAktif(). 
+2. Akun: Mengelola kredensial staf (id_akun, id_cabang, username, 
+password_hash, role: enum('owner', 'admin'), status_aktif). 
+3. Relasi: Hubungan Asosiasi 1 ke * antara Cabang ke Akun (Satu cabang 
+memayungi banyak akun admin). Keduanya memiliki relasi dependensi ke 
+class Database untuk eksekusi kueri MySQL. 
+ 
+ 
+B. Class Controller (Control): 
+1. AuthController: Mengontrol rute login dan session via showLoginForm(), 
+login(), dan logout(). 
+2. CabangController: Mengelola data cabang workshop konveksi (index(), 
+store(), update()). 
+43 
+
+
+ 
+ 
+3. AkunController: Mengatur otorisasi akun staf admin oleh Owner (store(), 
+update(), destroy()). 
+C. Class View (Boundary):  
+1. view_login, view_cabang, dan view_akun. 
+2. Class Diagram Fitur Pengadaan Kaos 
+ 
+ 
+ 
+ 
+Gambar 5.  Class Diagram Fitur Pengadaan Kaos 
+Gambar Class Diagram Fitur Pengadaan Kaos memodelkan pengelolaan rantai pasok 
+bahan baku kaos polos ke vendor rekanan: 
+1. Lapisan View (Boundary): Terdiri dari view_pengadaan (antarmuka 
+monitoring status pengadaan bahan antar-cabang dengan fungsi 
+buatPengadaan dan filterVendor), serta form_pengadaan (formulir pemesanan 
+stok kaos polos ke vendor dengan fungsi submitPengadaan). 
+2. Lapisan Controller (Control): Terdiri dari PengadaanController yang 
+mengendalikan penerbitan Purchase Order (PO) kaos polos melalui method 
+index, store, dan updateStatusTiba. 
+44 
+
+
+ 
+ 
+3. Lapisan Model (Entity): Terdiri dari Vendor (rekanan penyedia kaos), 
+PengadaanKaos (transaksi PO meliputi nomor_po, total_pcs, 
+biaya_pengadaan, status_pengiriman), dan ItemPengadaan (rincian spesifikasi 
+ukuran, gramasi kain 30s/24s, dan warna kaos). 
+4. Relasi dan Multiplicity: Vendor berelasi asosiasi 1 ke * terhadap 
+PengadaanKaos (satu vendor dapat menerima banyak pesanan pengadaan). 
+PengadaanKaos berelasi asosiasi 1 ke 1..* terhadap ItemPengadaan. Model 
+terhubung ke Database via relasi Dependency. 
+3. Class Diagram Fitur Invoice dan WOP 
+ 
+ 
+Gambar 6. Class Diagram Fitur Invoice dan WOP 
+Gambar Class Diagram Fitur Invoice dan WOP memodelkan pencetakan berkas resmi 
+penagihan dan surat perintah kerja produksi sablon: 
+A. Lapisan View (Boundary): Terdiri dari view_detail_pesanan (halaman rincian 
+pesanan dengan aksi aksiCetakInvoice() dan aksiCetakWOP()), cetak_invoice_pdf 
+(template pratinjau/cetak faktur tagihan format PDF A4 dengan fungsi 
+renderDokumenInvoiceA4()) , serta cetak_wop_pdf (template lembar kerja produksi 
+ukuran A4 dengan fungsi renderDokumenProduksiA4()). 
+45 
+
+
+ 
+ 
+B. Lapisan Controller (Control): Terdiri dari InvoiceController yang mengatur ekstraksi 
+data transaksi dan pemanggilan generator PDF melalui method cetakInvoice(id), 
+cetakWOP(id), dan generatePDF(view, data). 
+C. Lapisan Model (Entity): Lapisan Model (Entity): Terdiri dari Pesanan (data transaksi 
+pesanan), Customer (identitas dan kontak pelanggan penerima invoice), Pembayaran 
+(riwayat pembayaran DP dan pelunasan), Invoice (dokumen penagihan resmi 
+INV-YYYY-XXX), serta PengirimanInvoice (log pengiriman via WhatsApp API dan 
+Email SMTP). 
+D. Relasi dan Batasan Keamanan: Customer berelasi asosiasi 1 ke * dengan Pesanan, 
+Pesanan berelasi asosiasi 1 ke * dengan Pembayaran dan Invoice, serta Invoice 
+berelasi 1 ke * dengan PengirimanInvoice. InvoiceController memiliki relasi 
+Dependency ke model dan view terkait. Method cetakWOP secara sistematis 
+memfilter dan menyembunyikan kolom harga serta informasi nominal uang agar 
+rahasia tarif tidak beredar di area bengkel sablon. 
+ 
+4. Class Diagram Fitur Dashboard dan Rekap Laporan 
+ 
+Gambar 7. Class Diagram Fitur Dashboard dan Rekap Laporan 
+Gambar Class Diagram Fitur Dashboard dan Rekap Laporan memodelkan visualisasi 
+statistik transaksi dan laporan manajerial: 
+46 
+
+
+ 
+ 
+A. Lapisan View (Boundary): Terdiri dari view_dashboard (panel utama penyaji 
+ringkasan statistik harian seperti omzet, antrean sablon, dan pesanan selesai), 
+serta view_laporan (antarmuka penyaring laporan berkala dengan fungsi 
+filterLaporan, eksporExcel, dan eksporPDF). 
+B. Lapisan Controller (Control): Terdiri dari DashboardController yang 
+memproses widget data statistik harian via method index, serta 
+LaporanController yang menghitung kueri agregasi keuangan via method 
+filterLaporan. 
+C. Lapisan Model (Entity): Mengakses Model Pesanan, Pembayaran, dan Cabang 
+untuk mengeksekusi kalkulasi agregat seperti SUM total_harga, SUM 
+jumlah_bayar, dan COUNT id_pesanan. 
+D. Relasi dan Hak Akses: Owner memiliki otorisasi multi-cabang (dapat memilih 
+seluruh cabang workshop), sedangkan Admin workshop dibatasi secara 
+otomatis oleh sistem (session branching) hanya dapat mengakses data cabang 
+tempat ia bertugas. 
+5. Class Diagram Fitur Master Data dan Kalkulator Harga 
+ 
+Gambar 8. Class Diagram Fitur Master Data dan Kalkulator Harga 
+47 
+
+
+ 
+ 
+Gambar Class Diagram Fitur Master Data dan Kalkulator Harga memodelkan 
+konfigurasi dasar produksi sablon dan logika simulasi perhitungan harga: 
+A. Lapisan View (Boundary): Terdiri dari view_master_data (antarmuka 
+pengelolaan tarif dan data master dengan fungsi formUbahTarif()) serta 
+view_kalkulator (antarmuka simulasi estimasi harga otomatis dengan fungsi 
+formSimulasiHarga() dan tampilkanEstimasi()). 
+B. Lapisan Controller (Control): Terdiri dari MasterDataController yang 
+mengelola pembaruan data master melalui method index(), 
+updateBahan(request), dan updateSablon(request); serta KalkulatorController 
+yang menghitung formula estimasi harga melalui method index(), 
+hitungEstimasi(request), dan getRincianHPP(data). 
+C. Lapisan Model (Entity): Terdiri dari Bahan (data jenis kain dan gramasi), 
+Ukuran (data ukuran kaos dan biaya tambahan), JenisSablon (data teknik 
+sablon dan tarif per warna), HargaBeliKaos (data harga pokok kaos polos 
+berdasarkan bahan dan ukuran), serta PotonganMember (data persentase 
+diskon berdasarkan jenis keanggotaan member). 
+D. Relasi dan Multiplicity: Bahan dan Ukuran masing-masing berelasi asosiasi 1 
+ke * terhadap HargaBeliKaos. Controller terhubung ke model dan view terkait 
+melalui relasi Dependency, serta model terhubung ke Database melalui relasi 
+Dependency  
+6. Class Diagram Landing Page 
+48 
+
+ 
+ 
+ 
+Gambar 9. Class Diagram Fitur Landing Page dan Daftar Member 
+Gambar Class Diagram Fitur Landing Page dan Daftar Member memodelkan interaksi 
+publik calon pelanggan pada portal website PrintCraft: 
+A. Lapisan View (Boundary): Terdiri dari view_landing_page (halaman utama 
+profil workshop dengan event tombol daftarMember), form_member (formulir 
+registrasi member baru dengan event prosesDaftar), dan 
+view_konfirmasi_member (halaman ucapan selamat dan informasi nomor 
+WhatsApp terdaftar dengan event tampilKonfirmasi). 
+B. Lapisan Controller (Control): Terdiri dari LandingPageController yang 
+menangani rute beranda publik via method index, serta 
+DaftarMemberController yang menangani registrasi member via method 
+create, store, dan berhasil. 
+C. Lapisan Model (Entity): Terdiri dari DaftarMember yang mengelola data 
+pelanggan (id_customer, nama, nomor_whatsapp, email, alamat, 
+id_kategori_customer) beserta method validasiData, nomorWhatsappTerdaftar, 
+ambilKategoriMember, buatDataMember, simpanMember, dan 
+ambilInfoPotonganMember; KategoriCustomer sebagai acuan tingkat 
+keanggotaan; serta Pesanan sebagai entitas transaksi yang terhubung. 
+49 
+
+
+ 
+ 
+D. Relasi dan Multiplicity: DaftarMember berelasi asosiasi * ke 1 dengan 
+KategoriCustomer (banyak member berada dalam satu kategori). 
+DaftarMember berelasi asosiasi 1 ke 0..* dengan Pesanan (satu member dapat 
+memiliki nol atau banyak pesanan). Controller dan Model terhubung ke 
+Database melalui relasi Dependency. 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 7. Class Diagram Fitur Pesanan 
+ 
+Gambar 10. Class Diagram Fitur Pesanan dan Data Customer 
+Gambar Class Diagram Fitur Pesanan dan Data Customer memodelkan proses inti 
+operasional transaksi workshop sablon: 
+A. A. Lapisan View (Boundary): Terdiri dari view_customer (antarmuka daftar 
+pelanggan dengan fungsi listCustomer()), form_pesanan (formulir pembuatan 
+50 
+
+
+ 
+ 
+pesanan baru dengan fungsi simpanPesanan() dan validasiPesanan()), serta 
+view_pesanan (tampilan daftar transaksi dengan fungsi filterStatusPesanan()). 
+B. Lapisan Controller (Control): Terdiri dari CustomerController yang mengelola 
+data pelanggan melalui method index(), store(request), dan update(request, 
+id); serta PesananController yang mengendalikan siklus transaksi dan 
+pencatatan pembayaran melalui method index(), create(), store(request), 
+show(id), dan updateStatus(request, id). 
+C. Lapisan Model (Entity): Terdiri dari Customer (profil dan kategori 
+keanggotaan pelanggan), Pesanan (master transaksi meliputi no_pesanan, 
+status_pesanan, total_biaya, sisa_tagihan, deadline, dan catatan_desain), serta 
+Pembayaran (riwayat setoran uang muka DP minimal 50% dan pelunasan). 
+D. Relasi dan Multiplicity: Customer berelasi asosiasi 1 ke * dengan Pesanan, 
+dan Pesanan berelasi asosiasi 1 ke * dengan Pembayaran. Seluruh controller 
+dan model terhubung sesuai alur Dependency MVC ke Database  
+ 
+ 
+d. Sequence Diagram  
+1. Sequence Diagram Landing Page 
+51 
+
+ 
+ 
+  
+Gambar 11. Sequence Diagram Fitur Landing Page 
+Gambar Sequence Diagram Fitur Landing Page menampilkan sequence diagram fitur 
+tampil landing page. Customer mengakses halaman awal melalui boundary 
+view_landing_page yang memanggil function index() pada LandingPageController melalui 
+route GET /. Controller memproses permintaan secara statis tanpa melibatkan database dan 
+mengembalikan pesan return (view_landing_page) ke boundary tampilan. Seluruh pesan 
+balasan berhenti pada boundary antarmuka pengguna. 
+ 
+ 
+ 
+ 
+ 
+ 
+52 
+
+
+ 
+ 
+2. Sequence Diagram Fitur Daftar Member 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+Gambar 12. Sequence Diagram Fitur Daftar Member 
+Gambar Sequence Diagram Fitur Daftar Member memodelkan alur pendaftaran 
+member pelanggan baru website PrintCraft. Customer berinteraksi dengan antarmuka 
+view_landing_page dan form_member. Controller menerima data pendaftaran dan 
+memanggil model DaftarMember untuk validasi isian serta pemeriksaan nomor WhatsApp 
+ke basis data. Jika data valid dan nomor belum pernah terdaftar, sistem menyimpan identitas 
+member baru, menentukan kategori diskon, dan menampilkan kartu konfirmasi pada 
+53 
+
+
+ 
+ 
+view_konfirmasi_member. Jika terjadi kesalahan atau nomor telah terdaftar, sistem 
+menampilkan pesan error pada form pendaftaran. 
+ 
+3. Sequence Diagram Fitur Login Pengguna 
+ 
+ 
+Gambar 13. Sequence Diagram Fitur Login Pengguna 
+Gambar Sequence Diagram Fitur Login Pengguna memodelkan alur autentikasi hak 
+akses petugas workshop. Pengguna berinteraksi dengan formulir login untuk mengirimkan 
+username dan password. Controller AuthController memverifikasi kredensial melalui model 
+Akun ke basis data MySQL. Jika verifikasi cocok, sistem membentuk session dan 
+mengalihkan halaman ke dashboard workshop. Jika gagal, pesan kesalahan ditampilkan 
+kembali pada formulir login. 
+ 
+ 
+ 
+ 
+54 
+
+
+ 
+ 
+4. Sequence Diagram Fitur Pesanan  
+ 
+Gambar 14. Sequence Diagram Fitur Pesanan  
+Gambar Sequence Diagram Fitur Pesanan memodelkan kepatuhan klausul bisnis 
+utama PrintCraft di mana antrean sablon kaos hanya dapat diproses apabila pelanggan telah 
+menyetorkan uang muka sekurang-kurangnya 50% dari total nilai transaksi. Controller 
+memvalidasi nominal uang muka sebelum mencatat mutasi pesanan dan pembayaran ke 
+dalam basis data. 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+55 
+
+
+ 
+ 
+5. Sequence Diagram Fitur Pengadaan Stok Kaos 
+ 
+Gambar 15.  Sequence Diagram Fitur Pengadaan Stok Kaos 
+Gambar Sequence Diagram Fitur Pengadaan Stok Kaos memodelkan alur pemesanan 
+bahan baku kaos polos ke vendor pihak ketiga. Sistem mencatat penerbitan PO pengadaan 
+dan menghubungkannya dengan alokasi pesanan sablon. Ketika stok kaos tiba dan 
+dikonfirmasi di workshop cabang, sistem memperbarui status bahan menjadi siap produksi. 
+6. Sequence Diagram Fitur Cetak Invoice dan WOP 
+ 
+56 
+
+
+ 
+ 
+Gambar 16. Sequence Diagram Fitur Cetak Invoice dan WOP 
+Gambar Sequence Diagram Fitur Cetak Invoice dan WOP memodelkan alur 
+penerbitan dokumen resmi transaksi dan surat perintah kerja produksi. Controller 
+mengekstraksi data transaksi, memformat dokumen sesuai template, dan mengonversinya 
+menjadi berkas PDF siap cetak. Dokumen invoice memuat rincian nominal penagihan untuk 
+customer, sedangkan lembar kerja WOP menyembunyikan kolom harga demi keamanan data 
+bengkel sablon. 
+7. Sequence Diagram Fitur Dashboard dan Rekap Laporan 
+ 
+ 
+Gambar 17. Sequence Diagram Fitur Dashboard dan Rekap Laporan 
+Gambar Sequence Diagram Fitur Dashboard dan Rekap Laporan memodelkan 
+pengolahan data intelijen bisnis workshop PrintCraft. Pengguna memilih parameter periode 
+dan cabang di antarmuka laporan. Controller menjalankan kalkulasi matematis terhadap 
+transaksi yang tersimpan di basis data, lalu memvisualisasikan hasilnya dalam bentuk 
+diagram tren penjualan dan tabel rekapitulasi laba rugi.  
+57 
+
+
+ 
+ 
+5. Pemodelan database 
+a. Relasi Tabel 
+ 
+ 
+ 
+Gambar 18. Relasi Tabel 
+Gambar 18 merupakan diagram relasi tabel (Entity Relationship Diagram) 
+untuk sistem PrintCraft Duta Media. Diagram ini memodelkan hubungan antar entitas 
+operasional internal (cabang, akun), master data biaya (bahan, ukuran, jenis_sablon, 
+harga_beli_kaos, potongan_member), alur transaksi (customer, pesanan, pembayaran), 
+logistik pengadaan bahan kaos polos ke pihak vendor (pengadaan_kaos), serta 
+penerbitan dan riwayat pengiriman faktur (invoice, pengiriman_invoice). 
+b. Struktur Tabel 
+1. Struktur Tabel Cabang 
+Nama Kolom Tipe Data Nullable Nilai Default Deskripsi 
+id_cabang int NOT NULL -  Primary Key 
+nama_cabang varchar(100) NOT NULL  - Nama unit cabang 
+alamat text NOT NULL  - Alamat lengkap 
+cabang 
+58 
+
+
+ 
+ 
+no_telp varchar(20) NOT NULL  - Nomor telepon 
+cabang 
+2. Struktur Tabel Akun 
+Nama Kolom Tipe Data Nullable Nilai Default Deskripsi 
+id_akun int NOT NULL   Primary Key 
+nama varchar(100
+) 
+NOT NULL   Nama lengkap 
+petugas 
+email varchar(100
+) 
+NOT NULL   Email login petugas 
+username varchar(50) NOT NULL   Username login 
+password_hash varchar(255
+) 
+NOT NULL   Hash bcrypt sandi 
+peran enum NOT NULL Owner, Admin Peran akses 
+id_cabang int NULL   Foreign Key (NULL 
+untuk Owner) 
+status enum NOT NULL Aktif, Nonaktif Status akun 
+3. Struktur Tabel Customer 
+Nama Kolom Tipe Data Nullable Nilai Default Deskripsi 
+id_customer int NOT NULL   Primary Key 
+nama varchar(100
+) 
+NOT NULL   Nama pemesan 
+no_whatsapp varchar(20) NOT NULL   Nomor WhatsApp 
+email varchar(100
+) 
+NULL   Email pemesan 
+alamat text NULL   Alamat pengiriman 
+lengkap 
+59 
+
+ 
+ 
+kategori enum NOT NULL Non-Member Member, 
+Non-Member 
+4. Struktur Tabel Bahan 
+Nama Kolom Tipe Data Nullable Nilai Default Deskripsi 
+id_bahan int NOT NULL   Primary Key 
+nama_bahan varchar(100
+) 
+NOT NULL   Cotton Combed 30s, 
+24s, dll 
+gramasi varchar(50) NULL   Ketebalan kain (gsm) 
+5. Struktur Tabel Ukuran 
+Nama Kolom Tipe Data Nullable Nilai Default Deskripsi 
+id_ukuran int NOT 
+NULL 
+  Primary Key 
+nama_ukuran varchar(20) NOT 
+NULL 
+  S, M, L, XL, XXL, 
+3XL 
+biaya_tambahan int NOT 
+NULL 
+0 Surcharge ukuran besar 
+(Rp) 
+6. Struktur Tabel Jenis Sablon 
+Nama Kolom Tipe Data Nullable Nilai Default Deskripsi 
+id_jenis_sablon int NOT 
+NULL 
+  Primary Key 
+nama_sablon varchar(100) NOT 
+NULL 
+  Plastisol, DTF, 
+Discharge 
+area_cetak varchar(50) NULL   A3, A4, Logo Dada 
+tarif int NOT 
+NULL 
+  Tarif sablon per pcs 
+(Rp) 
+7. Struktur Tabel Harga Beli Kaos (Vendor) 
+Nama Kolom Tipe Data Nullable Nilai Default Deskripsi 
+60 
+
+ 
+ 
+id_harga_beli int NOT 
+NULL 
+  Primary Key 
+id_bahan int NOT 
+NULL 
+  Foreign Key 
+nilai_harga int NOT 
+NULL 
+  Harga modal beli kaos 
+polos (Rp) 
+tanggal_mulai date NOT 
+NULL 
+  Tanggal mulai berlaku 
+tanggal_akhir date NULL   Batas berlaku (NULL 
+= aktif terus) 
+8. Struktur Tabel Potongan Member 
+Nama Kolom Tipe Data Nullable Nilai Default Deskripsi 
+id_potongan int NOT 
+NULL 
+  Primary Key 
+batas_min_nilai_pesanan int NOT 
+NULL 
+  Minimal transaksi (Rp) 
+persentase_potongan int NOT 
+NULL 
+  Diskon (%) misal: 5 
+tanggal_mulai date NOT 
+NULL 
+  Tanggal mulai berlaku 
+tanggal_akhir date NULL   Batas berlaku (NULL 
+= aktif terus) 
+9. Struktur Tabel Pesanan 
+Nama Kolom Tipe Data Nullable Nilai Default Deskripsi 
+id_pesanan int NOT NULL - Primary Key 
+nomor_pesanan varchar(30) NOT NULL - Kode transaksi unik (ORD-2026-101) 
+id_customer int NOT NULL - Foreign Key ke customer 
+id_cabang int NOT NULL - Foreign Key ke cabang 
+61 
+
+ 
+ 
+id_bahan int NOT NULL - Foreign Key ke bahan 
+id_ukuran int NOT NULL - Foreign Key ke ukuran 
+id_jenis_sablon int NOT NULL - Foreign Key ke jenis_sablon 
+titik_sablon int NOT NULL 1 Jumlah titik cetak (depan/belakang) 
+jumlah int NOT NULL - Jumlah pesanan (minimal 12 pcs) 
+harga_dasar int NOT NULL - Total HPP produksi (Rp) 
+margin_persen int NOT NULL 30 Margin keuntungan (%) 
+potongan int NOT NULL 0 Nominal potongan member (Rp) 
+total_harga int NOT NULL - Total tagihan akhir (Rp) 
+tanggal_pesan date NOT NULL - Tanggal pesanan masuk 
+deadline date NOT NULL - Batas waktu pengerjaan 
+status_pesanan enum NOT NULL Menunggu Bahan 
+Menunggu Bahan, 
+Produksi Sablon, Selesai 
+Sablon, Siap Diambil, 
+Selesai 
+status_pembayaran enum NOT NULL DP 50% Belum Bayar, DP 50%, Lunas 
+10. Struktur Tabel Pembayaran 
+Nama Kolom Tipe Data Nullable Nilai Default Deskripsi 
+id_pembayaran int NOT NULL   Primary Key 
+id_pesanan int NOT NULL   Foreign Key 
+jenis_pembayaran enum NOT NULL DP 50% DP 50%, Pelunasan 
+metode_pembayaran varchar(50) NOT NULL Tunai Tunai / Cash, Transfer 
+Bank, QRIS, dll 
+nominal int NOT NULL   Nominal uang diterima 
+(Rp) 
+tanggal_bayar datetime NOT NULL CURRENT_TIME
+STAMP 
+Waktu kasir mencatat 
+ 
+11. Struktur Tabel Pengadaan Kaos (PO Vendor) 
+62 
+
+ 
+ 
+Nama Kolom Tipe Data Nullable Nilai Default Deskripsi 
+id_pengadaan int NOT NULL   Primary Key 
+nomor_po varchar(30) NOT NULL   Nomor PO (PO-2026-088) 
+id_pesanan int NOT NULL   Foreign Key 
+id_harga_beli int NOT NULL   Foreign Key 
+pemasok varchar(100
+) 
+NOT NULL   Nama toko/vendor supplier 
+polos mana saja 
+jumlah int NOT NULL   Jumlah pcs kaos polos 
+tanggal_pengadaan date NOT NULL   Tanggal pemesanan 
+status_pengadaan enum NOT NULL Dipesan ke Vendor Dipesan ke Vendor, Dalam 
+Pengiriman, Tiba di 
+Cabang 
+ 
+12. Struktur Tabel Invoice 
+Nama Kolom Tipe Data Nullable Nilai Default Deskripsi 
+id_invoice int NOT NULL - Primary Key 
+id_pesanan int NOT NULL - Foreign Key ke pesanan 
+nomor_invoice varchar(30) NOT NULL - Kode unik invoice (INV-2026-101) 
+tanggal_invoice date NOT NULL - Tanggal penerbitan invoice 
+file_pdf varchar(255) NULL NULL Path berkas invoice format PDF A4 
+ 
+13. Struktur Tabel Pengiriman Invoice 
+Nama Kolom Tipe Data Nullable Nilai Default Deskripsi 
+id_pengirima
+n int NOT NULL - Primary Key 
+id_invoice int NOT NULL - Foreign Key ke invoice 
+63 
+
+ 
+ 
+channel enum NOT NULL - WhatsApp, Email 
+tujuan varchar(100 ) NOT NULL - Nomor WhatsApp atau alamat email tujuan 
+status_kirim enum NOT NULL Pending Pending, Terkirim, Gagal 
+waktu_kirim datetime NULL NULL Waktu pengiriman berhasil dilakukan 
+ 
+ 
+6. Perancangan antar muka 
+a. Link Figma: 
+https://www.figma.com/design/aihg4NSSaQIGDYWfGgDOn1/PrintCraft_Master_Tug
+as?node-id=1-1&t=2Cryi406cM8vnqSL-1 
+ 
+ 
+ 
+64 

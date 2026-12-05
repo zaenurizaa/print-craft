@@ -1,0 +1,1217 @@
+ 
+ 
+SISTEM MANAJEMEN INTERNAL  
+DAN KALKULATOR HARGA CUSTOM  
+UNTUK VENDOR KONVEKSI & SABLON 
+DUTA MEDIA YOGYAKARTA 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+2026  
+
+
+ 
+Project Charter 
+ 
+Deskripsi Umum 
+ 
+ 
+ Judul Proyek 
+SISTEM MANAJEMEN INTERNAL DAN KALKULATOR HARGA 
+CUSTOM UNTUK VENDOR KONVEKSI & SABLON 
+Deskripsi Proyek PrintCraft merupakan sistem manajemen internal berbasis web 
+untuk vendor konveksi dan sablon, yang berfokus pada 
+pengelolaan operasional mulai dari perhitungan harga pesanan 
+custom, pencatatan pesanan, status pembayaran, dan piutang, 
+hingga pencatatan pengadaan kaos per pesanan dan laporan 
+keuangan per cabang. Sistem ini melayani dua jenis pengguna: 
+pengguna internal (Owner dan Admin) yang mengakses sistem 
+setelah login, serta Customer sebagai aktor eksternal yang 
+mengakses landing page secara publik tanpa login untuk mendaftar 
+sebagai member dan menerima invoice PDF melalui WhatsApp dan 
+email. 
+Pembuatan sistem ini bertujuan untuk mempercepat 
+penyusunan estimasi harga yang sebelumnya dihitung manual (dari 
+±15 menit menjadi kurang dari 2 menit), memusatkan pencatatan 
+pesanan, deadline, dan piutang agar mudah dipantau, 
+memungkinkan Owner memantau bisnis dari seluruh cabang 
+secara jarak jauh, serta mengurangi pencatatan manual melalui 
+invoice dan Work Order Print (WOP) yang dihasilkan langsung dari 
+data pesanan. 
+Output yang dihasilkan adalah aplikasi web dengan fitur: 
+autentikasi, manajemen akun, dan data cabang; master data dan 
+kalkulator harga custom; manajemen pesanan dan data customer; 
+pengadaan kaos; invoice dan WOP; landing page dan daftar 
+member; serta dashboard dan rekap laporan. Customer yang 
+terdaftar sebagai member mendapat kategori khusus dalam sistem 
+sehingga kalkulator harga dapat menerapkan potongan harga 
+secara otomatis. 
+PAGE 1 
+Deskripsi Dokumen ini merupakan project charter dari proyek 
+pengembangan sistem informasi berbasis website 
+Dipersiapkan oleh ThreadKarsa 
+Project Manager Nailah Putri Alidya 
+Kontak 089562115641 
+Alamat Perumahan Pondok Indah Bandara, Kalitirto, Teguhan, Berbah, 
+Sleman, D.I Yogyakarta 
+Tanggal 06 Oktober 2026 
+
+ 
+Biaya Proyek Rp11.700.000  
+Durasi Proyek 11 Minggu  
+(Perencanaan project = 6 minggu, 
+implementasi project = 5 minggu) 
+Tanggal Mulai 04 Oktober 2026 
+Tanggal Selesai 19 Desember 2026 
+Klien 
+ 
+Tujuan proyek 
+ 
+ 
+ 
+PAGE 2 
+Nama Klien Gus Malik, S.Pd, M.M (Owner Duta Media) 
+Kontak 083104278639 
+Alamat Jl.Kanggotan, Pleret, Jejeran, Bantul 
+- Menyediakan sistem manajemen internal berbasis web yang mengintegrasikan 
+perhitungan harga, pencatatan pesanan, pengadaan kaos, dan laporan 
+keuangan dalam satu dashboard bagi vendor konveksi dan sablon. 
+- Mempercepat estimasi harga pesanan custom dari sekitar 15 menit menjadi 
+kurang dari 2 menit melalui kalkulator otomatis berdasarkan bahan, ukuran, 
+jenis sablon, jumlah pesanan, kategori customer (member/non-member), dan 
+harga beli kaos, sehingga meminimalkan kesalahan perhitungan serta 
+menjaga margin usaha. 
+- Memusatkan pengelolaan pesanan, deadline, status pembayaran (DP/Lunas), 
+dan piutang dalam satu sistem agar lebih mudah dipantau, sekaligus mencatat 
+proses pengadaan kaos dari pihak ketiga untuk setiap pesanan. 
+- Memudahkan Owner memantau kinerja seluruh cabang melalui laporan 
+bulanan dan per cabang, dengan pembatasan akses Admin hanya pada data 
+cabangnya masing-masing. 
+- Menghasilkan invoice PDF yang dapat dikirim kepada customer melalui 
+WhatsApp dan email, serta Work Order Print (WOP) tanpa nominal harga 
+sebagai acuan produksi berdasarkan data pesanan. 
+- Menyediakan Landing Page publik sebagai media informasi usaha dan 
+pendaftaran member, dengan integrasi data customer ke sistem agar Admin 
+dapat menerapkan potongan harga member secara otomatis saat menghitung 
+estimasi pesanan. 
+
+ 
+Spesifikasi Platform Pembuatan Aplikasi 
+ 
+- Perangkat Lunak 
+kebutuhan software untuk proses pengembangan sistem meliputi sistem 
+operasi macOS (minimal Monterey atau lebih baru) pada perangkat Apple 
+Silicon atau Windows pada perangkat AMD Ryzen 3, VSCode sebagai 
+penyunting kode, XAMPP/Docker untuk server lokal, Draw.io/Visual Paradigm 
+untuk pemodelan sistem, Safari atau Google Chrome untuk pengujian browser, 
+Figma untuk perancangan antarmuka, serta layanan API pengiriman 
+WhatsApp dan email untuk pengujian pengiriman invoice.  
+- Perangkat Keras 
+kebutuhan hardware pengembang menggunakan laptop dengan prosesor 
+Apple Silicon M1 atau AMD Ryzen 3, kapasitas RAM minimal 8GB, serta 
+media penyimpanan SSD 1TB. 
+ 
+Spesifikasi Platform Implementasi Aplikasi 
+ 
+- Aplikasi PrintCraft dapat dioperasikan menggunakan layanan web hosting 
+komersial dengan ruang penyimpanan (storage) sekurang-kurangnya 5 GB 
+untuk aplikasi, basis data, serta file mockup dan invoice PDF. 
+- Sistem diakses menggunakan nama domain profesional yang terdaftar resmi 
+(tidak menggunakan domain gratisan atau alamat personal). 
+- Owner dan Admin cukup membuka sistem melalui browser di komputer atau 
+smartphone tanpa perlu mengunduh aplikasi khusus. 
+- Pengiriman invoice kepada customer memanfaatkan layanan API pihak ketiga 
+untuk WhatsApp dan email, karena customer tidak memiliki akun pada sistem. 
+- Domain yang sama dipakai untuk menayangkan Landing Page agar dapat 
+diakses publik. 
+ 
+PAGE 3 
+
+ 
+Deliverables 
+ 
+ 
+PAGE 4 
+Minggu 1 (4 Oktober – 10 Oktober) Project charter 
+Minggu 2 (11 Oktober – 17 Oktober) Rincian detail kegiatan  
+Minggu 3 (18 Oktober – 24 Oktober) Rincian jadwal  
+Minggu 4 (25 Oktober – 31 Oktober) Rincian risiko proyek  
+Minggu 5 (1 November – 7 November) Rincian biaya proyek  
+Minggu 6 (8 November – 14 November) Rincian kualitas dan komunikasi proyek  
+Minggu 7 (15 November – 21 November) Hasil analisis lengkap  
+Minggu 8 (22 November – 28 November) Hasil perancangan lengkap  
+Minggu 9 (29 November – 5 Desember) Hasil implementasi coding tahap 1  
+Minggu 10 (6 Desember – 12 Desember) Hasil implementasi coding lengkap  
+Minggu 11 (13 Desember – 19 Desember) Hasil pengujian sistem, deployment aplikasi, dan 
+dokumen evaluasi proyek  
+
+ 
+Work Breakdown Structure (WBS) 
+Metode pengembangan yang digunakan adalah Waterfall, yaitu model 
+pengembangan berurutan yang diterapkan melalui enam tahap: Perencanaan, Analisis, 
+Perancangan, Implementasi, Pengujian, dan Pengembangan. Rincian kegiatan proyek 
+dijabarkan sebagai berikut:  
+1. Perencanaan 
+1.1 Survei, Pengambilan Data, dan Pematangan Konsep 
+1.2 Penyusunan Dokumen Perencanaan Proyek (Project Charter, WBS, Jadwal, 
+Risiko, Biaya, Kualitas & Komunikasi) 
+2. Analisis 
+2.1 Analisis Sistem (PIECES, Kebutuhan Fungsional, Kebutuhan 
+Non-Fungsional) 
+3. Perancangan 
+3.1 Perancangan Sistem (Flowchart, Basis Data/ERD, Pemodelan UML) 
+3.2 Perancangan Antarmuka Sistem (UI) 
+4. Implementasi 
+4.1 Implementasi Basis Data dan Autentikasi 
+4.2 Implementasi Fitur Utama (Master Data & Kalkulator, Pesanan, Pengadaan 
+Kaos, Invoice & WOP, Integrasi API WhatsApp & Email, Dashboard & Laporan, 
+Landing Page & Daftar Member) 
+5. Pengujian 
+5.1 Pengujian Sistem (White Box dan Black Box) 
+6. Pengembangan 
+6.1 Deployment dan Evaluasi Proyek (Hosting, Domain, Pemasangan Sistem)
+PAGE 5 
+
+ 
+SUMBER : 
+[1]  Modul Materi Metodologi Proyek dan Work Breakdown Structure, Project 
+Management SI, Universitas Amikom Yogyakarta, bagian Software Engineering - 
+Waterfall. 
+[2]  PENERAPAN METODE WATERFALL PADA SISTEM INFORMASI E-RAPOR . 
+(2024). Information System Journal, 7(01), 45-55. 
+https://doi.org/10.24076/infosjournal.2024v7i01.1582   
+[3]  Wijaya, F. W., & Prawira, B. (2022). Penerapan Metode Waterfall Pada Sistem 
+Informasi Kas Kecil. Jurnal Informatika Teknologi dan Sains (Jinteks), 4(4), 335-340.  
+[4]  Ardiansah, T., & Hidayatullah, D. (2023). Penerapan metode waterfall pada 
+aplikasi reservasi lapangan futsal berbasis web. Journal of Information Technology, 
+Software Engineering and Computer Science (ITSECS), 1(1), 6-13.  
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+PAGE 6 
+
+ 
+Susunan Tim Project 
+No Nama (NIM) Peran utama 
+1 Nailah Putri Alidya 
+(24.12.3373) 
+Project Manager, System Analyst, UI Designer, 
+Quality Assurance 
+2 Ahmad Zaenuri Zafa 
+Muzaky (24.12.3197) 
+Lead Developer, Database Designer, Backend 
+dan Integrasi API, Deployment 
+ 
+PAGE 7 
+
+ 
+Milestone 
+1. Proyek: pembuatan website Sistem Manajemen Internal dan Kalkulator Harga 
+Custom untuk Vendor Konveksi & Sablon (PrintCraft). 
+2. Durasi: 11 minggu (4 Oktober – 19 Desember 2026) (Jam kerja Senin – Minggu) 
+3. Rincian milestone: berdasarkan WBS PrintCraft. 
+Tabel. 1 Milestone (Waterfall) PrintCraft 
+PAGE 8 
+No Agenda Waktu Kegiatan Hasil Penanggung 
+Jawab 
+1 Perencanaan Minggu 
+1–6: 42 
+hari (4 Okt 
+– 14 Nov 
+2026) 
+a. Survei, pengambilan data, 
+dan pematangan konsep b. 
+Penyusunan dokumen 
+perencanaan proyek 
+(Project Charter, WBS, 
+Jadwal, Risiko, Biaya, 
+Kualitas & Komunikasi) 
+Dokumen Project 
+Charter, WBS, 
+Jadwal, Risiko, 
+Biaya, Kualitas & 
+Komunikasi 
+Project 
+Manager 
+2 Analisis Minggu 7: 
+7 hari (15 
+Nov – 21 
+Nov 2026) 
+a. Analisis sistem (PIECES, 
+kebutuhan fungsional, 
+kebutuhan non-fungsional) 
+Dokumen hasil 
+analisis lengkap 
+Tim Analyst (2 
+orang) 
+3 Perancangan Minggu 8: 
+7 hari (22 
+Nov – 28 
+Nov 2026) 
+a. Perancangan sistem 
+(Flowchart, ERD, UML) b. 
+Perancangan antarmuka 
+website (UI/UX) 
+Dokumen 
+perancangan 
+lengkap 
+(Flowchart, ERD, 
+UML, Mockup) 
+Tim Analyst & 
+UI Designer (2 
+orang) 
+4 Implementasi Minggu 
+9–10: 14 
+hari (29 
+Nov – 12 
+Des 2026) 
+a. Implementasi basis data 
+dan autentikasi b. 
+Implementasi coding 
+website (Master Data & 
+Kalkulator, Pesanan, 
+Pengadaan Kaos, Invoice & 
+WOP, Integrasi API 
+WhatsApp & Email, 
+Dashboard & Laporan, 
+Landing Page & Daftar 
+Member) 
+Website 
+PrintCraft 
+berjalan lengkap 
+Tim Developer 
+(2 orang) 
+
+ 
+ 
+Tabel CPM 
+Tabel 2 CPM 
+ 
+PAGE 9 
+5 Pengujian Minggu 11: 
+4 hari (13 
+Des – 16 
+Des 2026) 
+a. Pengujian website (White 
+Box dan Black Box) 
+Dokumen hasil 
+pengujian 
+lengkap 
+Tim QA (2 
+orang) 
+6 Pengembangan Minggu 11: 
+3 hari (17 
+Des – 19 
+Des 2026) 
+a. Deployment dan evaluasi 
+proyek (hosting, domain, 
+pemasangan website) 
+Website berjalan 
+di hosting dan 
+dokumen 
+evaluasi proyek 
+Developer & 
+Project 
+Manager 
+Simbol Kegiatan (WBS) Kegiatan 
+Pendahulu 
+Durasi Normal 
+(hari) 
+A Perencanaan: Survei, Pengambilan Data, 
+dan Pematangan Konsep (1.1) 
+– 7 
+B Perencanaan: Penyusunan Dokumen 
+Perencanaan Proyek (1.2) 
+A 35 
+C Analisis Sistem (2.1) B 7 
+D Perancangan Sistem – Flowchart, ERD, UML 
+(3.1) 
+C 5 
+E Perancangan Antarmuka Website – UI/UX 
+(3.2) 
+C 2 
+F Implementasi Basis Data dan Autentikasi 
+(4.1) 
+D, E 3 
+G Implementasi Coding Website (4.2) F 11 
+H Pengujian Website – White Box dan Black 
+Box (5.1) 
+G 4 
+I Pengembangan – Deployment dan Evaluasi 
+(6.1) 
+H 3 
+
+ 
+Diagram Network 
+ 
+ 
+ 
+ 
+Rincian Jalur: 
+1. A → B → C → D → F → G → H → I = 7+35+7+5+3+11+4+3 = 75 hari 
+2. A → B → C → E → F → G → H → I = 7+35+7+2+3+11+4+3 = 72 hari 
+  Durasi CPM menunjukkan total durasi aktivitas berdasarkan hubungan ketergantungan antarpekerjaan. 
+Sementara itu, jadwal milestone menunjukkan alokasi waktu pelaksanaan proyek berdasarkan kalender selama 11 minggu. 
+Perbedaan keduanya perlu diperhatikan karena beberapa aktivitas dapat memiliki alokasi waktu dan pelaksanaan yang 
+disesuaikan dengan jadwal proyek.  
+Proyek memiliki: 9 aktivitas, 9 node, 2 jalur 
+PAGE 10 
+
+
+ 
+Jalur Kritis: 
+● Jalur terlama: A → B → C → D → F → G → H → I = 75 hari (10 minggu 5 hari). 
+● Aktivitas yang tidak boleh ditunda: A, B, C, D, F, G, H, I 
+● E (Perancangan Antarmuka Website) memiliki slack = 3 hari, boleh mundur maksimal 3 hari tanpa 
+menunda proyek 
+Berdasarkan perhitungan CPM, jalur kritis proyek adalah A → B → C → D → F → G → H → I dengan total durasi 
+aktivitas 75 hari. Aktivitas tersebut merupakan rangkaian pekerjaan yang menentukan penyelesaian proyek. 
+Sementara itu, jadwal pelaksanaan proyek disusun dalam kalender 11 minggu, yaitu 4 Oktober sampai 19 Desember 
+2026.  
+PAGE 11 
+
+ 
+Manajemen Risiko 
+Tabel 3. Bobot Likelihood dan Impact 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+PAGE 12 
+Bobot Skala Likelihood (L) Impact (I) 
+1 Sangat 
+rendah 
+Hampir tidak mungkin 
+terjadi 
+Dampak kecil 
+2 Rendah Kadang terjadi Dampak kecil pada biaya, waktu, dan 
+kualitas 
+3 Sedang Mungkin tidak terjadi Dampak sedang pada biaya, waktu, dan 
+kualitas 
+4 Tinggi Sangat mungkin terjadi Dampak substansial pada biaya, waktu, 
+dan kualitas 
+5 Sangat 
+tinggi 
+Hampir pasti terjadi Mengancam kesuksesan proyek 
+
+ 
+Tabel 4. Manajemen Resiko 
+PAGE 13 
+No Kegiatan 
+Jadwal Analisis Risiko Manajemen Risiko 
+Lama 
+waktu 
+(hari) 
+Total Waktu 
+Pembuatan 
+(hari) 
+Daftar Risiko 
+Estimasi Risiko 
+Evaluasi 
+Risiko 
+(Ranking) 
+Perencanaan Risiko Pengendalian Risiko PIC Bobot 
+Likelihood 
+(L) 
+Bobot 
+Impact 
+(I) 
+Bobot 
+Risk (L x 
+I) 
+PERENCANAAN 
+1 
+1.1 Survei, 
+Pengambilan Data, 
+dan Pematangan 
+Konsep 
+7 42 
+Data operasional Duta Media 
+(harga, bahan, ukuran, jenis 
+sablon) belum lengkap setelah 
+survei dan wawancara 
+3 3 9 13 
+Mitigasi: menyiapkan daftar 
+data yang dibutuhkan sebelum 
+survei dan menjadwalkan 
+survei lanjutan bila data kurang 
+Data yang diterima 
+dikonfirmasi ke Owner secara 
+tertulis lewat WhatsApp dan 
+dicatat pada hasil survei 
+Nailah 
+Lingkup atau alur sistem 
+berubah setelah Project Charter 
+disepakati 
+4 4 16 1 
+Mitigasi: lingkup pada Project 
+Charter disetujui Owner; setiap 
+perubahan dicatat sebagai 
+permintaan perubahan 
+Dampak perubahan terhadap 
+jadwal dan biaya dinilai lebih 
+dulu sebelum perubahan 
+diterima 
+Nailah 
+Owner membandingkan 
+PrintCraft dengan website kasir 
+umum sehingga ragu memakai 
+sistem 
+2 3 6 19 
+Acceptance: bila terjadi, 
+keunggulan kalkulator custom 
+dan pengadaan kaos per 
+pesanan dijelaskan ke Owner 
+Tanggapan Owner dicatat 
+pada setiap pertemuan 
+komunikasi 
+Nailah 
+2 
+1.2 Penyusunan 
+Dokumen 
+Perencanaan 
+Proyek 
+35  35  
+Ada fitur atau pekerjaan yang 
+belum masuk WBS atau jadwal 
+tidak realistis 
+3 4 12 7 
+Mitigasi: WBS dan CPM 
+dicocokkan dengan daftar fitur 
+Project Charter sebelum 
+difiksasi 
+WBS dan jadwal ditinjau 
+ulang pada awal setiap tahap 
+Waterfall 
+Nailah 
+Biaya aktual (hosting, domain, 
+API WhatsApp dan email) 
+melebihi anggaran proyek 
+sebesar Rp11.700.000. 
+3 3 9 14 
+Mitigasi: biaya hosting, domain, 
+dan API dimasukkan ke rincian 
+biaya dan harga penyedia 
+dibandingkan lebih dulu 
+Realisasi biaya dicatat tiap 
+tahap dan dibandingkan 
+dengan anggaran yang telah 
+ditetapkan 
+Nailah 
+Komunikasi dengan Owner 
+tidak teratur sehingga umpan 
+balik terlambat 
+2 4 8 18 
+Mitigasi: kanal dan jadwal 
+komunikasi ditetapkan pada 
+rencana komunikasi 
+Hasil setiap tahap dikirim ke 
+Owner dan tanggapannya 
+dicatat 
+Nailah 
+ANALISIS 
+3 2.1 Analisis Sistem 7 7 
+Aturan perhitungan harga 
+custom (bahan, ukuran, jenis 
+sablon, jumlah, harga beli kaos) 
+belum terdefinisi jelas 
+3 5 15 5 
+Mitigasi: mengumpulkan contoh 
+perhitungan manual Duta 
+Media dan menyusun rumus 
+bersama Owner 
+Rumus divalidasi dengan 
+sampel pesanan nyata 
+sebelum ditetapkan sebagai 
+kebutuhan fungsional 
+Nailah 
+Kebutuhan fungsional dan 
+non-fungsional ambigu; target 
+non-fungsional belum disepakati 
+klien 
+3 3 9 15 
+Mitigasi: daftar kebutuhan dan 
+target non-fungsional 
+dikonfirmasi ke Owner 
+Daftar kebutuhan ditinjau 
+kedua anggota tim sebelum 
+perancangan dimulai 
+Nailah 
+ 
+ 
+ 
+PERANCANGAN 
+
+ 
+PAGE 14 
+No Kegiatan 
+Jadwal Analisis Risiko Manajemen Risiko 
+Lama 
+waktu 
+(hari) 
+Total Waktu 
+Pembuatan 
+(hari) 
+Daftar Risiko 
+Estimasi Risiko 
+Evaluasi 
+Risiko 
+(Ranking) 
+Perencanaan Risiko Pengendalian Risiko PIC Bobot 
+Likelihood 
+(L) 
+Bobot 
+Impact 
+(I) 
+Bobot 
+Risk (L x 
+I) 
+4 
+3.1 Perancangan 
+Sistem (Flowchart, 
+ERD, UML) 
+5 7 
+Flowchart atau ERD tidak 
+sesuai proses bisnis Duta 
+Media sehingga diagram lain 
+ikut keliru 
+3 4 12 8 
+Mitigasi: flowchart dan ERD 
+disusun dari hasil survei dan 
+analisis kebutuhan; entitas 
+dipetakan dari kebutuhan 
+fungsional 
+Flowchart dan ERD 
+dikonfirmasi ke Owner serta 
+ditinjau Lead Developer 
+sebelum pemodelan UML 
+dimulai 
+Nailah, 
+Zaky 
+Diagram UML tidak konsisten 
+dengan flowchart dan ERD 2 3 6 20 
+Mitigasi: istilah dan alur diacu 
+dari flowchart dan ERD yang 
+sudah final 
+Pemeriksaan silang 
+antardiagram oleh kedua 
+anggota tim 
+Nailah, 
+Zaky 
+5 
+3.2 Perancangan 
+Antarmuka Website 
+(UI) 
+2 2 
+Rancangan antarmuka sulit 
+dipahami pengguna awam di 
+Duta Media 
+3 4 12 9 
+Mitigasi: rancangan dibuat 
+sederhana dengan alur input 
+singkat dan istilah usaha (DP, 
+Lunas, piutang) 
+Rancangan diperlihatkan ke 
+Owner dan Admin sebelum 
+implementasi 
+Nailah 
+IMPLEMENTASI 
+6 
+4.1 Implementasi 
+Basis Data dan 
+Autentikasi 
+3 14 
+Skema basis data berubah saat 
+pengerjaan kode sehingga tabel 
+harus disesuaikan 
+3 3 9 16 
+Mitigasi: implementasi 
+mengikuti ERD yang sudah 
+ditinjau 
+Setiap perubahan skema 
+dicatat dan modul terkait diuji 
+ulang 
+Zaky 
+Data website (harga beli, 
+margin, keuangan, pelanggan) 
+bocor karena autentikasi atau 
+penyimpanan password lemah 
+2 5 10 12 
+Avoidance: password disimpan 
+ter-hash dan sesi berakhir 
+otomatis bila tidak aktif; hak 
+akses per peran diterapkan 
+sejak awal 
+Kode autentikasi diperiksa 
+pada pengujian white box; 
+akses Admin dan Owner diuji 
+pada pengujian black box 
+Zaky 
+7 4.2 Implementasi Coding Website 11 11 
+Hasil kalkulator harga berbeda 
+dari perhitungan manual atau 
+master data tidak diperbarui 
+sehingga estimasi tidak sesuai 
+harga aktual 
+3 5 15 6 
+Mitigasi: rumus mengikuti hasil 
+analisis yang sudah divalidasi 
+Owner; master data mudah 
+diubah dan riwayat harga beli 
+disimpan 
+Hasil kalkulator dibandingkan 
+dengan sampel perhitungan 
+manual; data master dicek 
+bersama Admin saat 
+pengujian 
+Zaky 
+Layanan API WhatsApp atau 
+email gagal, berubah, atau 
+berbayar sehingga invoice tidak 
+terkirim 
+4 4 16 2 
+Transference dan mitigasi: 
+pengiriman diserahkan ke 
+penyedia API pihak ketiga; opsi 
+unduh dan cetak invoice PDF 
+manual disediakan sebagai 
+cadangan 
+Status kirim dicatat dan uji 
+pengiriman dilakukan 
+sebelum pengujian website 
+Zaky 
+Keterlambatan implementasi 
+coding website (jalur kritis) 
+menunda seluruh proyek 
+4 4 16 3 
+Mitigasi: fitur inti (kalkulator dan 
+pesanan) dikerjakan lebih dulu 
+dan kerangka kode disiapkan 
+lebih awal 
+Progres dipantau harian; hari 
+kerja Senin–Minggu 
+dimanfaatkan bila tertinggal 
+Zaky 
+PENGUJIAN 
+
+ 
+ 
+Tabel 5. Ringkasan Tingkat Risiko 
+ 
+ 
+ 
+ 
+ 
+PAGE 15 
+No Kegiatan 
+Jadwal Analisis Risiko Manajemen Risiko 
+Lama 
+waktu 
+(hari) 
+Total Waktu 
+Pembuatan 
+(hari) 
+Daftar Risiko 
+Estimasi Risiko 
+Evaluasi 
+Risiko 
+(Ranking) 
+Perencanaan Risiko Pengendalian Risiko PIC Bobot 
+Likelihood 
+(L) 
+Bobot 
+Impact 
+(I) 
+Bobot 
+Risk (L x 
+I) 
+8 
+5.1 Pengujian 
+Website (White Box 
+dan Black Box) 
+4 4 
+Bug baru ditemukan di akhir 
+tahap sehingga perbaikan 
+melebihi alokasi waktu 
+4 4 16 4 
+Mitigasi: pemeriksaan kode 
+(white box) ringan dilakukan 
+sejak implementasi 
+Bug dikelompokkan menurut 
+tingkat keparahan dan 
+perbaikan kritis dikerjakan 
+lebih dulu 
+Nailah, 
+Zaky 
+Skenario uji tidak mencakup 
+alur nyata Duta Media 3 3 9 17 Mitigasi: skenario uji disusun dari alur pesanan hasil survei Skenario ditinjau Owner atau Admin sebelum pengujian dimulai Nailah 
+PENGEMBANGAN 
+9 6.1 Deployment dan Evaluasi Proyek 3 3 
+Pembelian atau aktivasi hosting 
+dan domain terlambat atau 
+konfigurasi hosting berbeda 
+dengan server lokal 
+3 4 12 10 
+Mitigasi: hosting dan domain 
+dipesan pada Minggu 10; 
+pemasangan percobaan 
+dilakukan lebih awal dan versi 
+PHP serta basis data 
+disamakan 
+Status aktivasi dicek tiap hari; 
+pemasangan diuji ulang 
+dengan daftar periksa 
+sebelum diserahkan 
+Zaky 
+Pengguna belum terbiasa 
+dengan website digital sehingga 
+pencatatan manual berlanjut 
+dan data tidak lengkap 
+4 3 12 11 
+Mitigasi: panduan penggunaan, 
+SOP pencatatan baru, dan 
+masa transisi paralel disiapkan 
+Pemakaian Admin dicatat 
+pada evaluasi proyek Nailah 
+Tingkat Rentang Jumlah risiko 
+Tinggi 15 - 25 6 
+Sedang 8 - 12 12 
+Rendah 1 - 6 2 
+Total 20 
+
+ 
+Manajemen Biaya Proyek 
+Proyek pembuatan sistem manajemen internal dan kalkulator harga custom berbasis web 
+(PrintCraft) untuk vendor konveksi dan sablon Duta Media Yogyakarta, dengan rincian sebagai 
+berikut: 
+1. Harga aplikasi: Minimal Rp11.115.000, maksimal Rp12.870.000.  
+2. Lama pengerjaan aktivitas yang diperhitungkan dalam estimasi biaya adalah 25 hari 
+kerja. Durasi tersebut merupakan akumulasi waktu pengerjaan aktivitas yang 
+dihitung dalam rincian biaya proyek, sedangkan keseluruhan jadwal proyek 
+berlangsung selama 11 minggu, termasuk tahapan perencanaan dan penyusunan 
+dokumen proyek.  
+3. Lama revisi/perbaikan: 2 hari Perbaikan dialokasikan waktunya tersendiri di luar 
+pengerjaan proyek utama. Waktu yang dialokasikan untuk memperbaiki masukan 
+dari klien adalah 2 hari setelah pelaksanaan pertemuan dengan klien. 
+4. Fitur: 
+a. Autentikasi, manajemen akun, dan data cabang 
+b. Master data dan kalkulator harga custom 
+c. Manajemen pesanan dan data customer 
+d. Pengadaan kaos 
+e. Invoice dan Work Order Print (WOP) 
+f. Landing page dan daftar member 
+g. Dashboard dan rekap laporan 
+5. Rincian aktivitas: 
+a.  Perencanaan: survei, pengambilan data, dan pematangan konsep; 
+penyusunan dokumen perencanaan proyek 
+b. Analisis: analisis sistem (SWOT, kebutuhan fungsional, kebutuhan 
+non-fungsional) 
+PAGE 16 
+
+ 
+c. Perancangan: perancangan sistem (Flowchart, ERD, UML) dan 
+perancangan antarmuka sistem (UI/UX) 
+d.  Implementasi: implementasi basis data dan autentikasi; implementasi 
+coding seluruh   fitur utama termasuk integrasi API WhatsApp dan 
+emai 
+e. Pengujian: pengujian sistem (White Box dan Black Box) 
+f. Pengembangan: deployment dan evaluasi proyek (hosting, domain, 
+pemasangan sistem) 
+6. Pengeluaran biaya: Perencanaan, analisis, perancangan, implementasi, pengujian, 
+pengembangan, biaya lain-lain (maintenance/perbaikan aplikasi), keuntungan 10% 
+dari nilai proyek, dan pajak 10% dari nilai proyek. 
+7.  Keuntungan 10% dari nilai proyek, pajak 10% dari nilai proyek 
+8.  Jumlah tenaga kerja (sesuai peran): 
+a. Project Manager: 1 orang 
+b. System Analyst & UI Designer: 1 orang 
+c. Lead Developer & Database Designer: 1 orang 
+d. Quality Assurance: 1 orang 
+PAGE 17 
+
+ 
+9.  Rincian biaya 
+Estimasi memakai metode Definitive Estimate, yaitu perkiraan definitif berdasarkan rincian WBS  dengan akurasi -5% hingga +10%. 
+ 
+Tabel 7 Rincian Biaya Proyek 
+PAGE 18 
+WBS / 
+Simbol 
+Kegiatan 
+ 
+Nama Kegiatan / Task 
+Lama 
+Pengerjaan 
+ (hari) 
+Tarif 
+Tenaga 
+ Kerja (Rp) 
+Jumlah 
+Tenaga 
+ Kerja 
+Total per 
+ Kegiatan / Task 
+(Rp) 
+Perencanaan 4   
+1.1 Survei, Pengambilan Data, dan Pematangan Konsep 2 350.000 1 700.000 
+1.2 Penyusunan Dokumen Perencanaan Proyek (Project 
+Charter, WBS, Jadwal, Risiko, Biaya, Kualitas & 
+Komunikasi) 
+2 350.000 1 700.000 
+Analisis 2    
+2.1 Analisis Sistem (PIECES, Kebutuhan Fungsional, 
+Kebutuhan Non-Fungsional) 
+2 300.000 1 600.000 
+Perancangan 7    
+3.1 Perancangan Sistem (Flowchart, Basis Data/ERD, 
+Pemodelan UML) 
+4 275.000 1 1.100.000 
+3.2 Perancangan Antarmuka Sistem (UI/UX) 3 250.000 1 750.000 
+Implementasi 7   
+4.1 Implementasi Basis Data dan Autentikasi 2 275.000 2 1.100.000 
+4.2 Implementasi Fitur Utama (Master Data & Kalkulator, 
+Pesanan, Pengadaan Kaos, Invoice & WOP, Integrasi API 
+WhatsApp & Email, Dashboard & Laporan, Landing Page & 
+Daftar Member) 
+5 275.000 2 2.750.000 
+Pengujian 3   
+5.1 Pengujian Sistem (White Box dan Black Box) 3 200.000 2 1.200.000 
+
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+PAGE 19 
+WBS / 
+Simbol 
+Kegiatan 
+ 
+Nama Kegiatan / Task 
+Lama 
+Pengerjaan 
+ (hari) 
+Tarif 
+Tenaga 
+ Kerja (Rp) 
+Jumlah 
+Tenaga 
+ Kerja 
+Total per 
+ Kegiatan / Task 
+(Rp) 
+Pengembangan 2   
+6.1 Deployment dan Evaluasi Proyek (Hosting, Domain, 
+Pemasangan Sistem) 
+2 275.000 1 
+Rp550.000 
+  Subtotal Tenaga Kerja       Rp9.450.000  
+ Biaya Lain-lain   
+ Perbaikan Aplikasi (Maintenance) Rp300.000  
+ Total   Rp9.750.000  
+ Keuntungan (10%)  Rp975.000  
+ Pajak (10%)  Rp975.000  
+ TOTAL BIAYA PROYEK  Rp11.700.000  
+Batas Persentase Nilai (Rp) 
+Batas bawah −5% Rp11.115.000  
+Estimasi 0% Rp11.700.000  
+Batas atas +10% Rp12.870.000  
+
+ 
+Manajemen Kualitas dan Komunikasi Proyek 
+1. Kualitas Proyek 
+a. Pengelolaan kualitas pada pengerjaan proyek PrintCraft dilakukan melalui tiga pendekatan utama: 
+1. Menetapkan standar kualitas produk yang akan dihasilkan sesuai kebutuhan klien (Duta Media Yogyakarta) sejak awal 
+perencanaan 
+2. Melakukan evaluasi dan pengujian produk secara menyeluruh sebelum diserahkan kepada Owner sebagai klien 
+3. Memantau perkembangan pengerjaan secara berkala pada setiap tahap Waterfall agar kualitas tetap terjaga di setiap 
+tahapan 
+b. Kualitas yang melekat pada produk hasil proyek PrintCraft antara lain: 
+a. Akurasi kalkulator harga  
+Hasil perhitungan estimasi harga custom sesuai dengan rumus yang divalidasi Owner, sehingga meminimalkan 
+kesalahan margin usaha 
+b. Keamanan data 
+Autentikasi berbasis peran (Owner/Admin) dengan password ter-hash dan pembatasan akses sesuai cabang 
+masing-masing 
+c. Kemudahan penggunaan  
+Antarmuka dirancang sederhana dengan istilah usaha yang familiar (DP, Lunas, piutang) agar Admin dan Owner dapat 
+menggunakannya tanpa pelatihan panjang 
+d. Ketersediaan layanan  
+Sistem dapat diakses melalui browser di komputer maupun smartphone tanpa instalasi aplikasi tambahan 
+e. Kelengkapan output 
+Sistem menghasilkan invoice PDF dan Work Order Print (WOP) yang dapat dikirim melalui WhatsApp dan email secara 
+otomatis 
+PAGE 20 
+
+ 
+2. Komunikasi Proyek 
+Strategi komunikasi untuk pengerjaan produk pada proyek PrintCraft dijabarkan pada Tabel 8. Tabel 8. Strategi Komunikasi Pengerjaan 
+Produk pada Proyek PrintCraft  
+Tabel 8. Strategi Komunikasi Pengerjaan Produk pada Proyek PrintCraft. 
+PAGE 21 
+Kegiatan Stakeholder Dokumen yang 
+Dibutuhkan 
+Tanggal 
+Penyerahan 
+Dokumen 
+Cara 
+Penyerahan 
+Dokumen 
+Penanggung 
+Jawab 
+Perencanaan 
+Survei dan Pengambilan Data Gus Malik 
+(Owner Duta 
+Media) 
+Daftar pertanyaan 
+survei, daftar 
+kebutuhan data 
+operasional 
+(harga bahan, 
+ukuran, jenis 
+sablon) 
+4–5 Oktober 
+2026 
+Kunjungan 
+langsung ke 
+lokasi Duta 
+Media, Bantul 
+Nailah (PM) 
+Pematangan Konsep Seluruh Tim 
+ThreadKarsa 
+Dokumen Project 
+Charter, WBS 
+awal 
+6 Oktober 
+2026 
+Diskusi internal 
+tim via 
+WhatsApp/tatap 
+muka 
+Nailah (PM) 
+Penyusunan Dokumen 
+Perencanaan 
+Seluruh Tim 
+ThreadKarsa 
+Dokumen WBS, 
+Jadwal, Risiko, 
+Biaya, Kualitas & 
+Komunikasi 
+4 Oktober – 
+14 November 
+2026 
+Dibagikan 
+melalui Google 
+Drive tim 
+Nailah (PM) 
+Analisis 
+
+ 
+PAGE 22 
+Kegiatan Stakeholder Dokumen yang 
+Dibutuhkan 
+Tanggal 
+Penyerahan 
+Dokumen 
+Cara 
+Penyerahan 
+Dokumen 
+Penanggung 
+Jawab 
+Analisis Sistem Gus Malik 
+(Owner), 
+Seluruh Tim 
+Dokumen hasil 
+analisis (PIECES, 
+kebutuhan 
+fungsional & 
+non-fungsional), 
+rumus kalkulator 
+harga yang 
+divalidasi Owner 
+15–21 
+November 
+2026 
+Dikirim ke Owner 
+via WhatsApp 
+untuk konfirmasi; 
+salinan disimpan 
+di Google Drive 
+Nailah (PM) 
+Perancangan 
+Perancangan Sistem Seluruh Tim 
+ThreadKarsa 
+Dokumen 
+Flowchart, ERD, 
+Diagram UML 
+22–26 
+November 
+2026 
+Dibagikan 
+melalui Google 
+Drive; ditinjau 
+Owner dan Lead 
+Developer 
+Nailah (PM), 
+Zaky (Dev) 
+Perancangan Antarmuka 
+(UI/UX) 
+Seluruh Tim 
+ThreadKarsa  
+File mockup 
+UI/UX (Figma) 
+27–28 
+November 
+2026 
+Review internal 
+tim via Google 
+Drive  
+Nailah (PM) 
+Implementasi 
+Implementasi Basis Data dan 
+Autentikasi 
+Zaky (Dev) Skema database 
+final, kode 
+autentikasi 
+29 November 
+– 1 
+Desember 
+2026 
+Review internal 
+tim via Google 
+Drive 
+Zaky (Dev) 
+
+ 
+ 
+PAGE 23 
+Kegiatan Stakeholder Dokumen yang 
+Dibutuhkan 
+Tanggal 
+Penyerahan 
+Dokumen 
+Cara 
+Penyerahan 
+Dokumen 
+Penanggung 
+Jawab 
+Implementasi Fitur Utama Zaky (Dev), 
+Nailah (QA) 
+Build aplikasi, 
+dokumentasi 
+progres fitur 
+2–12 
+Desember 
+2026 
+Update progres 
+harian 
+dikomunikasikan 
+via WhatsApp 
+grup tim 
+Zaky (Dev) 
+Pengujian 
+Pengujian White Box Nailah (QA), 
+Zaky (Dev) 
+Dokumen hasil 
+pengujian White 
+Box 
+13–14 
+Desember 
+2026 
+Dibagikan ke 
+seluruh tim via 
+Google Drive 
+Nailah (QA) 
+Pengujian Black Box Nailah (QA), 
+Gus Malik 
+(Owner), 
+Admin Duta 
+Media 
+Dokumen hasil 
+pengujian Black 
+Box, skenario uji 
+15–16 
+Desember 
+2026 
+Pengujian 
+dilakukan 
+langsung 
+bersama 
+Owner/Admin; 
+dokumen dikirim 
+via WhatsApp 
+Nailah (QA) 
+Pengembangan 
+Deployment dan Evaluasi Gus Malik 
+(Owner Duta 
+Media) 
+Laporan 
+deployment, 
+dokumen evaluasi 
+proyek, panduan 
+penggunaan 
+sistem 
+17–19 
+Desember 
+2026 
+Penyerahan 
+sistem secara 
+langsung ke 
+Owner; dokumen 
+dikirim via 
+WhatsApp dan 
+email 
+Zaky (Dev), 
+Nailah (PM) 
+
+ 
+PROJECT TRACKER :  
+ 
+ 
+PAGE 24 
+Minggu Kegiatan Status Capaian Output (%) 
+Kontribusi (%) 
+Nailah (24.12.3373) Zaky (24.12.3197) 
+2 Project Charter Done 100% 50% 50% 
+3 Work Breakdown Structure (WBS) Done 100% 50% 50% 
+4 Penjadwalan Proyek Done 100% 50% 50% 
+5 Manajemen Risiko Done 100% 50% 50% 
+6 Manajemen Biaya Done 100% 50% 50% 
+7 
+Manajemen Kualitas dan Manajemen 
+Komunikasi Proyek  
+Done 100% 50% 50% 
+8      
+9      
+10      
+11      
+12      
+13      
