@@ -13,7 +13,7 @@
             <a href="{{ route('master.index', ['tab' => $key]) }}"
                class="h-8 px-4 inline-flex items-center rounded-full text-[13px] font-semibold transition-all
                       {{ $tab === $key
-                          ? 'bg-[#1e1b2e] text-white shadow-sm'
+                          ? 'bg-gray-900 text-white shadow-sm'
                           : 'bg-white border border-gray-200 text-gray-600 hover:bg-gray-50' }}">
                 {{ $label }}
             </a>

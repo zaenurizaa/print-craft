@@ -2,7 +2,7 @@
 _Steering permanen: berlaku untuk semua sesi Kiro di workspace ini._
 
 ## 1. Color, Surface & Depth
-- Background: off-white `#FAF9F7` (canvas), raised cards `#FFFFFF`; dark sidebar `#1E1B2E`.
+- Background: off-white `#FAF9F7` (canvas), raised cards `#FFFFFF`; dark sidebar `#18181B` (zinc-900).
 - Hindari pure white `#FFF` di body, pure black `#000`, neon glow, radial gradient blob di belakang konten.
 - Satu accent: Violet `#7C3AED` (hover `#6D28D9`, soft `#EDE9FE`).
 - Depth hanya dari hairline border `1px rgba(0,0,0,0.07)` + surface step, bukan box-shadow besar.

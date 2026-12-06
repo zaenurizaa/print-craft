@@ -120,7 +120,7 @@ class AuthController extends Controller
         }
 
         // Sesuai RPL.pdf 4.3.1: pesan netral meskipun username tidak ditemukan
-        return back()
+        return redirect()->route('password.request')
             ->with('status', 'Jika akun terdaftar, tautan reset kata sandi (berlaku 60 menit) telah dikirim ke email Anda.');
     }
 
