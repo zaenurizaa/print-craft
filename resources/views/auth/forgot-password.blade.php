@@ -9,7 +9,7 @@
     <link href="https://fonts.googleapis.com/css2?family=Manrope:wght@700&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
     @vite(['resources/css/app.css'])
 </head>
-<body class="min-h-screen bg-[#faf9f7] font-sans text-gray-900 antialiased flex items-center justify-center p-6">
+<body class="min-h-screen font-sans antialiased flex items-center justify-center p-6" style="background:var(--color-canvas); color:var(--color-text-primary)">
 
     <div class="w-full max-w-sm">
 
@@ -31,8 +31,10 @@
         </p>
 
         @if(session('status'))
-            <div class="mb-6 rounded-xl bg-gray-100 border border-gray-200 px-4 py-3 text-[13px] text-gray-700">
-                {{ session('status') }}
+            <div class="mb-6 flex items-center gap-3 rounded-xl px-4 py-3 text-[13px] font-medium text-white shadow-sm"
+                 style="background:var(--color-surface-inverse); border:1px solid rgba(167, 139, 250, 0.35)">
+                <span class="w-2 h-2 rounded-full shrink-0" style="background:#34d399"></span>
+                <span>{{ session('status') }}</span>
             </div>
         @endif
 

@@ -71,7 +71,7 @@
             <a href="{{ route('pesanan.index', array_merge(request()->except('status_pembayaran','page'), ['status_pembayaran'=>$p['val']])) }}"
                class="inline-flex items-center gap-1.5 h-7 px-3 rounded-full text-[12px] font-semibold transition-all
                       {{ $statusBayar === $p['val']
-                          ? 'bg-gray-900 text-white shadow-sm'
+                          ? 'bg-[#7c3aed] text-white'
                           : 'bg-gray-100 text-gray-600 hover:bg-gray-200' }}">
                 {{ $p['label'] }}
                 @if($p['val'] === '' && $pesanans->total() > 0)

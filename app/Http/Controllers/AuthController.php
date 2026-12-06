@@ -64,7 +64,12 @@ class AuthController extends Controller
         Auth::login($akun, $request->boolean('remember'));
         $request->session()->regenerate();
 
-        return redirect()->intended(route('dashboard'))
+        $intended = $request->session()->pull('url.intended');
+        $target = ($intended && rtrim($intended, '/') !== rtrim(url('/'), '/'))
+            ? $intended
+            : route('dashboard');
+
+        return redirect($target)
             ->with('success', "Selamat datang kembali, {$akun->nama}!");
     }
 

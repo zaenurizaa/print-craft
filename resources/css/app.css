@@ -3,79 +3,67 @@
 @source '../../vendor/laravel/framework/src/Illuminate/Pagination/resources/views/*.blade.php';
 @source '../../storage/framework/views/*.php';
 
-/* ─── Design Tokens (PrintCraft violet, adapted from Tend teal) ─── */
+/* ─── Design Tokens (PrintCraft Violet — adapted from Tend Design System) ─── */
 @theme {
-    /* Fonts */
-    --font-sans:    'Inter', ui-sans-serif, system-ui, sans-serif;
-    --font-display: 'Manrope', 'Inter', ui-sans-serif, sans-serif;
+    /* Fonts (Plus Jakarta Sans + Manrope + JetBrains Mono) */
+    --font-sans:    'Plus Jakarta Sans', ui-sans-serif, system-ui, sans-serif;
+    --font-display: 'Manrope', 'Plus Jakarta Sans', ui-sans-serif, sans-serif;
     --font-mono:    'JetBrains Mono', ui-monospace, monospace;
 
-    /* Canvas & surfaces */
-    --color-canvas:         #f5f3ff;   /* off-white with violet tint (like Tend #f4f7f5) */
-    --color-surface-base:   #ffffff;
-    --color-surface-subtle: #faf9ff;
-    --color-surface-muted:  #ede9fe;   /* violet-100 — active pills, row hover */
-    --color-surface-brand:  #5b21b6;   /* deep violet — sidebar, primary buttons */
+    /* Canvas & Surfaces */
+    --color-canvas:              #f6f4fa;
+    --color-surface-canvas:      #f6f4fa;
+    --color-surface-base:        #ffffff;
+    --color-surface-subtle:      #fbfafd;
+    --color-surface-muted:       #ede9fe;
+    --color-surface-brand:       #7c3aed;
     --color-surface-brand-hover: #6d28d9;
-    --color-surface-inverse: #1e1b4b;  /* darkest indigo — dark tooltips */
+    --color-surface-inverse:     #2e1065;
 
     /* Text */
     --color-text-primary:   #1e1b4b;
-    --color-text-secondary: #5b5b8a;
-    --color-text-brand:     #6d28d9;
+    --color-text-secondary: #5b5278;
+    --color-text-brand:     #7c3aed;
     --color-text-inverse:   #f5f3ff;
-    --color-text-muted:     #9ca3af;
+    --color-text-muted:     #8b81a3;
 
-    /* Brand accent */
+    /* Brand Accent (SRS 5.1.1 Vibrant Violet) */
     --color-brand:          #7c3aed;
     --color-brand-hover:    #6d28d9;
     --color-brand-soft:     #ede9fe;
-    --color-brand-deep:     #5b21b6;
+    --color-brand-deep:     #6d28d9;
 
-    /* Semantic status */
-    --color-status-success: #059669;
-    --color-status-warning: #d97706;
+    /* Semantic Status */
+    --color-status-success: #16a34a;
+    --color-status-warning: #b45309;
     --color-status-danger:  #dc2626;
     --color-status-info:    #2563eb;
 
-    /* Borders */
-    --color-border:         rgba(109, 40, 217, 0.08);
-    --color-border-strong:  rgba(109, 40, 217, 0.18);
+    /* Borders (1px hairline) */
+    --color-border:         rgba(124, 58, 237, 0.10);
+    --color-border-strong:  rgba(124, 58, 237, 0.20);
 
-    /* Sidebar */
-    --color-sidebar-bg:     #18181b;
-    --color-sidebar-hover:  #27272a;
-    --color-sidebar-active: #3f3f46;
-    --color-sidebar-text:   #d4d4d8;
-    --color-sidebar-muted:  #71717a;
-    --color-sidebar-label:  #52525b;
-
-    /* Spacing scale — 4px base */
-    --spacing-0:  0px;
-    --spacing-1:  4px;
-    --spacing-2:  8px;
-    --spacing-3:  12px;
-    --spacing-4:  16px;
-    --spacing-5:  20px;
-    --spacing-6:  24px;
-    --spacing-8:  32px;
-    --spacing-10: 40px;
-    --spacing-12: 48px;
-    --spacing-16: 64px;
+    /* Sidebar (Vibrant Violet #7c3aed matching primary brand) */
+    --color-sidebar-bg:          #7c3aed;
+    --color-sidebar-hover:       rgba(255, 255, 255, 0.14);
+    --color-sidebar-active:      #ffffff;
+    --color-sidebar-active-text: #6d28d9;
+    --color-sidebar-text:        #f5f3ff;
+    --color-sidebar-muted:       #ddd6fe;
+    --color-sidebar-label:       #e9d5ff;
+    --color-sidebar-card:        rgba(255, 255, 255, 0.12);
 }
 
-/* ─── Global base ─── */
+/* ─── Global Base ─── */
 *, *::before, *::after { box-sizing: border-box; }
 html { -webkit-font-smoothing: antialiased; -moz-osx-font-smoothing: grayscale; }
 
-/* Focus ring */
 *:focus-visible {
     outline: 2px solid var(--color-brand);
     outline-offset: 2px;
     border-radius: 6px;
 }
 
-/* Tabular nums global */
 .tabular-nums { font-variant-numeric: tabular-nums; }
 
 /* Sidebar scrollbar */
@@ -83,26 +71,25 @@ html { -webkit-font-smoothing: antialiased; -moz-osx-font-smoothing: grayscale; 
 .sidebar-scroll::-webkit-scrollbar-track { background: transparent; }
 .sidebar-scroll::-webkit-scrollbar-thumb { background: var(--color-sidebar-label); border-radius: 99px; }
 
-/* Transitions — only safe properties (no layout) */
+/* Restrained transitions (150ms, no layout properties) */
 a, button {
     transition: background-color 150ms ease, color 150ms ease,
                 border-color 150ms ease, opacity 150ms ease;
 }
 
-/* Entrance animations */
-@keyframes fadeIn  { from { opacity: 0; }                                 to { opacity: 1; } }
-@keyframes slideUp { from { opacity: 0; transform: translateY(8px); }     to { opacity: 1; transform: translateY(0); } }
+@media (prefers-reduced-motion: reduce) {
+    *, *::before, *::after {
+        animation-duration: 0.01ms !important;
+        transition-duration: 0.01ms !important;
+    }
+}
 
-.animate-fade-in  { animation: fadeIn  180ms ease-out both; }
-.animate-slide-up { animation: slideUp 220ms ease-out both; }
+/* Entrance animations fallback */
+@keyframes fadeIn  { from { opacity: 0; } to { opacity: 1; } }
+@keyframes slideUp { from { opacity: 0; transform: translateY(6px); } to { opacity: 1; transform: translateY(0); } }
 
-/* Stagger */
-.stagger-1 { animation-delay: 40ms; }
-.stagger-2 { animation-delay: 80ms; }
-.stagger-3 { animation-delay: 120ms; }
-.stagger-4 { animation-delay: 160ms; }
-.stagger-5 { animation-delay: 200ms; }
-.stagger-6 { animation-delay: 240ms; }
+.animate-fade-in  { animation: fadeIn  160ms ease-out both; }
+.animate-slide-up { animation: slideUp 180ms ease-out both; }
 
 /* Skeleton loader */
 .skeleton {
@@ -120,10 +107,10 @@ a, button {
 .stat-value {
     font-family: var(--font-display);
     font-weight: 700;
-    font-size: 28px;
-    line-height: 1;
+    font-size: 26px;
+    line-height: 1.1;
     color: var(--color-text-primary);
-    letter-spacing: -0.02em;
+    letter-spacing: -0.025em;
 }
 
 /* Badge base */
@@ -138,8 +125,8 @@ a, button {
     font-weight: 600;
     white-space: nowrap;
 }
-.badge-brand   { background: var(--color-brand-soft);  color: var(--color-brand-deep); }
-.badge-success { background: #d1fae5; color: #065f46; }
+.badge-brand   { background: var(--color-brand-soft); color: var(--color-brand-deep); }
+.badge-success { background: #dcfce7; color: #166534; }
 .badge-warning { background: #fef3c7; color: #92400e; }
 .badge-danger  { background: #fee2e2; color: #991b1b; }
-.badge-neutral { background: #f4f4f5; color: #3f3f46; }
+.badge-neutral { background: #f3f1f9; color: #4c4266; }

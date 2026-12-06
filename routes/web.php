@@ -4,23 +4,18 @@ use App\Http\Controllers\AkunController;
 use App\Http\Controllers\AuthController;
 use App\Http\Controllers\CabangController;
 use App\Http\Controllers\CustomerController;
-use App\Http\Controllers\DaftarMemberController;
 use App\Http\Controllers\DashboardController;
 use App\Http\Controllers\InvoiceWopController;
 use App\Http\Controllers\KalkulatorHargaController;
-use App\Http\Controllers\LandingPageController;
 use App\Http\Controllers\LaporanController;
 use App\Http\Controllers\MasterDataController;
 use App\Http\Controllers\PengadaanKaosController;
 use App\Http\Controllers\PesananController;
+use Illuminate\Support\Facades\Auth;
 use Illuminate\Support\Facades\Route;
 
-// Portal Publik Customer (tanpa login) — PC-003: Landing Page & Daftar Member
-Route::get('/', [LandingPageController::class, 'index'])->name('landing');
-Route::post('/estimasi', [LandingPageController::class, 'estimasi'])->name('landing.estimasi');
-Route::get('/daftar-member', [DaftarMemberController::class, 'create'])->name('daftar-member.create');
-Route::post('/daftar-member', [DaftarMemberController::class, 'store'])->name('daftar-member.store');
-Route::get('/daftar-member/berhasil/{id}', [DaftarMemberController::class, 'berhasil'])->name('daftar-member.berhasil');
+// Arahkan root langsung ke portal login atau dashboard (landing page dihapus sesuai permintaan)
+Route::get('/', fn () => Auth::check() ? redirect()->route('dashboard') : redirect()->route('login'))->name('home');
 
 // Autentikasi Pengguna Internal (PC-001)
 Route::middleware('guest')->group(function () {

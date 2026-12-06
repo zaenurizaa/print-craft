@@ -9,7 +9,7 @@
     <link href="https://fonts.googleapis.com/css2?family=Manrope:wght@700&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
     @vite(['resources/css/app.css'])
 </head>
-<body class="min-h-screen bg-[#faf9f7] font-sans text-gray-900 antialiased flex items-center justify-center p-6">
+<body class="min-h-screen font-sans antialiased flex items-center justify-center p-6" style="background:var(--color-canvas); color:var(--color-text-primary)">
 
     <div class="w-full max-w-sm">
 

@@ -9,7 +9,7 @@
         <a href="{{ route('wop.index') }}" class="h-9 px-3.5 inline-flex items-center rounded-lg bg-white border border-[#E2E8F0] text-[#334155] hover:bg-slate-50 text-xs font-medium transition-colors">
             &larr; Kembali ke daftar WOP
         </a>
-        <a href="{{ route('wop.pdf', $pesanan->id_pesanan) }}" class="h-9 px-4 inline-flex items-center rounded-lg bg-[#0F172A] hover:bg-slate-800 text-white text-xs font-medium transition-colors">
+        <a href="{{ route('wop.pdf', $pesanan->id_pesanan) }}" class="h-9 px-4 inline-flex items-center rounded-lg bg-[#7c3aed] hover:bg-[#6d28d9] text-white text-xs font-medium transition-colors">
             Unduh WOP PDF
         </a>
     </div>

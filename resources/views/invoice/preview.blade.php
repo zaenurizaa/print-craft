@@ -113,7 +113,7 @@
         <div class="bg-white rounded-xl border border-[#E2E8F0] p-5 space-y-2.5">
             <h3 class="text-sm font-medium text-[#0F172A]">Aksi dokumen</h3>
             <a href="{{ route('invoice.pdf', $pesanan->id_pesanan) }}"
-                class="w-full h-9 inline-flex items-center justify-center rounded-lg bg-[#0F172A] hover:bg-slate-800 text-white text-xs font-medium transition-colors">
+                class="w-full h-9 inline-flex items-center justify-center rounded-lg bg-[#7c3aed] hover:bg-[#6d28d9] text-white text-xs font-medium transition-colors">
                 Unduh invoice PDF
             </a>
             <a href="{{ route('invoice.index') }}"

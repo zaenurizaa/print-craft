@@ -13,12 +13,10 @@ class ExampleTest extends TestCase
 {
     use RefreshDatabase;
 
-    public function test_root_is_landing_page_and_login_page_loads(): void
+    public function test_root_redirects_to_login_and_login_page_loads(): void
     {
-        // PC-003 (RPL.pdf): landing page publik tanpa login
-        $this->get('/')->assertStatus(200);
+        $this->get('/')->assertRedirect('/login');
         $this->get('/login')->assertStatus(200);
-        $this->get('/daftar-member')->assertStatus(200);
     }
 
     public function test_admin_margin_is_locked_at_30_percent(): void
